@@ -1,0 +1,10 @@
+{
+  "studio/releases/datasette-f6311732-3001/conversion.patch": "810a00969434a05eac28d794c15d4857dfb8c46e8052cfd36a0fd82932647aff",
+  "studio/releases/datasette-f6311732-3001/manifest.json": "1412b8f5b378bfc3611eef13e980bd4d797c36021f36641c0aa839b5c8b139fd",
+  "studio/releases/datasette-f6311732-3001/state.json": "69322b131e0390c6b8131071e812d902a814791cb960bc3d4e8be746ea284887",
+  "studio/releases/datasette-f6311732-3001/trial-report.json": "da01304822536bec2d53f6a4e5c3b1f655460c55e43a662f23d0a68feeb8ab6e",
+  "studio/releases/kanboard/conversion.patch": "9c4f25728f18b3c65a966f42a0aa73250479af6107a0f6adfb2de73d57d36f08",
+  "studio/releases/kanboard/manifest.json": "3dbc43aa1b004031844f0ceee50363da85fee5b67b43a232cfedfc3099e1d069",
+  "studio/releases/kanboard/state.json": "171e2a73315231febf4c895be65e926a9de121c81c41f01da9ec7706cad4cb54",
+  "studio/releases/kanboard/trial-report.json": "efcdacd854dec2a59edfaf59af2117e4e1f32b618843e76f2e2053e3c9fe6ac0"
+}

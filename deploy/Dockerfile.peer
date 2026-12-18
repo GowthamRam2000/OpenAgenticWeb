@@ -1,0 +1,20 @@
+FROM node:24-bookworm AS reference
+WORKDIR /ref
+# Git URL of the agentic-web reference repository (pinned to the commit below).
+ARG REFERENCE_REPO
+RUN test -n "$REFERENCE_REPO" || (echo "Pass --build-arg REFERENCE_REPO=<agentic-web git URL>" >&2; exit 1)
+RUN git init && git remote add origin "$REFERENCE_REPO" && \
+    git fetch --depth=1 origin 329ed5c840fdba845880401ff4c1fe3394a7a8c9 && \
+    git checkout FETCH_HEAD -- skills/agentify-website/runtime
+
+FROM node:24-bookworm-slim
+WORKDIR /app/studio
+COPY --from=reference /ref/skills/agentify-website/runtime /app/benchmark/upstream/skills/agentify-website/runtime
+COPY packages /app/packages
+COPY LICENSE /app/LICENSE
+COPY studio/ ./
+RUN mkdir runs && chown node:node runs
+USER node
+ENV HOST=0.0.0.0 PORT=8080
+EXPOSE 8080
+CMD ["sh", "-ec", ": \"${PUBLIC_ORIGIN:?} ${PEER_ORIGIN:?}\"; site=\"$(node challenge/peer-build.mjs)\"; exec node challenge/peer-server.mjs \"$site\""]

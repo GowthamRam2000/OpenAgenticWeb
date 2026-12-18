@@ -1,0 +1,19 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (3.053666ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (1.435375ms)
+✔ front agent reads page state through a website tool (4.88325ms)
+ℹ Each model call sends 6885 characters of system prompt and 1309 of tool definitions.
+✔ the page has no template text left (0.844833ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.281625ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.091166ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.072833ms)
+✔ supplier resolution waits for consent: allow (1.326ms)
+✔ supplier resolution waits for consent: decline (0.944ms)
+✔ consent policy rejects an expanded request before even remembered consent can apply (0.126ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.047875

@@ -1,0 +1,115 @@
+{
+  "title": "Kanboard",
+  "description": "Organize project work on Kanban boards and track tasks through workflow columns.",
+  "asset": "assets/js/app.min.js",
+  "capabilities": [
+    {
+      "name": "dashboard_projects",
+      "label": "Dashboard project summary",
+      "description": "Read the displayed projects and their open task counts by column on the dashboard overview.",
+      "access": "Signed-in dashboard users",
+      "effect": "read",
+      "source": "app/Template/dashboard/overview.php:33",
+      "example": {}
+    },
+    {
+      "name": "dashboard_task_groups",
+      "label": "Dashboard task groups",
+      "description": "Read the task titles displayed under each project heading on the dashboard overview.",
+      "access": "Signed-in dashboard users",
+      "effect": "read",
+      "source": "app/Template/dashboard/overview.php:60",
+      "example": {}
+    },
+    {
+      "name": "draft_dashboard_search",
+      "label": "Task search draft",
+      "description": "Fill the dashboard search box without submitting it, optionally using an expected value to replace or clear an existing draft.",
+      "access": "Signed-in dashboard users",
+      "effect": "draft",
+      "source": "app/Template/dashboard/overview.php:9",
+      "example": {"query": "status:open"}
+    },
+    {
+      "name": "board_task_titles",
+      "label": "Board task titles",
+      "description": "Read the task card titles currently visible on the open project board.",
+      "access": "Authorized board viewers",
+      "effect": "read",
+      "source": "app/Template/board/task_private.php:59",
+      "example": {}
+    },
+    {
+      "name": "dashboard_entry",
+      "label": "Dashboard overview",
+      "description": "Open the application’s default browser page or use the header logo to reach the signed-in dashboard overview.",
+      "access": "Signed-in users",
+      "effect": "manual",
+      "source": "app/Core/Http/Router.php:15",
+      "example": {}
+    },
+    {
+      "name": "project_board_navigation",
+      "label": "Project board navigation",
+      "description": "Open a project from its dashboard title to view its board.",
+      "access": "Authorized board viewers",
+      "effect": "manual",
+      "source": "app/Template/dashboard/overview.php:34",
+      "example": {}
+    },
+    {
+      "name": "task_detail_review",
+      "label": "Task detail review",
+      "description": "Open a task by its title on the board to review its details without changing it.",
+      "access": "Authorized board viewers",
+      "effect": "manual",
+      "source": "app/Template/board/task_private.php:60",
+      "example": {}
+    },
+    {
+      "name": "assigned_work_navigation",
+      "label": "Assigned work navigation",
+      "description": "Open My tasks or My subtasks from the dashboard sidebar to review assigned work.",
+      "access": "Signed-in dashboard users",
+      "effect": "manual",
+      "source": "app/Template/dashboard/sidebar.php:9",
+      "example": {}
+    },
+    {
+      "name": "task_creation_form_review",
+      "label": "New task form",
+      "description": "Use the add-task button in an eligible board column to inspect the new task form without saving.",
+      "access": "Users with column task creation access",
+      "effect": "manual",
+      "source": "app/Template/board/table_column.php:18",
+      "example": {}
+    },
+    {
+      "name": "project_creation_form_review",
+      "label": "New project form",
+      "description": "Open New project from the dashboard to inspect the form without creating a project.",
+      "access": "Application managers and administrators",
+      "effect": "manual",
+      "source": "app/Template/dashboard/layout.php:4",
+      "example": {}
+    },
+    {
+      "name": "personal_project_form_review",
+      "label": "Personal project form",
+      "description": "Open New personal project from the dashboard when enabled and inspect the form without creating a project.",
+      "access": "Signed-in users when enabled",
+      "effect": "manual",
+      "source": "app/Template/dashboard/layout.php:9",
+      "example": {}
+    },
+    {
+      "name": "project_access_review",
+      "label": "Project access review",
+      "description": "Open Configure this project and then Permissions on a shared project to review access without changing it.",
+      "access": "Project managers and administrators",
+      "effect": "manual",
+      "source": "app/Template/project/sidebar.php:40",
+      "example": {}
+    }
+  ]
+}

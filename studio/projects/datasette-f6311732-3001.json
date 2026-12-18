@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/simonw/datasette",
+  "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+  "version": "0.65.7",
+  "checkout": "sources/datasette",
+  "runtime": "python",
+  "release": "releases/datasette-f6311732-3001",
+  "scenario": [
+    {
+      "name": "read_table_records",
+      "read": [
+        "Willow Branch {token}",
+        "Juniper Branch"
+      ]
+    },
+    {
+      "click": "a[href=\"/branch_directory/branches/1\"]",
+      "ready": "body.row table.rows-and-columns"
+    },
+    {
+      "name": "read_record_detail",
+      "read": [
+        "Juniper Branch",
+        "North District",
+        "Monday"
+      ]
+    },
+    {
+      "back": true,
+      "ready": "body.table table.rows-and-columns"
+    },
+    {
+      "name": "draft_table_filter"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "4202",
+  "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+  "title": "Datasette",
+  "description": "Publishes SQLite databases for browsing, filtering, and inspecting records in a browser.",
+  "capabilities": [
+    {
+      "name": "read_database_catalog",
+      "label": "Database catalog review",
+      "description": "Read the public database names and links listed on the catalog page.",
+      "access": "Anonymous visitor",
+      "effect": "read",
+      "source": "datasette/templates/index.html:12",
+      "example": {}
+    },
+    {
+      "name": "read_database_overview",
+      "label": "Database table overview",
+      "description": "Read the visible public table names, columns, and reported sizes on the database page.",
+      "access": "Anonymous visitor",
+      "effect": "read",
+      "source": "datasette/templates/database.html:76",
+      "example": {}
+    },
+    {
+      "name": "read_table_records",
+      "label": "Table record review",
+      "description": "Read the cells on the current public table page and list visible record links separately.",
+      "access": "Anonymous visitor",
+      "effect": "read",
+      "source": "datasette/templates/_table.html:21",
+      "example": {}
+    },
+    {
+      "name": "read_result_summary",
+      "label": "Table result summary",
+      "description": "Read the result count and filter summary as displayed above the table filters.",
+      "access": "Anonymous visitor",
+      "effect": "read",
+      "source": "datasette/templates/table.html:58",
+      "example": {}
+    },
+    {
+      "name": "read_record_detail",
+      "label": "Record detail review",
+      "description": "Read the heading and visible field values of the open public record.",
+      "access": "Anonymous visitor",
+      "effect": "read",
+      "source": "datasette/templates/row.html:23",
+      "example": {}
+    },
+    {
+      "name": "draft_table_filter",
+      "label": "Table filter draft",
+      "description": "Fill the blank filter value and leave column selection, review, and submission to the visitor.",
+      "access": "Anonymous visitor",
+      "effect": "draft",
+      "source": "datasette/templates/table.html:100",
+      "example": {
+        "value": "Juniper Branch"
+      }
+    },
+    {
+      "name": "export_table_records",
+      "label": "Bulk table export",
+      "description": "Choose CSV options in Advanced export and submit the export yourself.",
+      "access": "Anonymous table viewer with CSV export",
+      "effect": "manual",
+      "source": "datasette/templates/table.html:159",
+      "example": {}
+    }
+  ],
+  "asset": "datasette/static/sql-formatter-2.3.3.min.js",
+  "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+  "seconds": 219.8,
+  "repository": "https://github.com/simonw/datasette",
+  "version": "0.65.7",
+  "previous": {
+    "verified": "2026-12-16T16:40:17.683Z",
+    "digest": "810a00969434a05eac28d794c15d4857dfb8c46e8052cfd36a0fd82932647aff",
+    "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+    "workflows": [
+      {
+        "name": "read_visible_records",
+        "label": "Visible table records",
+        "effect": "read",
+        "access": "Public visitors",
+        "verified": true
+      },
+      {
+        "name": "read_result_summary",
+        "label": "Result summary",
+        "effect": "read",
+        "access": "Public visitors",
+        "verified": true
+      },
+      {
+        "name": "draft_filter_value",
+        "label": "Filter value draft",
+        "effect": "draft",
+        "access": "Public visitors",
+        "verified": true
+      },
+      {
+        "name": "browse_data_catalog",
+        "label": "Database and table catalog",
+        "effect": "manual",
+        "access": "Public data browsers",
+        "verified": false
+      },
+      {
+        "name": "open_record_detail",
+        "label": "Record detail",
+        "effect": "manual",
+        "access": "Authorized table viewers",
+        "verified": false
+      },
+      {
+        "name": "apply_table_filter",
+        "label": "Table filters",
+        "effect": "manual",
+        "access": "Authorized table viewers",
+        "verified": false
+      },
+      {
+        "name": "export_table_results",
+        "label": "Table result export",
+        "effect": "manual",
+        "access": "Authorized table viewers",
+        "verified": false
+      }
+    ],
+    "checks": [
+      "Original and converted views match",
+      "Only approved tools registered",
+      "Public records match the original application",
+      "Randomized record returned through WebMCP",
+      "Existing user input preserved",
+      "No submission or navigation during tool calls",
+      "Manual navigation without WebMCP"
+    ],
+    "handoffs": [
+      {
+        "label": "Visible table records",
+        "status": "verified"
+      }
+    ],
+    "scope": "anonymous",
+    "signals": [
+      {
+        "label": "Page title",
+        "pass": true
+      },
+      {
+        "label": "Page summary",
+        "pass": false
+      },
+      {
+        "label": "Canonical URL",
+        "pass": false
+      },
+      {
+        "label": "Document language",
+        "pass": false
+      },
+      {
+        "label": "Discovery links",
+        "pass": true
+      },
+      {
+        "label": "Content structure",
+        "pass": true
+      },
+      {
+        "label": "Table labels",
+        "pass": true
+      },
+      {
+        "label": "Initial data availability",
+        "pass": true
+      },
+      {
+        "label": "Source context",
+        "pass": false
+      }
+    ]
+  },
+  "chrome": "159.0.8154.60",
+  "checks": [
+    "Original and converted views match",
+    "Only approved tools registered",
+    "Off-screen tools declined",
+    "Public records match the original application",
+    "Randomized record returned through WebMCP",
+    "Existing user input preserved",
+    "No submission or navigation during tool calls",
+    "Manual navigation without WebMCP"
+  ],
+  "discovery": {
+    "at": "2026-12-16T17:38:10.701Z",
+    "status": 200,
+    "scope": "anonymous",
+    "checks": [
+      {
+        "label": "Page title",
+        "pass": true,
+        "evidence": "Present in initial HTML",
+        "advice": null
+      },
+      {
+        "label": "Page summary",
+        "pass": false,
+        "evidence": "No description found",
+        "advice": "Summarize the public purpose and scope without listing private records."
+      },
+      {
+        "label": "Canonical URL",
+        "pass": false,
+        "evidence": "No usable canonical link",
+        "advice": "Choose a stable public URL for duplicate or filtered views before launch."
+      },
+      {
+        "label": "Document language",
+        "pass": false,
+        "evidence": "No language declared",
+        "advice": "Declare the document language."
+      },
+      {
+        "label": "Discovery links",
+        "pass": true,
+        "evidence": "15 internal links in HTML",
+        "advice": null
+      },
+      {
+        "label": "Content structure",
+        "pass": true,
+        "evidence": "3 visible headings",
+        "advice": null
+      },
+      {
+        "label": "Table labels",
+        "pass": true,
+        "evidence": "5 visible column headers",
+        "advice": null
+      },
+      {
+        "label": "Initial data availability",
+        "pass": true,
+        "evidence": "3 HTML rows · 3 rendered rows",
+        "advice": null
+      },
+      {
+        "label": "Source context",
+        "pass": false,
+        "evidence": "0 author, contact or date markers",
+        "advice": "Consider showing the data owner, source and last update when relevant."
+      }
+    ]
+  },
+  "journeys": [
+    {
+      "label": "Table record review",
+      "steps": [
+        {
+          "label": "Table record review",
+          "kind": "WebMCP",
+          "ms": 2
+        },
+        {
+          "label": "Open the linked record",
+          "kind": "Browser",
+          "ms": 35
+        },
+        {
+          "label": "Match the detail to the original record",
+          "kind": "Evidence",
+          "ms": 15
+        }
+      ],
+      "status": "verified",
+      "ms": 68
+    }
+  ],
+  "evidence": {
+    "read_database_catalog": "/",
+    "read_database_overview": "/branch_directory",
+    "read_table_records": "/branch_directory/branches",
+    "read_result_summary": "/branch_directory/branches",
+    "read_record_detail": "/branch_directory/branches/1",
+    "draft_table_filter": "/branch_directory/branches"
+  },
+  "verificationSeconds": 6.135,
+  "verified": "2026-12-16T17:38:11.731Z"
+}

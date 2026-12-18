@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administration · OpenAgenticWeb</title>
+    <!-- theme-bootstrap -->
+    <style>
+      /* shared-palette */
+      :root {
+        font:
+          16px/1.5 'IBM Plex Sans',
+          sans-serif;
+        color: var(--ink);
+        background: var(--canvas);
+        --rule: var(--line);
+      }
+      .theme {
+        float: right;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+      body {
+        max-width: 58rem;
+        margin: auto;
+        padding: clamp(1rem, 5vw, 4rem);
+      }
+      header,
+      section {
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 1.5rem;
+      }
+      header {
+        color: var(--primary);
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 2rem;
+        letter-spacing: -0.04em;
+        margin: 0.5rem 0 0;
+        color: var(--ink);
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0;
+      }
+      section {
+        padding-top: 1.5rem;
+      }
+      form,
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 1.2rem;
+        align-items: center;
+      }
+      form label:has(#live) {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+      }
+      dl { align-items: end; }
+      label,
+      dt,
+      th {
+        font-size: 0.88rem;
+        font-weight: 550;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        accent-color: var(--primary);
+      }
+      select,
+      input[type='number'] {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.55rem;
+        margin-top: 0.4rem;
+        border: 1px solid var(--line-control);
+        border-radius: 0.35rem;
+        background: var(--surface-control);
+        color: var(--ink);
+      }
+      button {
+        background: var(--primary);
+        color: var(--on-action);
+        border: 0;
+        border-radius: 0.35rem;
+        padding: 0.45rem 1rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .actions {
+        grid-column: 1/-1;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .actions h2 {
+        margin-right: auto;
+      }
+      dd {
+        margin: 0;
+        font-size: 1.6rem;
+        letter-spacing: -0.04em;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      table,
+      dd {
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+    </style>
+    <link rel="stylesheet" href="../public/fonts.css" />
+  </head>
+  <body>
+    <header>
+      <label class="theme"
+        >Theme<select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select></label
+      >
+      OpenAgenticWeb
+      <h1>Administration</h1>
+    </header>
+    <main>
+      <section>
+        <form>
+          <label>Model<select id="deployment"></select></label>
+          <label
+            >Spending limit (USD)<input
+              id="cap"
+              type="number"
+              min="0.01"
+              max="10"
+              step="0.01"
+              required
+              aria-describedby="limit"
+          /></label>
+          <label
+            ><input id="live" type="checkbox" /> Enable live model
+            requests</label
+          >
+          <div class="actions">
+            <button disabled>Save settings</button
+            ><output role="status"></output>
+          </div>
+        </form>
+        <p id="limit">Maximum $10.00. Changes apply to Studio and the pilot.</p>
+      </section>
+      <section>
+        <div class="actions">
+          <h2>Spending</h2>
+          <button id="refresh">Refresh</button>
+        </div>
+        <dl>
+          <div>
+            <dt>Spent</dt>
+            <dd id="spent">—</dd>
+          </div>
+          <div>
+            <dt>Reserved (pending)</dt>
+            <dd id="reserved">—</dd>
+          </div>
+          <div>
+            <dt>Remaining</dt>
+            <dd id="remaining">—</dd>
+          </div>
+          <div>
+            <dt>Total requests</dt>
+            <dd id="requests">—</dd>
+          </div>
+          <div>
+            <dt>Failed requests</dt>
+            <dd id="errors">—</dd>
+          </div>
+        </dl>
+        <details>
+          <summary>Usage details</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Requests</th>
+                  <th>Input tokens</th>
+                  <th>Cached tokens</th>
+                  <th>Output tokens</th>
+                  <th>Spent</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

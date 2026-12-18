@@ -1,0 +1,12 @@
+static {
+  v1: 'Returns  Return unused parts within 30 days.',
+  stale: 'Returns  Return unused parts within 30 days.',
+  refreshed: 'Returns  Return unused parts within 14 days.'
+}
+react {"initial":{"sku":"P17","price":20,"quantity":1,"version":1,"total":20},"updated":{"sku":"P17","price":20,"quantity":3,"version":2,"total":60},"refused":{"action":"http://127.0.0.1:51915/fixture#quantity","requestId":"39251fbf-d49e-4ddd-b958-14e293fd5c0c:0","status":"succeeded","result":{"ok":false,"reason":"invalid quantity"}}}
+react price change {
+  stillOpen: 20,
+  afterReload: { sku: 'P17', price: 25, quantity: 3, version: 1, total: 75 }
+}
+portal {"minimum":100,"anon":{"action":"http://127.0.0.1:8173/fixture#terms","requestId":"5b321cfa-cc61-4b21-a0c5-95f84ad913c4:0","status":"succeeded","result":{"ok":false,"reason":"sign in"}},"signedIn":{"action":"http://127.0.0.1:8173/fixture#terms","requestId":"f6f9eccf-c170-4a3a-9e4e-00cb96fc48fe:0","status":"succeeded","result":{"minimum":100}},"cancel":null,"original":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"original:0","status":"succeeded","result":{"ok":true,"id":1}},"approved":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"same:0","status":"succeeded","result":{"ok":true,"id":2}},"repeat":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"same:0","status":"succeeded","result":{"ok":true,"id":3}}}
+portal {"minimum":500,"anon":{"action":"http://127.0.0.1:8173/fixture#terms","requestId":"7891f725-961a-40d5-b1a9-80ab4d23e973:0","status":"succeeded","result":{"ok":false,"reason":"sign in"}},"signedIn":{"action":"http://127.0.0.1:8173/fixture#terms","requestId":"6c8fd7f6-af59-4663-8808-53e6ef104dd3:0","status":"succeeded","result":{"minimum":500}},"cancel":null,"original":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"original:0","status":"succeeded","result":{"ok":false,"minimum":500}},"approved":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"same:0","status":"succeeded","result":{"ok":true,"id":1}},"repeat":{"action":"http://127.0.0.1:8173/fixture#submit","requestId":"same:0","status":"succeeded","result":{"ok":true,"id":2}}}

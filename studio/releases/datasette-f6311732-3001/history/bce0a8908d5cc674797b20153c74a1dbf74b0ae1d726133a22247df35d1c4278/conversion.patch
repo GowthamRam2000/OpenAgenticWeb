@@ -1,0 +1,570 @@
+diff --git a/datasette/static/sql-formatter-2.3.3.min.js b/datasette/static/sql-formatter-2.3.3.min.js
+index 8f5c7e9..afa907a 100644
+--- a/datasette/static/sql-formatter-2.3.3.min.js
++++ b/datasette/static/sql-formatter-2.3.3.min.js
+@@ -5 +5,383 @@
+ function e(t){r(this,e),this.cfg=t}return e.prototype.format=function(e){return O||(O=new N.default({reservedWords:i,reservedToplevelWords:A,reservedNewlineWords:I,stringTypes:['""',"N''","''","``","[]"],openParens:["(","CASE"],closeParens:[")","END"],indexedPlaceholderTypes:["?"],namedPlaceholderTypes:["@",":"],lineCommentTypes:["#","--"]})),new T.default(this.cfg,O).format(e)},e}();t.default=u,e.exports=t.default},function(e,t,E){var n=E(3),r=E(1),o=n(r,"DataView");e.exports=o},function(e,t,E){var n=E(3),r=E(1),o=n(r,"Map");e.exports=o},function(e,t,E){var n=E(3),r=E(1),o=n(r,"Promise");e.exports=o},function(e,t,E){var n=E(3),r=E(1),o=n(r,"Set");e.exports=o},function(e,t,E){var n=E(3),r=E(1),o=n(r,"WeakMap");e.exports=o},function(e,t){function E(e,t){for(var E=-1,n=null==e?0:e.length,r=Array(n);++E<n;)r[E]=t(e[E],E,e);return r}e.exports=E},function(e,t){function E(e){return e.split("")}e.exports=E},function(e,t){function E(e,t,E,n){for(var r=e.length,o=E+(n?1:-1);n?o--:++o<r;)if(t(e[o],o,e))return o;return-1}e.exports=E},function(e,t,E){function n(e,t,E){return t===t?T(e,t,E):r(e,o,E)}var r=E(35),o=E(38),T=E(59);e.exports=n},function(e,t,E){function n(e){return o(e)&&r(e)==T}var r=E(2),o=E(7),T="[object Arguments]";e.exports=n},function(e,t){function E(e){return e!==e}e.exports=E},function(e,t,E){function n(e){if(!T(e)||o(e))return!1;var t=r(e)?S:i;return t.test(R(e))}var r=E(17),o=E(54),T=E(6),R=E(14),N=/[\\^$.*+?()[\]{}|]/g,i=/^\[object .+?Constructor\]$/,A=Function.prototype,I=Object.prototype,O=A.toString,u=I.hasOwnProperty,S=RegExp("^"+O.call(u).replace(N,"\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g,"$1.*?")+"$");e.exports=n},function(e,t,E){function n(e){return T(e)&&o(e.length)&&!!y[r(e)]}var r=E(2),o=E(18),T=E(7),R="[object Arguments]",N="[object Array]",i="[object Boolean]",A="[object Date]",I="[object Error]",O="[object Function]",u="[object Map]",S="[object Number]",a="[object Object]",s="[object RegExp]",L="[object Set]",c="[object String]",C="[object WeakMap]",f="[object ArrayBuffer]",p="[object DataView]",l="[object Float32Array]",d="[object Float64Array]",P="[object Int8Array]",D="[object Int16Array]",U="[object Int32Array]",M="[object Uint8Array]",h="[object Uint8ClampedArray]",_="[object Uint16Array]",v="[object Uint32Array]",y={};y[l]=y[d]=y[P]=y[D]=y[U]=y[M]=y[h]=y[_]=y[v]=!0,y[R]=y[N]=y[f]=y[i]=y[p]=y[A]=y[I]=y[O]=y[u]=y[S]=y[a]=y[s]=y[L]=y[c]=y[C]=!1,e.exports=n},function(e,t,E){function n(e){if(!r(e))return o(e);var t=[];for(var E in Object(e))R.call(e,E)&&"constructor"!=E&&t.push(E);return t}var r=E(13),o=E(55),T=Object.prototype,R=T.hasOwnProperty;e.exports=n},function(e,t){function E(e,t){var E="";if(!e||1>t||t>n)return E;do t%2&&(E+=e),t=r(t/2),t&&(e+=e);while(t);return E}var n=9007199254740991,r=Math.floor;e.exports=E},function(e,t){function E(e,t,E){var n=-1,r=e.length;0>t&&(t=-t>r?0:r+t),E=E>r?r:E,0>E&&(E+=r),r=t>E?0:E-t>>>0,t>>>=0;for(var o=Array(r);++n<r;)o[n]=e[n+t];return o}e.exports=E},function(e,t){function E(e){return function(t){return e(t)}}e.exports=E},function(e,t,E){function n(e,t,E){var n=e.length;return E=void 0===E?n:E,t||n>E?r(e,t,E):e}var r=E(43);e.exports=n},function(e,t,E){function n(e,t){for(var E=e.length;E--&&r(t,e[E],0)>-1;);return E}var r=E(36);e.exports=n},function(e,t,E){var n=E(1),r=n["__core-js_shared__"];e.exports=r},function(e,t,E){function n(e){var t=T.call(e,N),E=e[N];try{e[N]=void 0;var n=!0}catch(e){}var r=R.call(e);return n&&(t?e[N]=E:delete e[N]),r}var r=E(9),o=Object.prototype,T=o.hasOwnProperty,R=o.toString,N=r?r.toStringTag:void 0;e.exports=n},function(e,t,E){var n=E(28),r=E(29),o=E(30),T=E(31),R=E(32),N=E(2),i=E(14),A="[object Map]",I="[object Object]",O="[object Promise]",u="[object Set]",S="[object WeakMap]",a="[object DataView]",s=i(n),L=i(r),c=i(o),C=i(T),f=i(R),p=N;(n&&p(new n(new ArrayBuffer(1)))!=a||r&&p(new r)!=A||o&&p(o.resolve())!=O||T&&p(new T)!=u||R&&p(new R)!=S)&&(p=function(e){var t=N(e),E=t==I?e.constructor:void 0,n=E?i(E):"";if(n)switch(n){case s:return a;case L:return A;case c:return O;case C:return u;case f:return S}return t}),e.exports=p},function(e,t){function E(e,t){return null==e?void 0:e[t]}e.exports=E},function(e,t){function E(e){return A.test(e)}var n="\\ud800-\\udfff",r="\\u0300-\\u036f",o="\\ufe20-\\ufe2f",T="\\u20d0-\\u20ff",R=r+o+T,N="\\ufe0e\\ufe0f",i="\\u200d",A=RegExp("["+i+n+R+N+"]");e.exports=E},function(e,t){function E(e,t){var E=typeof e;return t=null==t?n:t,!!t&&("number"==E||"symbol"!=E&&r.test(e))&&e>-1&&e%1==0&&t>e}var n=9007199254740991,r=/^(?:0|[1-9]\d*)$/;e.exports=E},function(e,t,E){function n(e,t,E){if(!R(E))return!1;var n=typeof t;return!!("number"==n?o(E)&&T(t,E.length):"string"==n&&t in E)&&r(E[t],e)}var r=E(62),o=E(16),T=E(52),R=E(6);e.exports=n},function(e,t,E){function n(e){return!!o&&o in e}var r=E(47),o=function(){var e=/[^.]+$/.exec(r&&r.keys&&r.keys.IE_PROTO||"");return e?"Symbol(src)_1."+e:""}();e.exports=n},function(e,t,E){var n=E(58),r=n(Object.keys,Object);e.exports=r},function(e,t,E){(function(e){var n=E(12),r="object"==typeof t&&t&&!t.nodeType&&t,o=r&&"object"==typeof e&&e&&!e.nodeType&&e,T=o&&o.exports===r,R=T&&n.process,N=function(){try{var e=o&&o.require&&o.require("util").types;return e?e:R&&R.binding&&R.binding("util")}catch(e){}}();e.exports=N}).call(t,E(20)(e))},function(e,t){function E(e){return r.call(e)}var n=Object.prototype,r=n.toString;e.exports=E},function(e,t){function E(e,t){return function(E){return e(t(E))}}e.exports=E},function(e,t){function E(e,t,E){for(var n=E-1,r=e.length;++n<r;)if(e[n]===t)return n;return-1}e.exports=E},function(e,t,E){function n(e){return o(e)?T(e):r(e)}var r=E(34),o=E(51),T=E(61);e.exports=n},function(e,t){function E(e){return e.match(l)||[]}var n="\\ud800-\\udfff",r="\\u0300-\\u036f",o="\\ufe20-\\ufe2f",T="\\u20d0-\\u20ff",R=r+o+T,N="\\ufe0e\\ufe0f",i="["+n+"]",A="["+R+"]",I="\\ud83c[\\udffb-\\udfff]",O="(?:"+A+"|"+I+")",u="[^"+n+"]",S="(?:\\ud83c[\\udde6-\\uddff]){2}",a="[\\ud800-\\udbff][\\udc00-\\udfff]",s="\\u200d",L=O+"?",c="["+N+"]?",C="(?:"+s+"(?:"+[u,S,a].join("|")+")"+c+L+")*",f=c+L+C,p="(?:"+[u+A+"?",A,S,a,i].join("|")+")",l=RegExp(I+"(?="+I+")|"+p+f,"g");e.exports=E},function(e,t){function E(e,t){return e===t||e!==e&&t!==t}e.exports=E},function(e,t,E){function n(e){return e=r(e),e&&T.test(e)?e.replace(o,"\\$&"):e}var r=E(10),o=/[\\^$.*+?()[\]{}|]/g,T=RegExp(o.source);e.exports=n},function(e,t,E){var n=E(37),r=E(7),o=Object.prototype,T=o.hasOwnProperty,R=o.propertyIsEnumerable,N=n(function(){return arguments}())?n:function(e){return r(e)&&T.call(e,"callee")&&!R.call(e,"callee")};e.exports=N},function(e,t,E){(function(e){var n=E(1),r=E(70),o="object"==typeof t&&t&&!t.nodeType&&t,T=o&&"object"==typeof e&&e&&!e.nodeType&&e,R=T&&T.exports===o,N=R?n.Buffer:void 0,i=N?N.isBuffer:void 0,A=i||r;e.exports=A}).call(t,E(20)(e))},function(e,t,E){function n(e){if(null==e)return!0;if(N(e)&&(R(e)||"string"==typeof e||"function"==typeof e.splice||i(e)||I(e)||T(e)))return!e.length;var t=o(e);if(t==O||t==u)return!e.size;if(A(e))return!r(e).length;for(var E in e)if(a.call(e,E))return!1;return!0}var r=E(41),o=E(49),T=E(64),R=E(15),N=E(16),i=E(65),A=E(13),I=E(67),O="[object Map]",u="[object Set]",S=Object.prototype,a=S.hasOwnProperty;e.exports=n},function(e,t,E){var n=E(40),r=E(44),o=E(56),T=o&&o.isTypedArray,R=T?r(T):n;e.exports=R},function(e,t){function E(e){var t=null==e?0:e.length;return t?e[t-1]:void 0}e.exports=E},function(e,t,E){function n(e,t,E){return t=(E?o(e,t,E):void 0===t)?1:T(t),r(R(e),t)}var r=E(42),o=E(53),T=E(72),R=E(10);e.exports=n},function(e,t){function E(){return!1}e.exports=E},function(e,t,E){function n(e){if(!e)return 0===e?e:0;if(e=r(e),e===o||e===-o){var t=0>e?-1:1;return t*T}return e===e?e:0}var r=E(73),o=1/0,T=1.7976931348623157e308;e.exports=n},function(e,t,E){function n(e){var t=r(e),E=t%1;return t===t?E?t-E:t:0}var r=E(71);e.exports=n},function(e,t,E){function n(e){if("number"==typeof e)return e;if(o(e))return T;if(r(e)){var t="function"==typeof e.valueOf?e.valueOf():e;e=r(t)?t+"":t}if("string"!=typeof e)return 0===e?e:+e;e=e.replace(R,"");var E=i.test(e);return E||A.test(e)?I(e.slice(2),E?2:8):N.test(e)?T:+e}var r=E(6),o=E(19),T=NaN,R=/^\s+|\s+$/g,N=/^[-+]0x[0-9a-f]+$/i,i=/^0b[01]+$/i,A=/^0o[0-7]+$/i,I=parseInt;e.exports=n},function(e,t,E){function n(e,t,E){if(e=N(e),e&&(E||void 0===t))return e.replace(i,"");if(!e||!(t=r(t)))return e;var n=R(e),A=T(n,R(t))+1;return o(n,0,A).join("")}var r=E(11),o=E(45),T=E(46),R=E(60),N=E(10),i=/\s+$/;e.exports=n}])});
++
++;(() => {
++  // <define:APPROVED_ACTIONS>
++  var define_APPROVED_ACTIONS_default = [["read_database_catalog", "read"], ["read_database_overview", "read"], ["read_table_records", "read"], ["read_result_summary", "read"], ["read_record_detail", "read"], ["draft_table_filter", "draft"]];
++
++  // Generated actions
++  function deny(reason) {
++    return { ok: false, reason };
++  }
++  function visible(element) {
++    if (!element || !element.getClientRects().length || getComputedStyle(element).visibility !== "visible") return false;
++    for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
++      if (ancestor.matches('[hidden], [inert], [aria-hidden="true"]')) return false;
++      const style = getComputedStyle(ancestor);
++      if (style.opacity === "0" || style.contentVisibility === "hidden" || style.clip !== "auto") return false;
++    }
++    return true;
++  }
++  function one(scope, selector) {
++    const matches = scope.querySelectorAll(selector);
++    return matches.length === 1 && visible(matches[0]) ? matches[0] : null;
++  }
++  function text(element) {
++    return element.innerText.trim();
++  }
++  function publicText(element) {
++    return visible(element) && text(element) !== "" && !text(element).includes("\u{1F512}");
++  }
++  function screen(kind) {
++    const body = document.body;
++    if (!body || ["index", "db", "table", "row"].filter((name) => body.classList.contains(name)).join("") !== kind) return null;
++    if (body.querySelector('header nav .actor, header nav form[action$="/-/logout"]')) return null;
++    const content = one(body, ":scope > .not-footer > section.content");
++    if (!content) return null;
++    const heading = one(content, kind === "db" || kind === "table" ? ":scope > .page-header > h1" : ":scope > h1");
++    return publicText(heading) ? { content, heading } : null;
++  }
++  function localLink(anchor) {
++    if (!visible(anchor) || !anchor.hasAttribute("href") || !URL.canParse(anchor.href, location.href)) return null;
++    const url = new URL(anchor.href, location.href);
++    if (url.origin !== location.origin || url.protocol !== location.protocol || url.search || url.hash) return null;
++    return url.pathname;
++  }
++  function filterForm(content) {
++    const form = one(content, ':scope > form.filters[method="get"]');
++    if (!form || !one(form, 'input[type="submit"][value="Apply"]') || !URL.canParse(form.action, location.href)) return null;
++    const action = new URL(form.action, location.href);
++    return action.origin === location.origin && action.pathname === location.pathname ? form : null;
++  }
++  function visibleGrid(content) {
++    const table = one(content, ":scope > .table-wrapper > table.rows-and-columns");
++    if (!table) return null;
++    const rows = Array.from(table.querySelectorAll(":scope > tbody > tr")).filter(visible);
++    const headers = Array.from(table.querySelectorAll(":scope > thead > tr > th"));
++    const columns = headers.filter(visible).map(text);
++    const cells = rows.map((row) => Array.from(row.querySelectorAll(":scope > td")).filter(visible));
++    return headers.length && cells.length && cells.every((row) => row.length === headers.length) ? { columns, cells } : null;
++  }
++  function tool(name, description, kind, read, properties = {}, required = []) {
++    return {
++      name,
++      description,
++      inputSchema: { type: "object", properties, additionalProperties: false, ...required.length ? { required } : {} },
++      execute: async (args) => {
++        if (!args || typeof args !== "object" || Array.isArray(args) || Object.keys(args).some((key) => !Object.hasOwn(properties, key)) || required.some((key) => !Object.hasOwn(args, key))) return deny("Invalid input.");
++        const page = screen(kind);
++        return page ? read(page, args) : deny("Open the matching public Datasette screen.");
++      }
++    };
++  }
++  var tools_default = [
++    tool("read_database_catalog", "Read the public database names and links listed on the catalog page.", "index", ({ content, heading }) => {
++      const databases = [];
++      for (const title of content.querySelectorAll(":scope > h2")) {
++        if (!publicText(title)) continue;
++        const anchor = one(title, ":scope > a[href]");
++        const path = localLink(anchor);
++        if (path) databases.push({ name: text(anchor), path });
++      }
++      return databases.length ? { ok: true, title: text(heading), databases } : deny("No visible public database listing.");
++    }),
++    tool("read_database_overview", "Read the visible public table names, columns, and reported sizes on the database page.", "db", ({ content, heading }) => {
++      const label = one(content, ":scope > h2#tables");
++      if (!label || text(label) !== "Tables") return deny("No visible table overview.");
++      const tables = [];
++      for (const entry of content.querySelectorAll(":scope > .db-table")) {
++        const title = one(entry, ":scope > h3");
++        if (!publicText(title) || title.querySelector("em")) continue;
++        const anchor = one(title, ":scope > a[href]");
++        const path = localLink(anchor);
++        const details = Array.from(entry.querySelectorAll(":scope > p")).filter(visible).map(text);
++        if (path && details.length === 2) tables.push({ name: text(anchor), path, columns: details[0], size: details[1] });
++      }
++      return tables.length ? { ok: true, title: text(heading), tables } : deny("No visible public tables.");
++    }),
++    tool("read_table_records", "Read the cells on the current public table page and list visible record links separately.", "table", ({ content }) => {
++      if (!filterForm(content)) return deny("No matching table filter form.");
++      const grid = visibleGrid(content);
++      if (!grid) {
++        const empty = one(content, ":scope > p.zero-results");
++        return empty && text(empty) === "0 records" ? { ok: true, summary: text(empty), columns: [], rows: [], recordLinks: [] } : deny("No visible record grid.");
++      }
++      const recordLinks = [];
++      grid.cells.forEach((row, rowIndex) => {
++        const first = row[0];
++        const anchor = first.matches("td.type-pk") && one(first, ":scope > a[href]");
++        if (!anchor) return;
++        const path = localLink(anchor);
++        if (path && path.slice(0, path.lastIndexOf("/")) === location.pathname) {
++          recordLinks.push({ rowIndex, label: text(anchor), path });
++        }
++      });
++      return { ok: true, columns: grid.columns, rows: grid.cells.map((row) => row.map(text)), recordLinks };
++    }),
++    tool("read_result_summary", "Read the result count and filter summary as displayed above the table filters.", "table", ({ content }) => {
++      const summary = filterForm(content)?.previousElementSibling;
++      return summary?.matches("h3") && visible(summary) && text(summary) ? { ok: true, summary: text(summary) } : deny("No visible result summary.");
++    }),
++    tool("read_record_detail", "Read the heading and visible field values of the open public record.", "row", ({ content, heading }) => {
++      const tablePath = location.pathname.slice(0, location.pathname.lastIndexOf("/"));
++      const tableCrumb = Array.from(document.querySelectorAll("header nav p.crumbs > a[href]")).find((anchor) => localLink(anchor) === tablePath);
++      const grid = visibleGrid(content);
++      if (!tableCrumb || !grid || grid.cells.length !== 1) return deny("No matching public record detail.");
++      return { ok: true, title: text(heading), columns: grid.columns, values: grid.cells[0].map(text) };
++    }),
++    tool("draft_table_filter", "Fill the blank filter value and leave column selection, review, and submission to the visitor.", "table", ({ content }, { value }) => {
++      if (typeof value !== "string" || !value.trim() || value.length > 200 || /[\u0000-\u001f\u007f]/u.test(value)) {
++        return deny("Enter a nonblank single-line value of at most 200 characters.");
++      }
++      const form = filterForm(content);
++      const field = form && one(form, ':scope > .filter-row > input.filter-value[type="text"][name="_filter_value"]');
++      if (!field || field.form !== form || field.matches(":disabled, [readonly]")) return deny("No editable new filter value field.");
++      if (field.value !== "") return deny("The filter value already contains text.");
++      field.value = value;
++      return { ok: true, value: field.value };
++    }, { value: { type: "string", minLength: 1, maxLength: 200 } }, ["value"])
++  ];
++
++  // ../benchmark/upstream/skills/agentify-website/runtime/actions.js
++  var plain = (v) => !!v && typeof v === "object" && !Array.isArray(v);
++  var badKeys = /* @__PURE__ */ new Set(["__proto__", "prototype", "constructor"]);
++  function cloneData(value) {
++    const text2 = JSON.stringify(value);
++    if (!text2 || text2.length > 65536) throw new Error("Action data exceeds 64 KB.");
++    return JSON.parse(text2, (key, v) => {
++      if (badKeys.has(key)) throw new Error("Unsafe object key.");
++      return v;
++    });
++  }
++  var keywords = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties", "items", "enum", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems", "format", "title", "description", "default"]);
++  function checkSchema(schema, depth = 0) {
++    if (!plain(schema) || depth > 8) throw new Error("Invalid action schema.");
++    for (const key of Object.keys(schema)) if (!keywords.has(key) && !key.startsWith("x-")) throw new Error(`Unsupported action schema keyword: ${key}`);
++    if (!["object", "array", "string", "integer", "number", "boolean"].includes(schema.type)) throw new Error("Action schema requires a supported type.");
++    if (schema.enum && (!Array.isArray(schema.enum) || !schema.enum.length)) throw new Error("Invalid enum.");
++    if (schema.format && !["date", "email"].includes(schema.format)) throw new Error("Supported formats: date, email.");
++    for (const key of ["minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems"]) {
++      if (schema[key] !== void 0 && !Number.isFinite(schema[key])) throw new Error(`Invalid ${key}.`);
++    }
++    if (schema.type === "object") {
++      if (!plain(schema.properties)) throw new Error("Object schema requires properties.");
++      if (schema.additionalProperties !== void 0 && schema.additionalProperties !== false) throw new Error("Action objects must reject extra fields.");
++      if (schema.required && (!Array.isArray(schema.required) || schema.required.some((k) => !Object.hasOwn(schema.properties, k)))) throw new Error("Invalid required fields.");
++      Object.values(schema.properties).forEach((s) => checkSchema(s, depth + 1));
++    }
++    if (schema.type === "array") checkSchema(schema.items, depth + 1);
++  }
++  function validateData(schema, value, path = "arguments") {
++    const fail = () => {
++      throw new Error(`Invalid ${path}.`);
++    };
++    if (schema.type === "object") {
++      if (!plain(value)) fail();
++      for (const key of schema.required || []) if (!Object.hasOwn(value, key)) throw new Error(`Missing ${path}.${key}.`);
++      for (const [key, v] of Object.entries(value)) {
++        if (badKeys.has(key) || !Object.hasOwn(schema.properties, key)) throw new Error(`Unexpected ${path}.${key}.`);
++        validateData(schema.properties[key], v, `${path}.${key}`);
++      }
++    } else if (schema.type === "array") {
++      if (!Array.isArray(value) || value.length < (schema.minItems ?? 0) || value.length > (schema.maxItems ?? 1e3)) fail();
++      value.forEach((v, i) => validateData(schema.items, v, `${path}[${i}]`));
++    } else if (schema.type === "integer" || schema.type === "number") {
++      if (typeof value !== "number" || !Number.isFinite(value) || schema.type === "integer" && !Number.isInteger(value) || value < (schema.minimum ?? -Infinity) || value > (schema.maximum ?? Infinity)) fail();
++    } else if (schema.type === "string") {
++      if (typeof value !== "string" || value.length < (schema.minLength ?? 0) || value.length > (schema.maxLength ?? 65536)) fail();
++      if (schema.format === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) fail();
++      if (schema.format === "date" && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value)) fail();
++    } else if (typeof value !== "boolean") fail();
++    if (schema.enum && !schema.enum.some((v) => JSON.stringify(v) === JSON.stringify(value))) fail();
++  }
++  function actionBindings(component) {
++    if (component.kind === "action") return [{ action: component.action, arguments: component.arguments || {} }];
++    return component.submit?.actions || [];
++  }
++  var slyKey = /^[A-Za-z_][\w-]{0,63}$/;
++  function slyDataPolicy(policy) {
++    const lists = { reads: [], writes: [] };
++    if (policy === void 0 || policy === null) return lists;
++    if (!plain(policy)) throw new Error("slyData must be an object with reads and writes.");
++    for (const kind of ["reads", "writes"]) {
++      const keys = policy[kind] ?? [];
++      if (!Array.isArray(keys) || keys.some((k) => typeof k !== "string" || !slyKey.test(k) || badKeys.has(k))) throw new Error(`slyData.${kind} must list sly_data keys.`);
++      lists[kind] = [...new Set(keys)];
++    }
++    return lists;
++  }
++  function pickSlyData(slyData, keys) {
++    const out = {};
++    if (!plain(slyData)) return out;
++    for (const key of keys || []) {
++      if (Object.hasOwn(slyData, key) && slyData[key] !== null && slyData[key] !== void 0) out[key] = slyData[key];
++    }
++    return out;
++  }
++  var ActionRegistry = class {
++    constructor() {
++      this.entries = /* @__PURE__ */ new Map();
++      this.sequence = 0;
++      this.discoveryIssues = [];
++    }
++    register(scope, definition, execute = definition.execute) {
++      const { name, description, inputSchema, outputSchema, effect = "write", availability = "local-only", callerOrigins = [], timeoutMs = 18e4, confirmsInWindow = false, slyData } = cloneData(definition);
++      if (!/^[A-Za-z][\w-]{0,79}$/.test(name || "") || !description || typeof execute !== "function") throw new Error("Action requires name, description and execute function.");
++      if (!["read", "write", "irreversible"].includes(effect) || !["local-only", "bridge", "top-level"].includes(availability)) throw new Error("Invalid action policy.");
++      if (!Array.isArray(callerOrigins) || callerOrigins.some((o) => o !== "*" && new URL(o).origin !== o)) throw new Error("callerOrigins must contain exact origins.");
++      if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 3e5) throw new Error("timeoutMs must be 100\u2013300000.");
++      checkSchema(inputSchema);
++      if (inputSchema.type !== "object") throw new Error("Action input must be an object.");
++      if (outputSchema) checkSchema(outputSchema);
++      const ref = `${scope.base.replace(/\/$/, "")}/${encodeURIComponent(scope.network)}#${name}`;
++      if (this.entries.has(ref)) throw new Error(`Duplicate action: ${name}`);
++      const entry = { ref, name, description, inputSchema, outputSchema, effect, availability, callerOrigins, timeoutMs, confirmsInWindow: confirmsInWindow === true, slyData: slyDataPolicy(slyData), ...scope, execute };
++      this.entries.set(ref, entry);
++      return ref;
++    }
++    catalog(scope) {
++      return [...this.entries.values()].filter((e) => e.base === scope.base && e.network === scope.network).map(({ ref, name, description, inputSchema, effect, availability }) => cloneData({ ref, name, description, inputSchema, effect, availability }));
++    }
++    validatePresentation(result, allowed) {
++      const issues = [];
++      if (result.presentation) result.presentation.components = result.presentation.components.filter((c) => {
++        try {
++          const bindings = actionBindings(c);
++          if (!Array.isArray(bindings) || bindings.length > 12) throw new Error("Invalid action list.");
++          for (const b of bindings) {
++            if (!plain(b) || !allowed.has(b.action) || !this.entries.has(b.action)) throw new Error("Action is not available to this invocation.");
++            if (Object.keys(b).some((k) => !["action", "arguments", "inputs"].includes(k))) throw new Error("Unknown action binding field.");
++            const args = cloneData(b.arguments || {});
++            if (!plain(args) || b.inputs !== void 0 && !plain(b.inputs)) throw new Error("Invalid arguments or input mapping.");
++            for (const [key, field] of Object.entries(b.inputs || {})) {
++              if (c.kind !== "form" || typeof field !== "string" || !Object.hasOwn(c.schema.properties, field) || Object.hasOwn(args, key)) throw new Error("Invalid field mapping.");
++              if (!Object.hasOwn(this.entries.get(b.action).inputSchema.properties, key)) throw new Error("Unknown action argument.");
++            }
++            const schema = this.entries.get(b.action).inputSchema;
++            for (const [key, value] of Object.entries(args)) {
++              if (!Object.hasOwn(schema.properties, key)) throw new Error("Unknown action argument.");
++              validateData(schema.properties[key], value, key);
++            }
++            for (const key of schema.required || []) if (!Object.hasOwn(args, key) && !Object.hasOwn(b.inputs || {}, key)) throw new Error(`Missing action argument: ${key}`);
++          }
++          return true;
++        } catch (err) {
++          issues.push(err.message);
++          return false;
++        }
++      });
++      if (issues.length) result.presentationIssues = [...result.presentationIssues || [], ...issues];
++      if (result.presentation?.components.length === 0) {
++        result.presentation = null;
++        if (!result.text) result.text = "The proposed action could not be validated. Please ask me to try again.";
++      }
++      return result;
++    }
++    prepare(component, values = {}) {
++      values = cloneData(values);
++      return actionBindings(component).map((b) => {
++        const entry = this.entries.get(b.action);
++        if (!entry) throw new Error("Action is no longer available.");
++        const args = cloneData(b.arguments || {});
++        for (const [key, field] of Object.entries(b.inputs || {})) if (Object.hasOwn(values, field)) args[key] = values[field];
++        validateData(entry.inputSchema, args);
++        return { entry, args };
++      });
++    }
++    async execute(plan, confirm, invocationId) {
++      if (!await confirm(plan.map(({ entry, args }) => ({ action: entry.name, description: entry.description, origin: new URL(entry.base).origin, effect: entry.effect, arguments: cloneData(args) })))) return null;
++      const receipts = [];
++      for (let i = 0; i < plan.length; i++) {
++        const { entry, args } = plan[i];
++        const requestId = `${invocationId}:${i}`;
++        const controller = new AbortController();
++        const slyData = pickSlyData(plan[i].slyData, entry.slyData.reads);
++        let timer;
++        try {
++          const returned = cloneData(await Promise.race([
++            Promise.resolve().then(() => entry.execute(cloneData(args), { requestId, signal: controller.signal, slyData: cloneData(slyData) })),
++            new Promise((_, reject) => {
++              timer = setTimeout(() => {
++                controller.abort();
++                reject(new Error("Action timed out; outcome unknown. Check the site before retrying."));
++              }, entry.timeoutMs);
++            })
++          ]));
++          let result = returned;
++          let written = null;
++          if (plain(returned) && Object.hasOwn(returned, "sly_data")) {
++            ({ sly_data: written, ...result } = returned);
++            written = pickSlyData(written, entry.slyData.writes);
++          }
++          if (entry.outputSchema) validateData(entry.outputSchema, result, "result");
++          receipts.push({ action: entry.ref, requestId, status: "succeeded", result, ...written ? { slyData: written } : {} });
++        } catch (error) {
++          receipts.push({ action: entry.ref, requestId, status: "unknown", error: String(error.message || error) });
++          for (const { entry: rest } of plan.slice(i + 1)) receipts.push({ action: rest.ref, status: "not_started" });
++          break;
++        } finally {
++          clearTimeout(timer);
++        }
++      }
++      return receipts;
++    }
++  };
++
++  // <stdin>
++  function measure(name, started, status) {
++    try {
++      const detail = { id: crypto.randomUUID(), name, status, ms: Math.round((performance.now() - started) * 100) / 100 };
++      window.dispatchEvent(new CustomEvent("oaw:interaction", { detail: Object.freeze(detail) }));
++      if (document.cookie.split("; ").includes("oaw_measure_" + location.port + "=1")) {
++        fetch("/_oaw/interaction", { method: "POST", mode: "same-origin", redirect: "error", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(detail) }).catch(() => {
++        });
++      }
++    } catch {
++    }
++  }
++  function connect() {
++    if (window.top !== window.self) return;
++    const manager = [document.modelContext, window.toolManager].find((x) => typeof x?.registerTool === "function");
++    if (!manager) return;
++    const approved = new Map(define_APPROVED_ACTIONS_default);
++    const registry = new ActionRegistry();
++    const controller = new AbortController();
++    const scope = { base: location.origin, network: "application" };
++    const result = (data) => ({ content: [{ type: "text", text: JSON.stringify(data) }] });
++    try {
++      if (tools_default.length !== approved.size) throw Error("Unexpected capability count");
++      for (const { name, description, inputSchema, execute } of tools_default) {
++        const mode = approved.get(name);
++        if (!["read", "draft"].includes(mode)) throw Error("Unapproved capability");
++        approved.delete(name);
++        const ref = registry.register(scope, { name, description, inputSchema, effect: mode === "draft" ? "write" : "read", availability: "local-only" }, execute);
++        manager.registerTool({ name, description, inputSchema, async execute(input = {}) {
++          const started = performance.now();
++          let status = "error";
++          if (controller.signal.aborted) return result({ ok: false, reason: "Inactive session" });
++          try {
++            const action = registry.prepare({ kind: "action", action: ref, arguments: input });
++            const [receipt] = await registry.execute(action, () => true, crypto.randomUUID());
++            if (receipt.status === "succeeded") {
++              const response = result(receipt.result);
++              status = receipt.result?.ok === true ? "succeeded" : "declined";
++              return response;
++            }
++          } catch {
++          } finally {
++            measure(name, started, status);
++          }
++          return result({ ok: false, reason: "Action unavailable" });
++        } }, { signal: controller.signal });
++      }
++      window.addEventListener("pagehide", () => controller.abort(), { once: true });
++    } catch {
++      controller.abort();
++      console.warn("Agent actions unavailable");
++    }
++  }
++  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", connect, { once: true });
++  else connect();
++  window.addEventListener("pageshow", (event) => {
++    if (event.persisted) connect();
++  });
++})();
+diff --git a/OAW-LICENSE.txt b/OAW-LICENSE.txt
+new file mode 100644
+index 0000000..d9a10c0
+--- /dev/null
++++ b/OAW-LICENSE.txt
+@@ -0,0 +1,176 @@
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS

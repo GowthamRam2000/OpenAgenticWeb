@@ -1,0 +1,12 @@
+{
+  "job": "static-3",
+  "runtime_match": true,
+  "actions": [
+    "read_cutoff",
+    "read_returns"
+  ],
+  "build-river_parts": true,
+  "tests": true,
+  "conformance": true,
+  "check_seconds": 7.1
+}

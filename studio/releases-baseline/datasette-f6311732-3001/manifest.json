@@ -1,0 +1,70 @@
+{
+  "title": "Datasette",
+  "description": "Explore and publish SQLite data through an interactive website.",
+  "asset": "datasette/static/table.js",
+  "capabilities": [
+    {
+      "name": "read_visible_records",
+      "label": "Visible table records",
+      "description": "Read the displayed cells of records on the current public table page.",
+      "access": "Public visitors",
+      "effect": "read",
+      "source": "datasette/templates/_table.html:21",
+      "example": {}
+    },
+    {
+      "name": "read_result_summary",
+      "label": "Result summary",
+      "description": "Read the result count and any filter summary displayed above the table filters.",
+      "access": "Public visitors",
+      "effect": "read",
+      "source": "datasette/templates/table.html:58",
+      "example": {}
+    },
+    {
+      "name": "draft_filter_value",
+      "label": "Filter value draft",
+      "description": "Fill the empty new filter value field without choosing a column or applying the filter.",
+      "access": "Public visitors",
+      "effect": "draft",
+      "source": "datasette/templates/table.html:100",
+      "example": { "value": "Scheduled" }
+    },
+    {
+      "name": "browse_data_catalog",
+      "label": "Database and table catalog",
+      "description": "Open a database from the home page and choose a visible table from its catalog.",
+      "access": "Public data browsers",
+      "effect": "manual",
+      "source": "datasette/templates/index.html:13",
+      "example": {}
+    },
+    {
+      "name": "open_record_detail",
+      "label": "Record detail",
+      "description": "Follow a record link in the table to inspect that record on its own page.",
+      "access": "Authorized table viewers",
+      "effect": "manual",
+      "source": "datasette/views/table.py:891",
+      "example": {}
+    },
+    {
+      "name": "apply_table_filter",
+      "label": "Table filters",
+      "description": "Choose a column and operator, review the filter value, and select Apply to narrow the table.",
+      "access": "Authorized table viewers",
+      "effect": "manual",
+      "source": "datasette/templates/table.html:86",
+      "example": {}
+    },
+    {
+      "name": "export_table_results",
+      "label": "Table result export",
+      "description": "Follow the table's CSV or JSON link to retrieve the current results in that format.",
+      "access": "Authorized table viewers",
+      "effect": "manual",
+      "source": "datasette/templates/table.html:138",
+      "example": {}
+    }
+  ]
+}

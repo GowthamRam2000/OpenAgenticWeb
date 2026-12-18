@@ -1,0 +1,5 @@
+# Preserve SHA-256 evidence and upstream CRLF context in generated patches.
+releases/** -text
+releases-baseline/** -text
+**/conversion.patch whitespace=cr-at-eol
+reports/discovery-*.txt -text

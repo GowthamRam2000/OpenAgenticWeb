@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: oaw-verifier
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.peer
+    dockerContext: .
+    healthCheckPath: /agent-manifest.json
+    envVars:
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: PEER_ORIGIN
+        sync: false
+  - type: web
+    name: oaw-hub
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.flagship
+    dockerContext: .
+    healthCheckPath: /agent-manifest.json
+    envVars:
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: PEER_ORIGIN
+        sync: false

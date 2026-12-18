@@ -1,0 +1,33 @@
+{
+  "html": "f1d8b0fd0acd55411583b6b190243c819c32433477bb23ce103b54b40b5e7441",
+  "slides": [
+    {
+      "number": 1,
+      "title": "OpenAgenticWeb",
+      "image": null,
+      "source": null,
+      "capture": "d56fdd27ef1ed91ad3db3edba58c6c2834740794e706a749ccae89770c680db6"
+    },
+    {
+      "number": 4,
+      "title": "One renamed element broke the bill summary",
+      "image": "drift",
+      "source": "bb97f7ee33174b096e10720698027210f44b58874813a6a7e8656bbba5192ae4",
+      "capture": "0afe759c026c89281ec658616d798100bf89e9526675b4085b28897a14485e0b"
+    },
+    {
+      "number": 5,
+      "title": "What if a record tells the agent to write a draft?",
+      "image": "security",
+      "source": "56b25b48d198efff2df0dff612f15d4199957d86f9cf6a4851cc1c9c42260ac2",
+      "capture": "9049cf98dd0fede5cc5545b0861842752e05fdfd6bfe411f9cd027b108694167"
+    },
+    {
+      "number": 8,
+      "title": "Four peers checked the same release",
+      "image": "federation",
+      "source": "4b28978075b627b97cd51a78ab67d1f6e5c3b5aa96c6f932ce653472f2abd121",
+      "capture": "0361a859cf8a3ef24ebccf3120b68884289012b9c123c0da2c16f35bb5cbe47b"
+    }
+  ]
+}

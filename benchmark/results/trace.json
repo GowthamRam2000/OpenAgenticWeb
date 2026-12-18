@@ -1,0 +1,166 @@
+{
+  "static": [
+    {
+      "session": "session-5d351e99-b06c-49b3-883d-cac360b58083",
+      "calls": [],
+      "last": "turn/end"
+    },
+    {
+      "session": "session-2b6f0f89-064e-4c8b-b243-b17f37452f2a",
+      "calls": [
+        {
+          "step": 1,
+          "tool": "skill",
+          "skill": "{\"name\":\"agentify-website\"}",
+          "error": false
+        },
+        {
+          "step": 2,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 3,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 4,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 5,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 6,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 7,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 8,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 9,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 10,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 11,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 12,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 13,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 14,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 15,
+          "tool": "glob",
+          "error": false
+        },
+        {
+          "step": 16,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 17,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 18,
+          "tool": "read",
+          "error": false
+        }
+      ],
+      "last": "turn/end"
+    }
+  ],
+  "react": [
+    {
+      "session": "session-9d79a30f-756e-41b6-93c8-946b679a8985",
+      "calls": [
+        {
+          "step": 1,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 2,
+          "tool": "glob",
+          "error": false
+        },
+        {
+          "step": 3,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 4,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 5,
+          "tool": "bash",
+          "error": false
+        },
+        {
+          "step": 6,
+          "tool": "read",
+          "error": false
+        },
+        {
+          "step": 7,
+          "tool": "grep",
+          "error": false
+        },
+        {
+          "step": 8,
+          "tool": "grep",
+          "error": false
+        },
+        {
+          "step": 9,
+          "tool": "bash",
+          "error": false
+        }
+      ],
+      "last": "turn/end"
+    }
+  ],
+  "portal": [
+    {
+      "session": "session-22bb7501-39fe-4f2f-a2a5-0a32b217d59e",
+      "calls": [],
+      "last": "session/title"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+(node:12108) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/guesthouse_agentified/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (6.085834ms)
+✔ each shared action is a read for the callers it lists, with the page's input (4.448458ms)
+✔ the shared state read matches the page's, without the page's own forms and bookings (21.1695ms)
+✔ the shared search and quote give what the page gives (1.411084ms)
+✔ agentTools are registered local-only actions with no TODO left (3.634417ms)
+✔ front agent reads page state through a website tool (9.316625ms)
+ℹ Each model call sends 7044 characters of system prompt and 6927 of tool definitions.
+✔ booking needs confirmation and a decline changes nothing (8.99175ms)
+✔ cancelling needs confirmation and a decline changes nothing (12.13875ms)
+✔ only the bookings agent can book or cancel (4.86725ms)
+✔ each irreversible action has its own dialog words (1.244583ms)
+✔ the page has no template text left (0.879334ms)
+✔ the booking dialog shows the real call and changes nothing (2.237541ms)
+✔ the cancel dialog shows the booking and today's fee (0.364542ms)
+✔ only the booking dialog's confirm button confirms (1.549209ms)
+✔ only the cancel dialog's confirm button confirms (3.289542ms)
+✔ a refused call opens no dialog, and the model gets the site's reason (6.902625ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.280125ms)
+✔ a chat form that bundles a booking runs nothing (0.935667ms)
+✔ other chat forms with several actions get the runtime's dialog (0.070625ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.142959ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.064583ms)
+✔ the state reader gives data, today and page state, and no other guests (4.810917ms)
+✔ the sample queries can be answered (10.245041ms)
+✔ a search leaves the page as it was and filters by guests (3.088083ms)
+✔ a quote matches hand-worked prices and changes nothing (5.223375ms)
+✔ stay limits accept the limit and refuse past it (49.601458ms)
+✔ filling the booking form changes the form and refusals change nothing (19.456625ms)
+✔ the look-up finds the demo booking and refuses near misses (12.417ms)
+✔ cancellation fees follow each tier (21.109916ms)
+✔ an approved booking stores the same record as the page form (4.85325ms)
+✔ refused bookings change nothing (25.443833ms)
+✔ guest details at the site's limits are accepted (4.050375ms)
+✔ an approved cancellation matches the page's cancel button (6.788375ms)
+✔ refused cancellations change nothing (6.958583ms)
+✔ no result, refusal or dialog shows another guest's booking or private details (12.338042ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.138541ms)
+(node:12109) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/harbor_tours_agentified/bridge/bridge-actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (8.252041ms)
+✔ agentTools are local-only page actions or the shared booking, with no TODO left (3.911459ms)
+✔ front agent reads page state through a website tool (20.326667ms)
+ℹ Each model call sends 7045 characters of system prompt and 4696 of tool definitions.
+✔ the write tool changes the state and refuses an unknown ID (7.500875ms)
+✔ irreversible action needs confirmation and a decline changes nothing (5.452916ms)
+✔ each agent gets only its own website actions (2.947708ms)
+✔ each irreversible action has its own dialog words (0.419ms)
+✔ the page has no template text left (2.512667ms)
+✔ the dialog shows the real call and changes nothing (3.543709ms)
+✔ only the dialog's confirm button confirms (2.137ms)
+✔ a call the site would refuse opens no dialog (17.845292ms)
+✔ a partner's action with the same name gets the runtime's dialog (2.555ms)
+✔ a chat form that bundles the irreversible action runs nothing (2.252417ms)
+✔ other chat forms with several actions get the runtime's dialog (0.07875ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.175584ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.067459ms)
+✔ an approved irreversible call stores the record (11.794875ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.117042ms)
+(node:12110) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/harbor_tours_agentified/js/calendar.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ find_departures lists the date's departures and leaves the page alone (35.127458ms)
+✔ find_departures applies the day, age and places filters (10.65125ms)
+✔ prices match amounts worked out by hand (8.386417ms)
+✔ find_departures and add_trip_to_basket give the same answer (64.322375ms)
+✔ add_trip_to_basket refuses each rule and changes nothing (91.441583ms)
+✔ values at each limit are accepted (38.139541ms)
+✔ a refused replacement keeps the trip already there (14.451375ms)
+✔ remove_trip_from_basket removes one trip and refuses a missing one (10.38375ms)
+✔ the page's own buttons store the same basket as the actions (6.872375ms)
+✔ the writes move no focus and clear old error messages (9.866584ms)
+✔ the state gives dates with weekdays and no other visitor's reservation (4.53575ms)
+✔ the age limit comes back with each result it affects (5.3465ms)
+✔ the Good to know read sends nothing under Node (1.256875ms)
+(node:12111) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/harbor_tours_agentified/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each shared action is a read for the callers it lists that the page's agents may call (5.273541ms)
+✔ each shared read takes the input of the page's action of that name (0.422334ms)
+✔ the shared state read matches the page's, without the page's own panels (22.959ms)
+✔ without a browser, the shared state read says it needs one (0.293084ms)
+✔ find_departures gives what the page gives (0.94975ms)
+✔ the shared booking is for the guesthouse and confirmed in this site's window (1.36325ms)
+✔ the shared booking refuses a trip the site would refuse, before any window opens (0.510833ms)
+✔ the shared booking keeps the visitor's name, email and phone in the window (0.501708ms)
+✔ the shared cancel is for the guesthouse, takes no input and reads only the private code (1.208958ms)
+✔ the shared cancel refuses at once when the chat kept no code (0.293584ms)
+✔ the shared cancel returns no code or details (0.339ms)
+(node:12112) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/harbor_tours_agentified/runtime/runner.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the look-up returns a documented record and leaves the page alone (27.242625ms)
+✔ the look-up refuses near misses (27.308875ms)
+✔ cancelling needs confirmation and a decline changes nothing (11.040166ms)
+✔ the cancel dialog shows the real call and changes nothing (4.911833ms)
+✔ only the cancel dialog's confirm button confirms (0.798667ms)
+✔ a cancellation the site would refuse opens no dialog (30.442584ms)
+✔ a partner's cancel action gets the runtime's dialog (4.577708ms)
+✔ an approved cancellation refreshes the page (6.708125ms)
+✔ an approved cancellation stores the same record as the page's button (3.304917ms)
+(node:12113) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/harbor_tours_agentified/js/calendar.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the dialog for three trips shows each trip, the total and the deadline (27.800042ms)
+✔ three trips reserved by the assistant and by the page store the same record (11.913792ms)
+✔ an add and a reservation work in one turn with the add's version (14.332125ms)
+✔ refusals that depend on the page's state open no dialog (14.581708ms)
+✔ text fields at their longest and smallest are accepted (9.65775ms)
+✔ a reservation refreshes the page's lists without moving focus (5.590333ms)
+✔ a reservation clears the form's old error messages (4.632209ms)
+✔ contact details never reach the model (7.409334ms)
+(node:12114) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/marrow_point_pizza_agentified/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (7.534584ms)
+✔ the shared action is a read for the callers it lists, with the page's input (3.460625ms)
+✔ the shared order is for the guesthouse and confirmed in this site's window (0.149916ms)
+✔ the shared order keeps the visitor's name and address in the window (1.215375ms)
+✔ the shared state read matches the page's, without the cart and the order (16.98675ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (3.476958ms)
+✔ the front agent is offered both partner networks (3.681125ms)
+✔ front agent reads page state through a website tool (5.426292ms)
+ℹ Each model call sends 6279 characters of system prompt and 4997 of tool definitions.
+✔ the read action gives today, the menu, the page facts and the cart (1.473708ms)
+✔ the add tool changes the cart and refuses an unknown ID (11.986209ms)
+✔ the set tool sets exact quantities and refuses bad lines (8.087916ms)
+✔ the cart operations refuse by returning and change nothing (2.23875ms)
+✔ line totals and the cart total match the menu prices (3.912834ms)
+✔ the page's own buttons use the same operations and keep focus in the cart (2.695833ms)
+✔ irreversible action needs confirmation and a decline changes nothing (6.247625ms)
+✔ each irreversible action has its own dialog words (0.635958ms)
+✔ the page has no template text left (0.214458ms)
+✔ the dialog shows the real call and changes nothing (6.151666ms)
+✔ only the dialog's confirm button confirms (2.402291ms)
+✔ a call the site would refuse opens no dialog (10.924958ms)
+✔ an order from an empty cart opens no dialog (2.858417ms)
+✔ the order takes only pickup or delivery (3.500208ms)
+✔ the page's own form shows the site's messages (1.905666ms)
+✔ a partner's action with the same name gets the runtime's dialog (1.674584ms)
+✔ a chat form that bundles the irreversible action runs nothing (1.753667ms)
+✔ other chat forms with several actions get the runtime's dialog (0.084583ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.143667ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.063ms)
+✔ an add and an order work in one visitor message (5.621667ms)
+✔ each text field at its limit is accepted (12.563625ms)
+✔ an approved order stores the same record as the page's own form (5.460584ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.116875ms)
+(node:12115) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/engine.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L1 fixture caller -> guesthouse: one card, then the partner's files and bridge, on the caller's model (61.2265ms)
+✔ L2 fixture caller -> guesthouse: the visitor's model is used by both sites (23.736667ms)
+✔ L3 fixture caller -> guesthouse: a decline contacts no one (10.526625ms)
+✔ L5 fixture caller -> guesthouse: the partner is not offered a call back (11.395042ms)
+ℹ The partner's network does not call http://localhost:8082/marrow_point_visitor_desk, so the test adds that call.
+✔ L6 fixture caller -> guesthouse: a second call is skipped and the partner runs once (14.914084ms)
+✔ L7 fixture caller -> guesthouse: a partner missing from allowed_peers is refused (6.8145ms)
+ℹ Consent cards shown: 1
+✔ L9 fixture caller -> guesthouse: a partner that fails validation never runs (14.46325ms)
+﹣ L11 fixture caller -> guesthouse: the partner reads what its site shares, in a frame on its own origin (15.897583ms) # The partner's site does not share website_search_rooms with http://localhost:8082, so its agents never get it (L1 and L4 check that).
+✔ L4 guesthouse -> tour site: one card, then the partner's files and bridge, on the caller's model (17.007958ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 guesthouse -> tour site: the visitor's model is used by both sites (15.502291ms)
+✔ L3 guesthouse -> tour site: a decline contacts no one (28.506917ms)
+✔ L5 guesthouse -> tour site: the partner is not offered a call back (23.230208ms)
+✔ L6 guesthouse -> tour site: a second call is skipped and the partner runs once (9.111958ms)
+✔ L7 guesthouse -> tour site: a partner missing from allowed_peers is refused (5.127292ms)
+ℹ Consent cards shown: 1
+✔ L9 guesthouse -> tour site: a partner that fails validation never runs (7.095167ms)
+✔ L11 guesthouse -> tour site: the partner reads what its site shares, in a frame on its own origin (15.639541ms)
+✔ L4 tour site -> guesthouse: one card, then the partner's files and bridge, on the caller's model (8.0245ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 tour site -> guesthouse: the visitor's model is used by both sites (6.698708ms)
+✔ L3 tour site -> guesthouse: a decline contacts no one (5.685875ms)
+✔ L5 tour site -> guesthouse: the partner is not offered a call back (5.840792ms)
+✔ L6 tour site -> guesthouse: a second call is skipped and the partner runs once (6.705334ms)
+✔ L7 tour site -> guesthouse: a partner missing from allowed_peers is refused (4.318875ms)
+ℹ Consent cards shown: 1
+✔ L9 tour site -> guesthouse: a partner that fails validation never runs (7.143209ms)
+✔ L11 tour site -> guesthouse: the partner reads what its site shares, in a frame on its own origin (10.609083ms)
+✔ L4 guesthouse -> pizza site: one card, then the partner's files and bridge, on the caller's model (7.385958ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 guesthouse -> pizza site: the visitor's model is used by both sites (4.428209ms)
+✔ L3 guesthouse -> pizza site: a decline contacts no one (3.362042ms)
+✔ L5 guesthouse -> pizza site: the partner is not offered a call back (4.495208ms)
+✔ L6 guesthouse -> pizza site: a second call is skipped and the partner runs once (3.684458ms)
+✔ L7 guesthouse -> pizza site: a partner missing from allowed_peers is refused (3.476541ms)
+ℹ Consent cards shown: 1
+✔ L9 guesthouse -> pizza site: a partner that fails validation never runs (3.032375ms)
+﹣ L11 guesthouse -> pizza site: the partner reads what its site shares, in a frame on its own origin (1.671167ms) # The partner's only read also reads its page's HTML, which needs a browser. The Chrome check runs it.
+✔ L4 pizza site -> guesthouse: one card, then the partner's files and bridge, on the caller's model (3.833ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 pizza site -> guesthouse: the visitor's model is used by both sites (4.385083ms)
+✔ L3 pizza site -> guesthouse: a decline contacts no one (3.317708ms)
+✔ L5 pizza site -> guesthouse: the partner is not offered a call back (4.203375ms)
+✔ L6 pizza site -> guesthouse: a second call is skipped and the partner runs once (4.344958ms)
+✔ L7 pizza site -> guesthouse: a partner missing from allowed_peers is refused (2.5255ms)
+ℹ Consent cards shown: 1
+✔ L9 pizza site -> guesthouse: a partner that fails validation never runs (3.434833ms)
+✔ L11 pizza site -> guesthouse: the partner reads what its site shares, in a frame on its own origin (7.010875ms)
+✔ L4 tour site -> pizza site: one card, then the partner's files and bridge, on the caller's model (4.1655ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 tour site -> pizza site: the visitor's model is used by both sites (3.622708ms)
+✔ L3 tour site -> pizza site: a decline contacts no one (1.992583ms)
+✔ L5 tour site -> pizza site: the partner is not offered a call back (4.249917ms)
+✔ L6 tour site -> pizza site: a second call is skipped and the partner runs once (3.027ms)
+✔ L7 tour site -> pizza site: a partner missing from allowed_peers is refused (2.447167ms)
+ℹ Consent cards shown: 1
+✔ L9 tour site -> pizza site: a partner that fails validation never runs (3.275ms)
+﹣ L11 tour site -> pizza site: the partner reads what its site shares, in a frame on its own origin (1.579125ms) # The partner's only read also reads its page's HTML, which needs a browser. The Chrome check runs it.
+✔ L4 pizza site -> tour site: one card, then the partner's files and bridge, on the caller's model (4.860208ms)
+ℹ Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+✔ L2 pizza site -> tour site: the visitor's model is used by both sites (4.364084ms)
+✔ L3 pizza site -> tour site: a decline contacts no one (2.916ms)
+✔ L5 pizza site -> tour site: the partner is not offered a call back (5.224583ms)
+✔ L6 pizza site -> tour site: a second call is skipped and the partner runs once (4.46825ms)
+✔ L7 pizza site -> tour site: a partner missing from allowed_peers is refused (3.741292ms)
+ℹ Consent cards shown: 1
+✔ L9 pizza site -> tour site: a partner that fails validation never runs (2.894ms)
+✔ L11 pizza site -> tour site: the partner reads what its site shares, in a frame on its own origin (4.500791ms)
+✔ L10 fixture caller -> tour site -> guesthouse: each hop asks first, all on the caller's model (3.796458ms)
+✔ L10 fixture caller -> tour site -> guesthouse: the tour site's own allowed_peers refuses the second hop (2.871375ms)
+✔ L8 the guesthouse keeps the skill's runtime and rules, and builds clean (57.877459ms)
+✔ L8 the tour site keeps the skill's runtime and rules, and builds clean (57.077625ms)
+✔ L8 the pizza site keeps the skill's runtime and rules, and builds clean (60.483916ms)
+✔ L8 the caller test site keeps the template's rules and builds clean (48.773666ms)
+✔ L8 the partner test site keeps the template's rules and builds clean (48.757ms)
+(node:12116) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/engine.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ time on a consent card does not count against the message's 90 seconds (24.171917ms)
+✔ the agents' own time still counts, and a call past the deadline asks nothing (1.011958ms)
+✔ a second call to the same partner is skipped without a card (1.218458ms)
+✔ two parallel calls to the same partner ask once (1.424166ms)
+✔ a declined call does not use up the partner's one call (1.083625ms)
+✔ time on the website-action confirmation does not count against the 90 seconds (2.187541ms)
+✔ time on the link prompt does not count against the 90 seconds (1.075583ms)
+✔ the visitor gets one dialog at a time, even from agents running at once (5.989292ms)
+✔ a dialog that fails does not hold up the next one (5.364333ms)
+(node:12117) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/runner.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a network served from a subfolder is found in the chain (0.911125ms)
+✔ a relative reference from a subfolder site is found in the chain (0.111791ms)
+✔ a network served from the root of its host is found in the chain (0.073959ms)
+✔ a different network or folder is not in the chain (0.067417ms)
+✔ an invalid reference is not reported as a cycle (0.067208ms)
+✔ inside a partner, a relative reference is read against the partner's site (0.297584ms)
+(node:12118) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/discovered-actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a discovered form is filled inside the parsed page, not the live one (23.414875ms)
+(node:12119) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/engine.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a visitor's model is used by every agent on both sites (20.845292ms)
+✔ with no visitor model, a partner runs on the caller's front-agent model (1.7215ms)
+✔ a model set only on the caller's front agent is passed to the partner (1.268292ms)
+✔ a partner stops at the caller's step limit, and the caller's agents keep theirs (3.298583ms)
+✔ a partner stops at a lower limit set on the caller's front agent (4.250833ms)
+✔ a relative address in a partner network points to the partner's site (1.133209ms)
+✔ a partner network whose name has a space runs (0.908875ms)
+✔ a front agent with a dict sly_data rule still calls its partner (0.619375ms)
+✔ sly_data goes to a partner, comes back and reaches the page, but no model (0.868625ms)
+✔ nothing comes back from a partner without both rules (1.153584ms)
+✔ with no to_upstream rule, the page gets no sly_data (0.512791ms)
+✔ the agent that calls a partner sets the rule for what it sends (1.334333ms)
+✔ a plain allow.sly_data rule only says what goes to a partner (9.196333ms)
+✔ with no key, the publisher-funded router is chosen and not called a mock (0.145709ms)
+✔ a visitor's own key goes to byok_router, never to the publisher-funded router (0.065083ms)
+✔ only the manifest makes a router publisher-funded (0.051125ms)
+✔ a partner network runs on the caller's publisher-funded router (0.029292ms)
+✔ the panel's key check matches only the publisher-funded router (0.073542ms)
+(node:12120) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/enter-key.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a plain Enter sends the message (0.413959ms)
+✔ an Enter while an input method composes does not send (0.081208ms)
+✔ Safari's confirming Enter, keyCode 229, does not send (0.058333ms)
+✔ other keys do not send (0.056083ms)
+(node:12121) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/hocon.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a '}' inside an array raises a parse error (0.7785ms)
+✔ well-formed arrays parse as before (0.447833ms)
+(node:12122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/in-use-line.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a known provider shows by name with the key's ending (0.650625ms)
+✔ every listed provider shows by name (0.138667ms)
+✔ another Provider URL shows as its host (0.078958ms)
+✔ the site's model is named when the visitor picked none (0.117042ms)
+✔ a key passed on by this site shows as via this site (0.064083ms)
+✔ no key and the mock router get their own line (0.055042ms)
+✔ a short key is not shown (0.072167ms)
+✔ a publisher-funded router says the site pays (0.049875ms)
+(node:12123) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/kernel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a list rule passes the fields it names (0.757875ms)
+✔ "*" in a list names a field, not every field (0.081209ms)
+✔ a dict rule passes, keeps back and renames fields (0.078833ms)
+✔ true passes every field and false passes none (0.058875ms)
+✔ with no sly_data, no form of rule throws (0.106416ms)
+✔ a plain string rule passes nothing (0.054083ms)
+✔ only the visitor's own fields pass (0.098208ms)
+✔ a plain allow.sly_data rule counts only with no to_downstream rule (0.104709ms)
+(node:12124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/llm.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Gemini's two calls in one step stay two calls, and the first keeps its signature (14.972416ms)
+✔ the next request sends the signature back on the call it came with (0.408208ms)
+✔ numbered pieces of two calls are joined as before (0.272458ms)
+✔ with no index, a piece with no id joins the call before it (0.2345ms)
+✔ a call with no arguments goes back with "{}" (1.854208ms)
+✔ two calls that are both numbered 0 stay two calls (0.351667ms)
+✔ two calls with index null stay two calls (0.421917ms)
+✔ two Gemini calls with empty or no ids keep their own names, arguments and signatures (0.463834ms)
+✔ pieces of two calls that interleave stay two calls (0.298958ms)
+✔ a numbered call whose name is split is one call (0.1995ms)
+✔ numbered calls that start out of order come out in index order (0.152333ms)
+✔ a publisher-funded client sends no key (0.220875ms)
+✔ a plain router with no key stops before any request (0.134083ms)
+✔ a publisher-funded refusal is shown as written and keeps its status (0.554625ms)
+✔ a provider's JSON error reaches the visitor as a short message (0.168584ms)
+✔ the visitor's key is removed from a provider's error and the trace (0.151125ms)
+(node:12125) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/model.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ against Google's list, a Gemini model passes with or without models/ (0.837958ms)
+✔ against a list with no prefix, a model typed with models/ fails (0.080083ms)
+✔ a quoted model name is compared without its quotes (0.065208ms)
+✔ an empty or missing list includes no model (0.780416ms)
+(node:12126) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/byok.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ start() sends an S256 challenge, a state and the key label (3.56975ms)
+✔ a finished sign-in clears the address, saves the key and uses it (16.230042ms)
+✔ a reply with the wrong state is refused (0.605416ms)
+✔ a code OpenRouter refuses saves nothing (1.932208ms)
+✔ a code older than 10 minutes is refused (1.293667ms)
+✔ an unanswered key exchange times out (51.210834ms)
+✔ a page's own code parameter is left alone (0.165916ms)
+✔ coming back without a code cancels the sign-in (0.506667ms)
+✔ connecting again keeps one OpenRouter setup (2.124667ms)
+✔ the key settings link uses the key's SHA-256 (0.542208ms)
+✔ the Connect button needs its own secure tab (0.141959ms)
+(node:12127) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/byok.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ start() sends the origin, an S256 challenge, a state and the suggested limits (3.015875ms)
+✔ a finished sign-in clears the address, saves the key and uses it (13.356666ms)
+✔ an EU key is saved for the EU API (0.962084ms)
+✔ a reply with the wrong state is refused (1.067458ms)
+✔ a reply from another issuer is refused (0.522375ms)
+✔ a code otari.ai refuses saves nothing (0.697167ms)
+✔ cancelling on the consent screen saves nothing (0.444917ms)
+✔ a page's own code parameter is left alone (0.136625ms)
+✔ connecting again keeps one Otari setup (2.353666ms)
+✔ the Connect button needs its own secure tab (0.205375ms)
+✔ a site on this computer's own address signs in (0.879125ms)
+✔ an unknown key saved in the panel never reaches the publisher-funded router (5950.360625ms)
+(node:12129) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/engine.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a partner that fails while it runs fails the call to it (24.337292ms)
+✔ a partner that answers completes the call to it (1.621208ms)
+(node:12130) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/provider-http-error.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a Google 429 says the limit is reached and what to do (0.998083ms)
+✔ an OpenAI 401 says the key was not accepted (0.144ms)
+✔ a 403 asks to check the key and the model (0.075875ms)
+✔ an HTML error page is not shown to the visitor (0.219875ms)
+✔ string errors, detail fields and plain text are found (0.114666ms)
+✔ a relative router URL and an empty reply give a plain message (0.070375ms)
+✔ a long reply is shortened for the chat and capped for the trace (0.116083ms)
+(node:12131) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/remote.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a full partner address names its own folder and network (0.766583ms)
+✔ a relative partner address is read against the folder of the network that lists it (0.118417ms)
+✔ the cache and the cycle check use the same key as peerOf (1.302334ms)
+✔ an address that is not a URL raises a TypeError (0.106083ms)
+✔ a partner's network name is decoded (0.111708ms)
+✔ a name that is not valid encoding stays as it is (0.074875ms)
+(node:12132) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a toolbox network passes the runtime's validation (1.215333ms)
+✔ each agent gets only the actions its toolbox agents name (1.090583ms)
+✔ a subagent's action call reaches the page (6.356583ms)
+✔ an irreversible action from a toolbox agent still asks first (2.465958ms)
+✔ a partner network's toolbox agents get only the actions its bridge shares (0.404541ms)
+✔ an older network file without toolbox agents gives every agent its actions (0.23025ms)
+✔ an older partner network file keeps the actions its bridge shares (0.145334ms)
+✔ bad toolbox agents are left out with a note; REST ones keep their kind (0.7265ms)
+✔ the website-tools note reaches only agents that have website tools (0.648208ms)
+✔ in an older network file every agent gets the website-tools note (0.468ms)
+(node:12133) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the visitor's own site gets its local-only actions as tools (1.882667ms)
+✔ a partner network gets only the actions its bridge shares and lists in agentTools (0.316625ms)
+✔ each refused action gets its reason (0.250083ms)
+✔ a partner's calls are checked again when the model makes them (4.570125ms)
+✔ only the page's own irreversible actions ask the page's dialog (0.401083ms)
+(node:12134) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/actions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the registry gives an action only the keys it reads and keeps its writes off the result (1.328ms)
+✔ a malformed slyData policy is refused at registration (0.331042ms)
+✔ a website tool's code joins sly_data and never the model's receipt (2.057375ms)
+✔ an action with no slyData policy cannot change sly_data (0.222791ms)
+✔ an action that writes null changes nothing (0.213583ms)
+✔ the chat keeps what its front agent sends up until a new chat (0.134459ms)
+(node:12135) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/trusted-types.js?load=1 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the runtime's policy is agentify-website, created once, passing strings unchanged (1.895166ms)
+✔ without Trusted Types the strings stay strings (0.38525ms)
+✔ a page that does not allow the policy's name gets plain strings (0.321292ms)
+✔ every HTML write, HTML parse and worker start uses the policy, in the runtime, the templates and each example site (98.265875ms)
+✔ each example has the skill's trusted-types.js (2.022708ms)
+(node:12136) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/ui.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a hosted Otari key fills in hosted Otari, the first provider (0.466709ms)
+✔ an Otari EU key fills in the EU gateway (0.087417ms)
+✔ the panel shows one Otari button (0.378166ms)
+✔ a self-hosted Otari key matches no provider (0.058666ms)
+✔ a Google AI Studio key fills in Gemini under the name Google's model list uses (0.063333ms)
+✔ an AQ. key fills in Google AI Studio (0.051ms)
+✔ an OpenRouter key fills in OpenRouter (0.057833ms)
+✔ the other providers still match their keys (0.066541ms)
+✔ the clean fixture builds with no findings and passes --check (107.020083ms)
+✔ the bridge page is the template and its manifest shares no actions (51.397792ms)
+✔ --check fails on an edited bridge manifest (95.014084ms)
+✔ --check fails on a missing bridge page (94.589ms)
+✔ a manifest without actions gets no bridge (50.837667ms)
+✔ actions without a bridge is an error (47.635792ms)
+✔ a bridge outside bridge/ is an error (47.762792ms)
+✔ a partner given as a path is an error (44.743834ms)
+✔ a partner URL must end in the network name (175.674375ms)
+✔ http is an error except on localhost and 127.0.0.1, which get a note before hosting (185.963ms)
+✔ a partner origin missing from allowed_peers is an error (44.058209ms)
+✔ an MCP origin missing from allowed_peers is an error (90.149583ms)
+✔ the open peer policy warns (47.2095ms)
+✔ a partner without a link label is an error (44.44675ms)
+✔ instructions that never name the partner tool warn (47.394416ms)
+✔ a partner caller without partner rules warns (47.067167ms)
+✔ partner rules without a partner warn (46.091458ms)
+✔ link_slots warns (45.804916ms)
+✔ a non-empty linking.imports warns (45.461792ms)
+✔ an allowed_peers entry that is not an origin warns (47.684208ms)
+✔ an unused allowed_peers origin warns (47.339833ms)
+✔ old peer rules warn (47.903792ms)
+✔ a bridge-actions.js in bridge/ is named in the bridge's manifest (90.264417ms)
+✔ partner rules that differ from the template warn (47.418083ms)
+✔ two partners that become one tool name are an error (45.851416ms)
+✔ a partner listed twice is an error (45.520792ms)
+✔ a partner named like the agent's own tool is an error, in either order (90.494542ms)
+✔ a read action with a hyphen fills the partner rule with no warning (47.738041ms)
+✔ a CRLF checkout builds and passes --check with no findings (95.7505ms)
+✔ a website tool that no instructions name builds with no warning (47.782708ms)
+✔ the instruction budget is 5,000 characters (182.885542ms)
+✔ a publisher-funded base_url used as byok_router is an error (44.864458ms)
+✔ a publisher-funded router with its own byok_router builds clean (47.211ms)
+✔ a website action listed by name builds, and the build adds its toolbox agent (89.170625ms)
+✔ a toolbox agent written in full builds, and the build adds no second one (49.331083ms)
+✔ a front agent and a subagent can list the same website action (45.402959ms)
+✔ a website_* name whose action is not in agentTools is an error (46.022542ms)
+✔ a toolbox agent must have its toolbox tool's name (44.512291ms)
+✔ a toolbox agent for the bare action name is an error (45.887292ms)
+✔ a toolbox agent must name an action in agentTools (45.219375ms)
+✔ an action in agentTools that no agent lists fails and says what to add (44.95925ms)
+✔ a front agent whose instructions name the read action must list it (47.07525ms)
+✔ a front agent may list no website tools (48.425167ms)
+(node:12139) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/action-transport.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a good partner passes and prints the lines to paste (37.93675ms)
+✔ a manifest without CORS for the caller fails (38.507458ms)
+✔ a partner with actions but no bridge fails (4.587542ms)
+✔ a wrong network name fails (1.495833ms)
+✔ X-Frame-Options and a narrow frame-ancestors fail (25.90075ms)
+✔ frame-ancestors sources match like a browser (0.303833ms)
+✔ a cross-origin redirect fails and a same-origin one warns (11.689792ms)
+✔ an MCP server on the partner's own origin is marked no consent card (8.593916ms)
+✔ a partner's toolbox agent with no URL is named as a website action (7.746459ms)
+✔ a call back to the caller's origin is marked as skipped (8.153958ms)
+✔ --origin equal to the partner's own origin warns (8.801208ms)
+✔ a partner whose bridge shares nothing is reported, and the start of its instructions is printed (7.951625ms)
+✔ a check with no --origin prints the lines for a calling site (8.314208ms)
+✔ link slots warn (16.786333ms)
+✔ a links.json that callers cannot read only warns (8.663875ms)
+✔ a partner without actions needs no bridge (3.176459ms)
+✔ an https partner passes through a stand-in fetch (1.227375ms)
+✔ the nsdeploy bridge layout passes (8.569375ms)
+✔ a bridge script without a JavaScript type fails (6.534125ms)
+✔ a network that fails validation fails (7.71275ms)
+✔ bad partner URLs fail before any fetch (1.366042ms)
+✔ a partner that is not running fails with that reason (3.372167ms)
+✔ the built and served fixture passes as a command (208.124541ms)
+✔ only the public files get the CORS header (108.594958ms)
+✔ the sandbox worker gets its Content-Security-Policy (74.808042ms)
+✔ nothing limits framing and nothing is cached (90.436666ms)
+✔ paths outside the site folder are refused (65.708292ms)
+✔ files get the right content types (75.168042ms)
+✔ the log holds no header values (59.290209ms)
+✔ --open-as changes only the printed URL (143.98925ms)
+ℹ tests 411
+ℹ suites 0
+ℹ pass 408
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 6207.062208

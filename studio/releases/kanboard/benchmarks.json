@@ -1,0 +1,214 @@
+{
+  "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+  "scenarioPlan": [
+    {
+      "name": "board_task_records",
+      "read": [
+        "{titles.0}",
+        "{titles.1}"
+      ]
+    },
+    {
+      "clickText": "{titles.0}",
+      "ready": "#task-view"
+    },
+    {
+      "name": "task_record_detail",
+      "read": [
+        "{titles.0}"
+      ]
+    },
+    {
+      "back": true,
+      "ready": "table#board"
+    },
+    {
+      "click": ".board-add-icon a",
+      "ready": "#modal-content #form-title"
+    },
+    {
+      "name": "draft_task_title",
+      "field": "#modal-content #form-title"
+    }
+  ],
+  "allMeasurementsUnchanged": true,
+  "chrome": "159.0.8154.60",
+  "measuredAt": "2026-12-16T17:48:37.543Z",
+  "capabilities": [
+    {
+      "name": "overview_project_totals",
+      "screen": "Dashboard",
+      "rawHtmlBytes": 38896,
+      "visibleTextBytes": 764,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 569,
+      "rawTokens": 9724,
+      "structuredTokens": 780,
+      "payloadReductionPct": 91.98632250102838,
+      "tokenReductionRatio": 12.466666666666667
+    },
+    {
+      "name": "overview_grouped_assignments",
+      "screen": "Dashboard",
+      "rawHtmlBytes": 38896,
+      "visibleTextBytes": 764,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 405,
+      "rawTokens": 9724,
+      "structuredTokens": 739,
+      "payloadReductionPct": 92.40795968737145,
+      "tokenReductionRatio": 13.158322056833558
+    },
+    {
+      "name": "board_task_records",
+      "screen": "Board",
+      "rawHtmlBytes": 53631,
+      "visibleTextBytes": 400,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 273,
+      "rawTokens": 13408,
+      "structuredTokens": 706,
+      "payloadReductionPct": 94.73998247282356,
+      "tokenReductionRatio": 18.991501416430594
+    },
+    {
+      "name": "dashboard_sidebar_links",
+      "screen": "Dashboard",
+      "rawHtmlBytes": 38896,
+      "visibleTextBytes": 764,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 464,
+      "rawTokens": 9724,
+      "structuredTokens": 753,
+      "payloadReductionPct": 92.25627313862609,
+      "tokenReductionRatio": 12.913678618857901
+    },
+    {
+      "name": "task_record_detail",
+      "screen": "Task detail",
+      "rawHtmlBytes": 32613,
+      "visibleTextBytes": 645,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 133,
+      "rawTokens": 8154,
+      "structuredTokens": 671,
+      "payloadReductionPct": 91.77935179223009,
+      "tokenReductionRatio": 12.152011922503727
+    },
+    {
+      "name": "assigned_task_list",
+      "screen": "My tasks",
+      "rawHtmlBytes": 28985,
+      "visibleTextBytes": 515,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 283,
+      "rawTokens": 7247,
+      "structuredTokens": 708,
+      "payloadReductionPct": 90.23287907538382,
+      "tokenReductionRatio": 10.235875706214689
+    },
+    {
+      "name": "assigned_subtask_list",
+      "screen": "My subtasks",
+      "rawHtmlBytes": 14746,
+      "visibleTextBytes": 202,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 32,
+      "rawTokens": 3687,
+      "structuredTokens": 645,
+      "payloadReductionPct": 82.5037298250373,
+      "tokenReductionRatio": 5.716279069767442
+    },
+    {
+      "name": "draft_dashboard_search",
+      "screen": "Dashboard",
+      "rawHtmlBytes": 38896,
+      "visibleTextBytes": 764,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 26,
+      "rawTokens": 9724,
+      "structuredTokens": 644,
+      "payloadReductionPct": 93.38235294117646,
+      "tokenReductionRatio": 15.099378881987578
+    },
+    {
+      "name": "draft_task_title",
+      "screen": "New task",
+      "rawHtmlBytes": 63221,
+      "visibleTextBytes": 839,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 26,
+      "rawTokens": 15806,
+      "structuredTokens": 644,
+      "payloadReductionPct": 95.92856803910094,
+      "tokenReductionRatio": 24.543478260869566
+    },
+    {
+      "name": "draft_project_name",
+      "screen": "New project",
+      "rawHtmlBytes": 42223,
+      "visibleTextBytes": 1053,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 26,
+      "rawTokens": 10556,
+      "structuredTokens": 644,
+      "payloadReductionPct": 93.90379650901167,
+      "tokenReductionRatio": 16.391304347826086
+    },
+    {
+      "name": "draft_group_name",
+      "screen": "New group",
+      "rawHtmlBytes": 14479,
+      "visibleTextBytes": 94,
+      "webmcpCatalogBytes": 2548,
+      "webmcpResponseBytes": 26,
+      "rawTokens": 3620,
+      "structuredTokens": 644,
+      "payloadReductionPct": 82.222529180192,
+      "tokenReductionRatio": 5.62111801242236
+    }
+  ],
+  "payloadReductionPct": 92.25627313862609,
+  "tokenReductionRatio": 12.913678618857901,
+  "scenario": {
+    "manualSteps": 8,
+    "agentSteps": 6,
+    "agentToolCalls": 3,
+    "stepsEliminated": 2,
+    "manualMs": 223.69612499999994,
+    "agentMs": 206.88579199999958,
+    "agentToolMs": 4.363540999999714,
+    "manualTransitions": 2,
+    "agentTransitions": 2,
+    "manualActions": [
+      "read",
+      "read",
+      "click",
+      "read",
+      "back",
+      "click",
+      "focus",
+      "type"
+    ],
+    "agentActions": [
+      "tool",
+      "click",
+      "tool",
+      "back",
+      "click",
+      "tool"
+    ],
+    "verified": true,
+    "unchangedState": true,
+    "tables": [
+      "tasks",
+      "projects",
+      "users",
+      "project_has_users",
+      "groups",
+      "subtasks",
+      "columns",
+      "comments"
+    ]
+  }
+}

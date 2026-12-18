@@ -1,0 +1,149 @@
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.stage .quiet {
+  opacity: 0.28;
+}
+.stage .signal {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 110;
+  opacity: 0;
+  pointer-events: none;
+}
+.stage:is([data-phase='route'], [data-phase='consent']) .coordinator rect {
+  stroke: var(--action);
+  stroke-width: 3;
+}
+.stage:is([data-phase='peers'], [data-phase='done']) .shield {
+  fill: var(--success);
+  stroke: var(--success);
+}
+.stage:is([data-phase='peers'], [data-phase='done']) .peer rect {
+  stroke: var(--success);
+  stroke-width: 2.5;
+}
+.stage:is([data-phase='peers'], [data-phase='done']) .tick {
+  stroke: var(--on-action);
+}
+@keyframes travel {
+  from {
+    stroke-dashoffset: 6;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+}
+@keyframes consent {
+  50% {
+    stroke-width: 5;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0.94;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a,
+  .stage [data-route],
+  .stage rect,
+  .stage .shield {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      stroke 200ms,
+      fill 200ms;
+  }
+  .stage [data-route] {
+    transition: opacity 180ms var(--ease-out);
+  }
+  button:is(
+      .primary,
+      .outline,
+      .segments button,
+      .toolbar button,
+      #issue,
+      #approve,
+      #ns-send
+    ):active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  .stage[data-phase='input'] .incoming {
+    animation: travel var(--phase-duration) linear;
+  }
+  .stage[data-phase='route'] .routing {
+    animation: travel var(--phase-duration) linear;
+  }
+  .stage[data-phase='consent'] .outgoing {
+    animation: travel var(--phase-duration) linear;
+  }
+  .stage[data-phase='consent'] .shield {
+    animation: consent var(--phase-duration);
+  }
+  .desk main > :is(.portfolio, .content),
+  body > main {
+    animation: enter 140ms var(--ease-out);
+  }
+  :is(.filters, .segments, #evidence .toolbar) button[aria-pressed='true'] {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    box-shadow: none;
+  }
+  :is(.filters, .segments, #evidence .toolbar)
+    button[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--seat, var(--tint));
+    border-radius: inherit;
+    transform-origin: left;
+    animation: seat 220ms var(--ease-out);
+  }
+  .segments button[aria-pressed='true']::before {
+    --seat: var(--paper);
+  }
+}
+@keyframes seat {
+  from {
+    transform: translateX(var(--offset, 0px)) scaleX(var(--ratio, 1));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (min-width: 2200px) {
+  html:root {
+    font-size: clamp(16px, 0.68vw, 19px);
+  }
+}
+@media (min-width: 3200px) {
+  html:root {
+    font-size: clamp(19px, 0.55vw, 22px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-phase='peers'] .finalLeg {
+    animation: travel var(--phase-duration) linear;
+  }
+}
+.stage {
+  background: var(--card);
+  outline: 1px solid var(--border);
+}

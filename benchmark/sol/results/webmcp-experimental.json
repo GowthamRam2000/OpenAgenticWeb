@@ -1,0 +1,20 @@
+{
+  "chrome": "159.0.8154.60",
+  "headless": true,
+  "args": [
+    "--enable-blink-features=WebMCP,ModelContextTesting"
+  ],
+  "observed": {
+    "secureContext": true,
+    "window.toolManager": false,
+    "document.modelContext": true,
+    "navigator.modelContext": false,
+    "formReflection": false,
+    "registration": {
+      "registered": true,
+      "testingMethods": [],
+      "duplicateError": "InvalidStateError",
+      "sameNameAfterAbort": true
+    }
+  }
+}

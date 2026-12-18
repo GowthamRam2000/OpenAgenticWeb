@@ -1,0 +1,18 @@
+model_provider = "azure"
+model = "oaw-sol"
+model_reasoning_effort = "medium"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+web_search = "disabled"
+
+[model_providers.azure]
+name = "Azure OpenAI"
+base_url = "https://aoai-orag-dev-gowtham01.openai.azure.com/openai/v1"
+env_key = "OAW_ENTRA_TOKEN"
+wire_api = "responses"
+request_max_retries = 2
+stream_max_retries = 2
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["OAW_ENTRA_TOKEN","AZURE_*","OPENAI_*"]

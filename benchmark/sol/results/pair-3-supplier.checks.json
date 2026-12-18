@@ -1,0 +1,11 @@
+{
+  "job": "pair-3-supplier",
+  "runtime_match": true,
+  "actions": [
+    "get_order_minimum"
+  ],
+  "build-supplier_assistant": true,
+  "tests": true,
+  "conformance": true,
+  "check_seconds": 7.1
+}

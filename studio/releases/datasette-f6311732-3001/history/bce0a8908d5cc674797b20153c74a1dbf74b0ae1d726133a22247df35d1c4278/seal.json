@@ -1,0 +1,11 @@
+{
+  "browser-metadata.json": "c053df512b8dfa631f5da38b5a3b8fc3cd963beeedc502d837189352ec386dd6",
+  "conversion.patch": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+  "manifest.json": "53b3bc7bbe71b66119d99518f3cb55a2b6c61fa8c0dedf0d0de52faa2cf98f62",
+  "recipe.json": "db990e9a21e3f717e59826c26d7b68ce06c6ab1c6e9af8c594c2f2b2e7647e01",
+  "requirements.lock": "bc80fe1876e48a431dd58ec5ded78fd0488da6d5234fa0e30af99d42beb094bd",
+  "run.json": "7f90fa25832935741c0a2ceafddb2c27b57e89467a4f41291482afa7ad3a74fd",
+  "state.json": "c0cea05ca93eaa2663f80eb85c671100d3b288bf11f366f788fce2c41ea76238",
+  "tools.js": "65a4a4aa356d37206d68c9b52c414afd36d1a937a45724c2b276a58c6faedf42",
+  "usage.json": "9a725c74a1da12904e0452694030afd20558522d214f241e1c4355a84701fa40"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "1001",
+  "capabilities": [
+    {
+      "name": "get_account_terms",
+      "source": "source/trade.js:6"
+    },
+    {
+      "name": "prepare_rfq",
+      "source": "source/index.html:3"
+    },
+    {
+      "name": "submit_rfq",
+      "source": "source/trade.js:7"
+    },
+    {
+      "name": "login",
+      "source": "source/trade.js:8"
+    }
+  ],
+  "source": "36784d66e189168f0ef7e6a7d02ae03eabdbdd2adc62ec64ee2393f7e9675c7c",
+  "digest": "d6ed2ae7ac9aed35d079de1f9f07b9bf6c7c5a324798d3dc10212a7b42511e05",
+  "seconds": 33.8,
+  "started": "2026-12-16T15:05:36Z",
+  "usage": {
+    "input_tokens": 93264,
+    "cached_input_tokens": 77003,
+    "cache_write_input_tokens": 16240,
+    "output_tokens": 4320,
+    "reasoning_output_tokens": 263
+  },
+  "checks": [
+    "WebMCP discovery",
+    "Signed-out access denied",
+    "Account terms match the application",
+    "Minimum quantity enforced",
+    "Revised terms checked before drafting",
+    "Cancellation preserves the draft",
+    "One confirmed manual request",
+    "Expired session denied",
+    "Manual workflow without agent tools"
+  ],
+  "chrome": "159.0.8154.60",
+  "verified": "2026-12-16T15:15:33.601Z"
+}

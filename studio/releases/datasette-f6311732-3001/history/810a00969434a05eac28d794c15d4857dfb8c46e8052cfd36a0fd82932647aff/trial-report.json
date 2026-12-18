@@ -1,0 +1,179 @@
+{
+  "digest": "810a00969434a05eac28d794c15d4857dfb8c46e8052cfd36a0fd82932647aff",
+  "title": "Datasette",
+  "days": 30,
+  "preview": {
+    "median": null,
+    "trials": 0,
+    "goals": 0,
+    "verified": 0,
+    "unavailable": 0,
+    "calls": 0,
+    "ok": 0,
+    "declined": 0,
+    "p95": null,
+    "last": null,
+    "units": null
+  },
+  "agent": {
+    "median": 3929,
+    "trials": 1,
+    "goals": 3,
+    "verified": 3,
+    "unavailable": 0,
+    "calls": 3,
+    "ok": 3,
+    "declined": 0,
+    "p95": 1.6,
+    "last": 1797437963426,
+    "units": null
+  },
+  "workflows": [
+    {
+      "label": "Visible table records",
+      "effect": "read",
+      "median": 4250,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.2,
+      "last": 1797437955614,
+      "units": 3,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "label": "Result summary",
+      "effect": "read",
+      "median": 3929,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.4,
+      "last": 1797437959719,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "label": "Filter value draft",
+      "effect": "draft",
+      "median": 3523,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.6,
+      "last": 1797437963426,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": 1797437963426,
+      "kind": "goal",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "verified",
+      "ms": 3523,
+      "units": 1,
+      "reason": null,
+      "label": "Filter value draft"
+    },
+    {
+      "at": 1797437961683,
+      "kind": "agent",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "succeeded",
+      "ms": 1.6,
+      "units": null,
+      "reason": null,
+      "label": "Filter value draft"
+    },
+    {
+      "at": 1797437959719,
+      "kind": "goal",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "verified",
+      "ms": 3929,
+      "units": 1,
+      "reason": null,
+      "label": "Result summary"
+    },
+    {
+      "at": 1797437957283,
+      "kind": "agent",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "succeeded",
+      "ms": 1.4,
+      "units": null,
+      "reason": null,
+      "label": "Result summary"
+    },
+    {
+      "at": 1797437955614,
+      "kind": "goal",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "verified",
+      "ms": 4250,
+      "units": 3,
+      "reason": null,
+      "label": "Visible table records"
+    },
+    {
+      "at": 1797437953495,
+      "kind": "agent",
+      "trial": "1ed42525-6b86-4891-916d-c9a11fdbe605",
+      "status": "succeeded",
+      "ms": 1.2,
+      "units": null,
+      "reason": null,
+      "label": "Visible table records"
+    }
+  ]
+}

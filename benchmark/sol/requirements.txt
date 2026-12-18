@@ -1,0 +1,5 @@
+# Python 3.14+ (verified with 3.14.7). No PyPI packages required.
+# Do not install npm packages via pip. Reproduce with npm ci --ignore-scripts.
+# Toolchain: Codex CLI 0.178.0, Node 24.20.0, npm 11.19.0, Azure CLI 2.84.0,
+# Chrome 159.0.8154.60, Git, Bash. Node packages pinned in package-lock.json.
+# Public skill and verifier commit: 329ed5c840fdba845880401ff4c1fe3394a7a8c9.

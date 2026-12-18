@@ -1,0 +1,1047 @@
+{
+  "at": "2026-12-17T14:57:19.024Z",
+  "summary": [
+    {
+      "app": "Datasette",
+      "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+      "scope": "public",
+      "before": 34,
+      "after": 93,
+      "band": "Agent-ready"
+    },
+    {
+      "app": "RetailCheck",
+      "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+      "scope": "public",
+      "before": 40,
+      "after": 97,
+      "band": "Agent-ready"
+    },
+    {
+      "app": "Kanboard",
+      "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+      "scope": "protected",
+      "before": 49,
+      "after": null,
+      "band": "Protected"
+    }
+  ],
+  "apps": [
+    {
+      "app": "Datasette",
+      "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+      "before": {
+        "at": "2026-12-17T14:57:18.843Z",
+        "scope": "public",
+        "status": 200,
+        "language": null,
+        "publicUrl": "/branch_directory/branches",
+        "score": 34,
+        "band": "Not ready",
+        "earned": 34,
+        "possible": 100,
+        "sections": {
+          "universal": {
+            "earned": 26,
+            "possible": 60,
+            "max": 60
+          },
+          "protocol": {
+            "earned": 8,
+            "possible": 40,
+            "max": 40
+          }
+        },
+        "checks": [
+          {
+            "id": "page_accessible",
+            "section": "universal",
+            "points": 12,
+            "status": "pass",
+            "pass": true,
+            "earned": 12,
+            "advice": null
+          },
+          {
+            "id": "user_agents_allowed",
+            "section": "universal",
+            "points": 6,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Review robots.txt for user-triggered agents."
+          },
+          {
+            "id": "search_crawlers_allowed",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Review robots.txt for answer-engine crawlers."
+          },
+          {
+            "id": "raw_html_content",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "semantic_html",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Add main, navigation, header and section or article landmarks."
+          },
+          {
+            "id": "accessible_icons",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "labelled_forms",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Associate visible inputs with labels."
+          },
+          {
+            "id": "image_alt_text",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "h1_heading",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "json_ld",
+            "section": "universal",
+            "points": 5,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Describe the public page with valid Schema.org JSON-LD."
+          },
+          {
+            "id": "meta_og",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Add description, og:title and og:description."
+          },
+          {
+            "id": "sitemap_xml",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate sitemap.xml for approved public URLs."
+          },
+          {
+            "id": "llms_txt",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Provide llms.txt with an H1 and verified public links."
+          },
+          {
+            "id": "freshness",
+            "section": "universal",
+            "points": 2,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Include a reliable modification date."
+          },
+          {
+            "id": "wwaw_manifest",
+            "section": "protocol",
+            "points": 10,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate WWAW networks, front_man, hocon and approved CORS origins."
+          },
+          {
+            "id": "wwaw_network_links",
+            "section": "protocol",
+            "points": 8,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Verify links.json and the referenced same-origin network definition."
+          },
+          {
+            "id": "webmcp_or_actions",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "discovery_cards",
+            "section": "protocol",
+            "points": 6,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+          },
+          {
+            "id": "canonical_and_markdown",
+            "section": "protocol",
+            "points": 8,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Declare language and canonical URL and provide a public Markdown representation."
+          }
+        ],
+        "llmsFull": false,
+        "protection": null,
+        "summary": "Public readiness · 34/100"
+      },
+      "after": {
+        "at": "2026-12-17T14:57:18.879Z",
+        "scope": "public",
+        "status": 200,
+        "language": "en",
+        "publicUrl": "/branch_directory/branches",
+        "score": 93,
+        "band": "Agent-ready",
+        "earned": 93,
+        "possible": 100,
+        "sections": {
+          "universal": {
+            "earned": 53,
+            "possible": 60,
+            "max": 60
+          },
+          "protocol": {
+            "earned": 40,
+            "possible": 40,
+            "max": 40
+          }
+        },
+        "checks": [
+          {
+            "id": "page_accessible",
+            "section": "universal",
+            "points": 12,
+            "status": "pass",
+            "pass": true,
+            "earned": 12,
+            "advice": null
+          },
+          {
+            "id": "user_agents_allowed",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "search_crawlers_allowed",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "raw_html_content",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "semantic_html",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Add main, navigation, header and section or article landmarks."
+          },
+          {
+            "id": "accessible_icons",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "labelled_forms",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Associate visible inputs with labels."
+          },
+          {
+            "id": "image_alt_text",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "h1_heading",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "json_ld",
+            "section": "universal",
+            "points": 5,
+            "status": "pass",
+            "pass": true,
+            "earned": 5,
+            "advice": null
+          },
+          {
+            "id": "meta_og",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "sitemap_xml",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "llms_txt",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "freshness",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "wwaw_manifest",
+            "section": "protocol",
+            "points": 10,
+            "status": "pass",
+            "pass": true,
+            "earned": 10,
+            "advice": null
+          },
+          {
+            "id": "wwaw_network_links",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "webmcp_or_actions",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "discovery_cards",
+            "section": "protocol",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "canonical_and_markdown",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          }
+        ],
+        "llmsFull": true,
+        "protection": null,
+        "summary": "Public readiness · 93/100"
+      },
+      "overlay": true
+    },
+    {
+      "app": "RetailCheck",
+      "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+      "before": {
+        "at": "2026-12-17T14:57:17.285Z",
+        "scope": "public",
+        "status": 200,
+        "language": "en",
+        "publicUrl": "/products.html",
+        "score": 40,
+        "band": "Partly ready",
+        "earned": 40,
+        "possible": 100,
+        "sections": {
+          "universal": {
+            "earned": 32,
+            "possible": 60,
+            "max": 60
+          },
+          "protocol": {
+            "earned": 8,
+            "possible": 40,
+            "max": 40
+          }
+        },
+        "checks": [
+          {
+            "id": "page_accessible",
+            "section": "universal",
+            "points": 12,
+            "status": "pass",
+            "pass": true,
+            "earned": 12,
+            "advice": null
+          },
+          {
+            "id": "user_agents_allowed",
+            "section": "universal",
+            "points": 6,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Review robots.txt for user-triggered agents."
+          },
+          {
+            "id": "search_crawlers_allowed",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Review robots.txt for answer-engine crawlers."
+          },
+          {
+            "id": "raw_html_content",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "semantic_html",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "accessible_icons",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "labelled_forms",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Associate visible inputs with labels."
+          },
+          {
+            "id": "image_alt_text",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "h1_heading",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "json_ld",
+            "section": "universal",
+            "points": 5,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Describe the public page with valid Schema.org JSON-LD."
+          },
+          {
+            "id": "meta_og",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Add description, og:title and og:description."
+          },
+          {
+            "id": "sitemap_xml",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate sitemap.xml for approved public URLs."
+          },
+          {
+            "id": "llms_txt",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Provide llms.txt with an H1 and verified public links."
+          },
+          {
+            "id": "freshness",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "wwaw_manifest",
+            "section": "protocol",
+            "points": 10,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate WWAW networks, front_man, hocon and approved CORS origins."
+          },
+          {
+            "id": "wwaw_network_links",
+            "section": "protocol",
+            "points": 8,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Verify links.json and the referenced same-origin network definition."
+          },
+          {
+            "id": "webmcp_or_actions",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "discovery_cards",
+            "section": "protocol",
+            "points": 6,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+          },
+          {
+            "id": "canonical_and_markdown",
+            "section": "protocol",
+            "points": 8,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Declare language and canonical URL and provide a public Markdown representation."
+          }
+        ],
+        "llmsFull": false,
+        "protection": null,
+        "summary": "Public readiness · 40/100"
+      },
+      "after": {
+        "at": "2026-12-17T14:57:17.312Z",
+        "scope": "public",
+        "status": 200,
+        "language": "en",
+        "publicUrl": "/products.html",
+        "score": 97,
+        "band": "Agent-ready",
+        "earned": 97,
+        "possible": 100,
+        "sections": {
+          "universal": {
+            "earned": 57,
+            "possible": 60,
+            "max": 60
+          },
+          "protocol": {
+            "earned": 40,
+            "possible": 40,
+            "max": 40
+          }
+        },
+        "checks": [
+          {
+            "id": "page_accessible",
+            "section": "universal",
+            "points": 12,
+            "status": "pass",
+            "pass": true,
+            "earned": 12,
+            "advice": null
+          },
+          {
+            "id": "user_agents_allowed",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "search_crawlers_allowed",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "raw_html_content",
+            "section": "universal",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "semantic_html",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "accessible_icons",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "labelled_forms",
+            "section": "universal",
+            "points": 3,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Associate visible inputs with labels."
+          },
+          {
+            "id": "image_alt_text",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "h1_heading",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "json_ld",
+            "section": "universal",
+            "points": 5,
+            "status": "pass",
+            "pass": true,
+            "earned": 5,
+            "advice": null
+          },
+          {
+            "id": "meta_og",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "sitemap_xml",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "llms_txt",
+            "section": "universal",
+            "points": 4,
+            "status": "pass",
+            "pass": true,
+            "earned": 4,
+            "advice": null
+          },
+          {
+            "id": "freshness",
+            "section": "universal",
+            "points": 2,
+            "status": "pass",
+            "pass": true,
+            "earned": 2,
+            "advice": null
+          },
+          {
+            "id": "wwaw_manifest",
+            "section": "protocol",
+            "points": 10,
+            "status": "pass",
+            "pass": true,
+            "earned": 10,
+            "advice": null
+          },
+          {
+            "id": "wwaw_network_links",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "webmcp_or_actions",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "discovery_cards",
+            "section": "protocol",
+            "points": 6,
+            "status": "pass",
+            "pass": true,
+            "earned": 6,
+            "advice": null
+          },
+          {
+            "id": "canonical_and_markdown",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          }
+        ],
+        "llmsFull": true,
+        "protection": null,
+        "summary": "Public readiness · 97/100"
+      },
+      "overlay": true
+    },
+    {
+      "app": "Kanboard",
+      "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+      "before": {
+        "at": "2026-12-17T14:57:17.282Z",
+        "scope": "protected",
+        "status": 200,
+        "language": "en",
+        "publicUrl": null,
+        "score": 49,
+        "band": "Partly ready",
+        "earned": 29,
+        "possible": 59,
+        "sections": {
+          "universal": {
+            "earned": 21,
+            "possible": 27,
+            "max": 60
+          },
+          "protocol": {
+            "earned": 8,
+            "possible": 32,
+            "max": 40
+          }
+        },
+        "checks": [
+          {
+            "id": "page_accessible",
+            "section": "universal",
+            "points": 12,
+            "status": "pass",
+            "pass": true,
+            "earned": 12,
+            "advice": null
+          },
+          {
+            "id": "user_agents_allowed",
+            "section": "universal",
+            "points": 6,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "search_crawlers_allowed",
+            "section": "universal",
+            "points": 4,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "raw_html_content",
+            "section": "universal",
+            "points": 6,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "semantic_html",
+            "section": "universal",
+            "points": 4,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Add main, navigation, header and section or article landmarks."
+          },
+          {
+            "id": "accessible_icons",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "labelled_forms",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "image_alt_text",
+            "section": "universal",
+            "points": 3,
+            "status": "pass",
+            "pass": true,
+            "earned": 3,
+            "advice": null
+          },
+          {
+            "id": "h1_heading",
+            "section": "universal",
+            "points": 2,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Provide a descriptive H1."
+          },
+          {
+            "id": "json_ld",
+            "section": "universal",
+            "points": 5,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "meta_og",
+            "section": "universal",
+            "points": 3,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "sitemap_xml",
+            "section": "universal",
+            "points": 3,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "llms_txt",
+            "section": "universal",
+            "points": 4,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "freshness",
+            "section": "universal",
+            "points": 2,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          },
+          {
+            "id": "wwaw_manifest",
+            "section": "protocol",
+            "points": 10,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate WWAW networks, front_man, hocon and approved CORS origins."
+          },
+          {
+            "id": "wwaw_network_links",
+            "section": "protocol",
+            "points": 8,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Verify links.json and the referenced same-origin network definition."
+          },
+          {
+            "id": "webmcp_or_actions",
+            "section": "protocol",
+            "points": 8,
+            "status": "pass",
+            "pass": true,
+            "earned": 8,
+            "advice": null
+          },
+          {
+            "id": "discovery_cards",
+            "section": "protocol",
+            "points": 6,
+            "status": "fail",
+            "pass": false,
+            "earned": 0,
+            "advice": "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+          },
+          {
+            "id": "canonical_and_markdown",
+            "section": "protocol",
+            "points": 8,
+            "status": "not_applicable_protected",
+            "pass": null,
+            "earned": 0,
+            "advice": null
+          }
+        ],
+        "llmsFull": null,
+        "protection": {
+          "authBoundary": true,
+          "noindex": true,
+          "recordIndicators": false,
+          "guarded": true
+        },
+        "summary": "Protected scope · 29/59 applicable points · Auth boundary observed, no record indicators detected."
+      },
+      "markersChecked": 3,
+      "overlay": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "runtime": "python",
+  "python": "3.14",
+  "executable": "datasette",
+  "args": ["serve", "branch_directory.db", "--host", "{host}", "--port", "{port}", "--metadata", "../output/browser-metadata.json"],
+  "database": "branch_directory.db",
+  "tables": [
+    {
+      "name": "branches",
+      "columns": ["branch_name", "district", "opening_day"],
+      "rows": [
+        ["Juniper Branch", "North District", "Monday"],
+        ["Willow Branch {token}", "West District", "Tuesday"],
+        ["Cedar Branch", "South District", "Saturday"]
+      ]
+    }
+  ],
+  "path": "/branch_directory/branches",
+  "ready": "body.table section.content > .table-wrapper > table.rows-and-columns",
+  "checks": [
+    {"name":"read_database_catalog","path":"/","ready":"body.index section.content > h2 > a","contains":"branch_directory"},
+    {"name":"read_database_overview","path":"/branch_directory","ready":"body.db section.content .db-table > h3 > a","contains":"branches"},
+    {"name":"read_table_records","contains":"Willow Branch {token}"},
+    {"name":"read_result_summary","contains":"3 rows"},
+    {"name":"read_record_detail","path":"/branch_directory/branches/1","ready":"body.row section.content table.rows-and-columns","contains":"Juniper Branch"},
+    {"name":"draft_table_filter","field":"body.table form.filters input.filter-value[name='_filter_value']","contains":"Juniper Branch"}
+  ]
+}

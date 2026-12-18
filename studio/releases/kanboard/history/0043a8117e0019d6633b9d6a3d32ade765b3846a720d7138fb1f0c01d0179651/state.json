@@ -1,0 +1,311 @@
+{
+  "id": "4201",
+  "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+  "title": "Kanboard",
+  "description": "Manage project work through Kanban boards, task assignments, and project permissions.",
+  "capabilities": [
+    {
+      "name": "overview_project_totals",
+      "label": "Project overview totals",
+      "description": "Read the open-task counts by column for the visible projects on the dashboard overview.",
+      "access": "Signed-in user",
+      "effect": "read",
+      "source": "app/Template/dashboard/overview.php:44",
+      "example": {}
+    },
+    {
+      "name": "overview_grouped_assignments",
+      "label": "Assignments by project",
+      "description": "Read the visible assigned tasks grouped under their projects on the dashboard overview.",
+      "access": "Signed-in assignee",
+      "effect": "read",
+      "source": "app/Template/dashboard/overview.php:62",
+      "example": {}
+    },
+    {
+      "name": "board_task_records",
+      "label": "Board task records",
+      "description": "Read visible task card titles and their detail links on the private project board.",
+      "access": "Project viewer",
+      "effect": "read",
+      "source": "app/Template/board/task_private.php:34",
+      "example": {}
+    },
+    {
+      "name": "dashboard_sidebar_links",
+      "label": "Dashboard navigation destinations",
+      "description": "Inspect the visible dashboard sidebar links without following them.",
+      "access": "Signed-in user",
+      "effect": "read",
+      "source": "app/Template/dashboard/sidebar.php:4",
+      "example": {}
+    },
+    {
+      "name": "task_record_detail",
+      "label": "Task detail record",
+      "description": "Read the visible task title and record link after a person opens the task detail page.",
+      "access": "Project viewer",
+      "effect": "read",
+      "source": "app/Template/task/show.php:3",
+      "example": {}
+    },
+    {
+      "name": "assigned_task_list",
+      "label": "Assigned task list",
+      "description": "Read the total and visible task records on the My tasks screen.",
+      "access": "Signed-in user",
+      "effect": "read",
+      "source": "app/Template/dashboard/tasks.php:2",
+      "example": {}
+    },
+    {
+      "name": "assigned_subtask_list",
+      "label": "Assigned subtask workload",
+      "description": "Read the assigned subtask count and visible parent task links on the My subtasks screen.",
+      "access": "Signed-in user",
+      "effect": "read",
+      "source": "app/Template/dashboard/subtasks.php:2",
+      "example": {}
+    },
+    {
+      "name": "draft_dashboard_search",
+      "label": "Dashboard search draft",
+      "description": "Prepare a task search on the dashboard overview for a person to run.",
+      "access": "Signed-in user",
+      "effect": "draft",
+      "source": "app/Template/dashboard/overview.php:9",
+      "example": {
+        "value": "status:open"
+      }
+    },
+    {
+      "name": "draft_task_title",
+      "label": "New task title draft",
+      "description": "Prepare a title in an open New task form for a person to review and save.",
+      "access": "Authorized project member",
+      "effect": "draft",
+      "source": "app/Template/task_creation/show.php:4",
+      "example": {
+        "value": "Review project checklist"
+      }
+    },
+    {
+      "name": "draft_project_name",
+      "label": "New team project name draft",
+      "description": "Prepare a name in an open team-project form for a person to review and save.",
+      "access": "Application manager",
+      "effect": "draft",
+      "source": "app/Template/project_creation/create.php:11",
+      "example": {
+        "value": "Quarterly planning"
+      }
+    },
+    {
+      "name": "draft_group_name",
+      "label": "New group name draft",
+      "description": "Prepare a name in an open New group form for an administrator to review and save.",
+      "access": "Application administrator",
+      "effect": "draft",
+      "source": "app/Template/group_creation/show.php:8",
+      "example": {
+        "value": "Planning review"
+      }
+    },
+    {
+      "name": "manage_project_permissions",
+      "label": "Project membership and roles",
+      "description": "Require a project manager to review and change project membership or roles in Permissions.",
+      "access": "Project manager",
+      "effect": "manual",
+      "source": "app/Template/project_permission/index.php:2",
+      "example": {}
+    }
+  ],
+  "asset": "assets/js/app.min.js",
+  "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+  "seconds": 75.6,
+  "repository": "https://github.com/kanboard/kanboard",
+  "version": "1.2.59",
+  "previous": {
+    "verified": "2026-12-16T16:40:20.551Z",
+    "digest": "9c4f25728f18b3c65a966f42a0aa73250479af6107a0f6adfb2de73d57d36f08",
+    "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+    "workflows": [
+      {
+        "name": "dashboard_projects",
+        "label": "Dashboard project summary",
+        "effect": "read",
+        "access": "Signed-in dashboard users",
+        "verified": true
+      },
+      {
+        "name": "dashboard_task_groups",
+        "label": "Dashboard task groups",
+        "effect": "read",
+        "access": "Signed-in dashboard users",
+        "verified": true
+      },
+      {
+        "name": "draft_dashboard_search",
+        "label": "Task search draft",
+        "effect": "draft",
+        "access": "Signed-in dashboard users",
+        "verified": true
+      },
+      {
+        "name": "board_task_titles",
+        "label": "Board task titles",
+        "effect": "read",
+        "access": "Authorized board viewers",
+        "verified": true
+      },
+      {
+        "name": "dashboard_entry",
+        "label": "Dashboard overview",
+        "effect": "manual",
+        "access": "Signed-in users",
+        "verified": false
+      },
+      {
+        "name": "project_board_navigation",
+        "label": "Project board navigation",
+        "effect": "manual",
+        "access": "Authorized board viewers",
+        "verified": false
+      },
+      {
+        "name": "task_detail_review",
+        "label": "Task detail review",
+        "effect": "manual",
+        "access": "Authorized board viewers",
+        "verified": false
+      },
+      {
+        "name": "assigned_work_navigation",
+        "label": "Assigned work navigation",
+        "effect": "manual",
+        "access": "Signed-in dashboard users",
+        "verified": false
+      },
+      {
+        "name": "task_creation_form_review",
+        "label": "New task form",
+        "effect": "manual",
+        "access": "Users with column task creation access",
+        "verified": false
+      },
+      {
+        "name": "project_creation_form_review",
+        "label": "New project form",
+        "effect": "manual",
+        "access": "Application managers and administrators",
+        "verified": false
+      },
+      {
+        "name": "personal_project_form_review",
+        "label": "Personal project form",
+        "effect": "manual",
+        "access": "Signed-in users when enabled",
+        "verified": false
+      },
+      {
+        "name": "project_access_review",
+        "label": "Project access review",
+        "effect": "manual",
+        "access": "Project managers and administrators",
+        "verified": false
+      }
+    ],
+    "checks": [
+      "Signed-out session denied",
+      "Only approved tools registered",
+      "Project totals match seeded records",
+      "Assigned tasks match the dashboard",
+      "Board titles match the project",
+      "No unrequested submission or navigation",
+      "Existing search text preserved",
+      "Manual navigation without WebMCP"
+    ],
+    "handoffs": [
+      {
+        "label": "Dashboard task groups",
+        "status": "verified"
+      },
+      {
+        "label": "Board task titles",
+        "status": "verified"
+      }
+    ],
+    "scope": "restricted",
+    "signals": [
+      {
+        "label": "Indexing directive",
+        "pass": true
+      }
+    ]
+  },
+  "chrome": "159.0.8154.60",
+  "checks": [
+    "Signed-out session denied",
+    "Only approved tools registered",
+    "Project totals, assigned work, board, sidebar and task detail match fixture",
+    "Search and three creation drafts preserve existing input",
+    "Eight business tables unchanged after administrator tools",
+    "Regular member reads assigned board and drafts a task",
+    "Member denied global project, group, permissions and private board",
+    "Eight business tables unchanged after member tools",
+    "Manual navigation without WebMCP"
+  ],
+  "discovery": {
+    "at": "2026-12-16T17:38:13.954Z",
+    "status": 200,
+    "scope": "restricted",
+    "checks": [
+      {
+        "label": "Indexing directive",
+        "pass": true,
+        "evidence": "Anonymous response requests exclusion",
+        "advice": null
+      }
+    ]
+  },
+  "journeys": [
+    {
+      "label": "Board task records",
+      "steps": [
+        {
+          "label": "Board task records",
+          "kind": "WebMCP",
+          "ms": 19
+        },
+        {
+          "label": "Open the linked record",
+          "kind": "Browser",
+          "ms": 90
+        },
+        {
+          "label": "Match the detail to the original record",
+          "kind": "Evidence",
+          "ms": 13
+        }
+      ],
+      "status": "verified",
+      "ms": 138
+    }
+  ],
+  "evidence": {
+    "overview_project_totals": "Dashboard",
+    "overview_grouped_assignments": "Dashboard",
+    "dashboard_sidebar_links": "Dashboard",
+    "draft_dashboard_search": "Dashboard",
+    "assigned_task_list": "My tasks",
+    "assigned_subtask_list": "My subtasks",
+    "draft_project_name": "New project",
+    "draft_group_name": "New group",
+    "board_task_records": "Board",
+    "task_record_detail": "Task detail",
+    "draft_task_title": "New task"
+  },
+  "verificationSeconds": 4.227,
+  "verified": "2026-12-16T17:38:16.798Z"
+}

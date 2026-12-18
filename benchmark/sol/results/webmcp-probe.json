@@ -1,0 +1,12 @@
+{
+  "chrome": "159.0.8154.60",
+  "headless": true,
+  "args": [],
+  "observed": {
+    "secureContext": true,
+    "window.toolManager": false,
+    "document.modelContext": false,
+    "navigator.modelContext": false,
+    "formReflection": false
+  }
+}

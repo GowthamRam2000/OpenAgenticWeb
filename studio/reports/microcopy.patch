@@ -1,0 +1,567 @@
+--- a/studio/src/main.jsx
++++ b/studio/src/main.jsx
+@@ -68,8 +68,8 @@
+           <Search size={17} />
+           <input
+             type="search"
+-            placeholder="Search workflows"
+-            aria-label="Search workflows"
++            placeholder="Project summary"
++            aria-label="Workflow search"
+             value={search}
+             onChange={(e) => setSearch(e.target.value)}
+           />
+@@ -131,7 +131,6 @@
+                 </tr>
+                 <tr hidden={!expanded} id={detail}>
+                   <td colSpan={4} className="detail">
+-                    <p>{c.description}</p>
+                     <p className="compact">
+                       {c.access} ·{' '}
+                       {proof
+@@ -150,7 +149,7 @@
+       </table>
+       {!shown.length && (
+         <div className="blank">
+-          <h2>No matching workflows</h2>
++          <h2>No matches</h2>
+           <button
+             onClick={() => {
+               setSearch('')
+@@ -170,8 +169,8 @@
+       <div className="spread">
+         <h2>
+           {state.verified
+-            ? state.checks.length + ' checks passed'
+-            : 'Verification pending'}
++            ? state.checks.length + ' checks'
++            : 'Pending checks'}
+         </h2>
+         <button
+           className="outline"
+@@ -191,10 +190,9 @@
+       <Comparison state={state} />
+       {state.verified && state.journeys?.length > 0 && (
+         <div className="journeys">
+-          <h2>Record detail checks</h2>
++          <h2>Record checks</h2>
+           <p className="muted">
+-            Chrome opened each linked record and compared it with the sample
+-            data. Times cover browser steps only.
++            Times exclude model requests.
+           </p>
+           {state.journeys.map((j) => (
+             <details key={j.label}>
+@@ -304,8 +302,8 @@
+   if (!response.ok)
+     throw Error(
+       response.status === 409
+-        ? 'The revision changed. Refresh to continue.'
+-        : 'Unable to reach the workspace.',
++        ? 'Release changed. Refresh to retry.'
++        : 'Workspace unavailable.',
+     )
+   return response.json()
+ }
+@@ -355,7 +353,7 @@
+     (busy === 'verify'
+       ? 'Running checks…'
+       : state.pending
+-        ? 'Proposed changes are ready for review.'
++        ? 'Changes pending review.'
+         : '')
+   return (
+     <>
+@@ -399,7 +397,7 @@
+             }}
+           >
+             <MessageCircle size={18} />
+-            Ask about release
++            Ask assistant
+           </button>
+         </div>
+       </header>
+@@ -430,7 +428,7 @@
+               onClick={() => modal.current.showModal()}
+             >
+               <RefreshCw size={16} />
+-              New conversion
++              Review conversion
+             </button>
+           </div>
+         </div>
+@@ -467,7 +465,7 @@
+             {state.verified && page !== 'Release' && (
+               <button className="passed" onClick={() => choose('Verification')}>
+                 <Check size={17} />
+-                {state.checks.length} checks passed
++                Show checks ({state.checks.length})
+               </button>
+             )}
+           </nav>
+@@ -487,7 +485,7 @@
+           {page === 'Changes' && <Changes {...{ state, blocked, run }} />}
+         </section>
+       </main>
+-      <dialog className="drawer" ref={drawer} aria-label="Review assistant">
++      <dialog className="drawer" ref={drawer} aria-label="Release assistant">
+         <button
+           className="close"
+           aria-label="Close assistant"
+@@ -504,11 +502,9 @@
+         )}
+       </dialog>
+       <dialog ref={modal} aria-labelledby="confirm">
+-        <h2 id="confirm">Start a new conversion?</h2>
++        <h2 id="confirm">Conversion</h2>
+         <p>
+-          Codex will analyze {state.title} {state.version} with Azure GPT-6.2
+-          Sol. Azure charges apply. The active preview stays unchanged until you
+-          approve the patch.
++          Azure processes source code. Charges apply. Activation requires approval.
+         </p>
+         <div className="actions">
+           <button className="outline" onClick={() => modal.current.close()}>
+--- a/studio/src/Release.jsx
++++ b/studio/src/Release.jsx
+@@ -17,7 +17,7 @@
+       if (!r.ok) throw Error()
+       set(await r.json())
+     } catch {
+-      set('Source unavailable. Refresh the page to retry.')
++      set('Source unavailable. Refresh to retry.')
+     }
+   }
+   return (
+@@ -103,13 +103,13 @@
+         <div className="coverageHead">
+           <h2>Workflow coverage</h2>
+           <button className="plainAction" onClick={() => choose('Workflows')}>
+-            View all workflows
++            View workflows
+           </button>
+         </div>
+         <div className="fraction">
+           <b>{enabled}</b>
+           <span>
+-            of {s.capabilities.length} discovered workflows available to agents
++            of {s.capabilities.length} workflows enabled
+           </span>
+         </div>
+         <div className="coverageBar" aria-hidden="true">
+@@ -124,7 +124,7 @@
+               ),
+           )}
+         </div>
+-        <div role="group" aria-label="Filter coverage" className="legend">
++        <div role="group" aria-label="Access filters" className="legend">
+           {Object.entries(groups).map(([k, label]) => (
+             <button
+               key={k}
+@@ -144,12 +144,12 @@
+               : selected === 'read'
+                 ? 'Read-only workflows'
+                 : selected === 'draft'
+-                  ? 'Drafts requiring review'
++                  ? 'Drafts'
+                   : 'Enabled workflows'}
+           </h3>
+           {selected && (
+             <button className="plainAction" onClick={() => select(null)}>
+-              Clear filter
++              Clear filters
+             </button>
+           )}
+         </div>
+@@ -167,7 +167,6 @@
+                 />
+                 <div>
+                   <strong>{c.label}</strong>
+-                  <p>{c.description}</p>
+                 </div>
+                 {c.effect !== 'manual' && !s.pending && results && (
+                   <span
+@@ -194,17 +193,17 @@
+           })}
+         </ul>
+         {!rows.length && (
+-          <p>No enabled workflows. See Workflows for access details.</p>
++          <p>No enabled workflows.</p>
+         )}
+       </div>
+       <aside className="summarySide">
+         <div className="trialSummary">
+           <h2>{s.pending ? 'Proposed release' : 'Agent trials'}</h2>
+           {s.pending ? (
+-            <p>Review the changes and run checks before activation.</p>
++            <p>Activation requires verification.</p>
+           ) : results === null ? (
+             <p role="alert">
+-              Results unavailable. Select View outcomes to retry.
++              Results unavailable.
+             </p>
+           ) : !a ? (
+             <p role="status">Loading trial results…</p>
+@@ -219,7 +218,7 @@
+               <p>Sample data · Last 30 days</p>
+               <dl>
+                 <div>
+-                  <dt>Median task time</dt>
++                  <dt>Median duration</dt>
+                   <dd>{(a.median / 1000).toFixed(1)} s</dd>
+                 </div>
+                 <div>
+@@ -241,13 +240,13 @@
+         <div className="releaseSummary">
+           <h3>{s.pending ? 'Candidate checks' : 'Active release'}</h3>
+           <button onClick={() => choose('Verification')}>
+-            Browser checks{' '}
++            Show checks{' '}
+             <strong>
+               {s.verified ? s.checks.length + ' passed' : 'Pending'}
+             </strong>
+           </button>
+           <button onClick={() => choose('Discoverability')}>
+-            Discoverability{' '}
++            Review discoverability{' '}
+             <strong>
+               {!s.verified || !issues
+                 ? 'Pending'
+@@ -289,9 +288,7 @@
+         <details>
+           <summary>Release files</summary>
+           <p>
+-            Source and patch in <code>studio/{s.folder}/</code>. The ZIP
+-            includes the converted source, patch, verification report and setup
+-            instructions. Session data is excluded.
++            <code>studio/{s.folder}/</code> · ZIP excludes session data.
+           </p>
+           <p>
+             Commit <code>{s.revision}</code>
+@@ -308,12 +305,8 @@
+         <details>
+           <summary>Repository setup</summary>
+           <p>
+-            Clone a trusted public Python repository under{' '}
+-            <code>studio/sources</code>. From <code>studio</code>, run{' '}
+-            <code>../.venv/bin/python conversion/onboard.py sources/NAME</code>{' '}
+-            and restart the studio. This executes repository code and uses
+-            billed Azure inference. The current setup supports SQLite fixtures
+-            and browser JavaScript.
++            <code>cd studio &amp;&amp; ../.venv/bin/python conversion/onboard.py sources/NAME</code>{' '}
++            Executes repository code. Azure charges apply. Restart required.
+           </p>
+         </details>
+       </div>
+--- a/studio/src/Assistant.jsx
++++ b/studio/src/Assistant.jsx
+@@ -35,10 +35,9 @@
+   return (
+     <aside className="panel">
+       <h2>
+-        <MessageCircle className="purple" size={22} /> Release questions
++        <MessageCircle className="purple" size={22} /> Release assistant
+       </h2>
+       <div className="conversation" role="log" ref={scroll} aria-live="polite">
+-        <p>What would you like to review?</p>
+         {[
+           'Which workflows can agents use?',
+           'What still needs a person?',
+@@ -50,7 +49,11 @@
+             disabled={!isReady || busy}
+             onClick={() => ask(q)}
+           >
+-            {q}
++            {{
++              'Which workflows can agents use?': 'Show enabled workflows',
++              'What still needs a person?': 'Show manual workflows',
++              'Which checks passed?': 'Show passed checks',
++            }[q]}
+           </button>
+         ))}
+         {agent.messages.map((m) => (
+@@ -62,7 +65,7 @@
+         {error && <p role="alert">{error}</p>}
+       </div>
+       <small>
+-        Custom questions use Azure OpenAI. Avoid including sensitive data.
++        Azure processes custom questions. Exclude sensitive data.
+       </small>
+       <form
+         onSubmit={(e) => {
+@@ -71,8 +74,8 @@
+         }}
+       >
+         <input
+-          aria-label="Ask about access or results"
+-          placeholder="Ask about access or results"
++          aria-label="Question"
++          placeholder="Which workflows require approval?"
+           maxLength={1200}
+           value={question}
+           onChange={(e) => setQuestion(e.target.value)}
+--- a/studio/src/Outcomes.jsx
++++ b/studio/src/Outcomes.jsx
+@@ -95,8 +95,8 @@
+             className="outline"
+             href={path + '/download'}
+             download
+-            aria-label="Download activity JSON"
+-            title="Download activity JSON"
++            aria-label="Export JSON"
++            title="Export JSON"
+           >
+             <Download size={16} /> Export JSON
+           </a>
+@@ -112,15 +112,14 @@
+               onClick={() => confirm.current.showModal()}
+             >
+               <Play size={14} />
+-              New trial
++              Review trial
+             </button>
+           )}
+         </div>
+       </div>
+       {state.pending && (
+         <p>
+-          Showing the active release. Activate the proposed changes before
+-          running a new trial.
++          Trials require an active release.
+         </p>
+       )}
+       <Stats
+@@ -128,13 +127,13 @@
+           preview
+             ? [
+                 ['Tool calls', a.calls],
+-                ['Succeeded', a.ok],
+-                ['Declined', a.declined],
+-                ['P95 tool time', timing(a.p95)],
++                ['Successful calls', a.ok],
++                ['Declined calls', a.declined],
++                ['P95 duration', timing(a.p95)],
+               ]
+             : [
+-                ['Tasks verified', ratio(a.verified, a.goals)],
+-                ['Median task time', seconds(a.median)],
++                ['Verified tasks', ratio(a.verified, a.goals)],
++                ['Median duration', seconds(a.median)],
+                 [
+                   'Enabled workflows',
+                   state.pending
+@@ -149,7 +148,6 @@
+         <details className="gap">
+           <summary>
+             {state.capabilities.length - data.workflows.length} manual workflows
+-            excluded from trials
+           </summary>
+           <ul>
+             {state.capabilities
+@@ -160,16 +158,16 @@
+           </ul>
+         </details>
+       )}
+-      <h2>{preview ? 'Browser activity' : 'Workflow outcomes'}</h2>
++      <h2>{preview ? 'Preview activity' : 'Workflow outcomes'}</h2>
+       <p>
+         {preview
+-          ? 'Tool calls from the active preview. Task completion is measured separately in agent trials.'
+-          : 'Trials check answers against sample records and confirm that drafts stay unsubmitted.'}
++          ? 'Tool calls alone cannot confirm task completion.'
++          : 'Sample data only. Drafts remain unsubmitted.'}
+       </p>
+       {!a.calls && !a.goals && (
+         <p role="status">
+           {preview
+-            ? 'No calls recorded. Open the preview with a WebMCP agent.'
++            ? 'No tool calls recorded.'
+             : 'No tasks recorded for this period.'}
+         </p>
+       )}
+@@ -206,7 +204,7 @@
+             </div>
+             <div>
+               {preview ? timing(row.p95) : seconds(row.median)}
+-              <small>{preview ? 'P95 duration' : 'Median time'}</small>
++              <small>{preview ? 'P95 duration' : 'Median duration'}</small>
+             </div>
+           </div>
+         )
+@@ -233,26 +231,18 @@
+         </>
+       )}
+       <details>
+-        <summary>Measurement details</summary>
+-        <p>
+-          Trials use a fresh browser and synthetic data. Task time includes
+-          model requests and tool execution, excluding setup and sign-in.
+-          Browser duration covers tool execution only. Read results may include
+-          the same record across workflows and runs. No savings or revenue are
+-          inferred.
+-        </p>
+-        <p>
+-          Events store workflow, time, release, status and counts. Inputs,
+-          responses and credentials are excluded from the ledger. The export
+-          includes both activity sources.
++        <summary>Measurement limits</summary>
++        <p>
++          Task duration excludes setup and sign-in. Records may repeat.
++        </p>
++        <p>
++          Exports exclude inputs, responses and credentials.
+         </p>
+       </details>
+       <dialog ref={confirm} aria-labelledby="trial-heading">
+-        <h2 id="trial-heading">Start an agent trial?</h2>
+-        <p>
+-          Azure GPT-6.2 Sol will receive task descriptions and sample results
+-          for {state.title}. Inference charges apply. The trial runs in a
+-          separate preview.
++        <h2 id="trial-heading">Agent trial</h2>
++        <p>
++          Azure processes tasks and sample results. Charges apply.
+         </p>
+         <div className="actions">
+           <button className="outline" onClick={() => confirm.current.close()}>
+--- a/studio/src/Discoverability.jsx
++++ b/studio/src/Discoverability.jsx
+@@ -6,7 +6,7 @@
+   if (!state.verified || !d)
+     return (
+       <div className="content">
+-        Run checks in Verification to inspect this revision.
++        Verification required.
+       </div>
+     )
+   const anonymous = d.scope === 'anonymous'
+@@ -25,7 +25,7 @@
+       <div className="spread">
+         <h2>Agent readiness</h2>
+         <button className="outline" onClick={download}>
+-          Download review brief
++          Download brief
+         </button>
+       </div>
+       <dl className="stats">
+@@ -49,10 +49,10 @@
+       <h2>
+         {
+           {
+-            anonymous: 'Anonymous page review',
+-            restricted: 'Sign-in required',
+-            excluded: 'Indexing excluded',
+-            unavailable: 'Page unavailable',
++            anonymous: 'Public access',
++            restricted: 'Restricted access',
++            excluded: 'Indexing exclusion',
++            unavailable: 'Page error',
+           }[d.scope]
+         }
+       </h2>
+@@ -61,8 +61,8 @@
+       </p>
+       <p>
+         {anonymous
+-          ? 'Search and AI discovery checks cover the entry page. Confirm publication rights before exposing any records.'
+-          : 'Publication suggestions are withheld for this page. Private records and signed-in workflows stay outside this review.'}
++          ? 'Entry page only. Publication requires permission.'
++          : 'Review excludes private records and authenticated workflows.'}
+       </p>
+       {[...d.checks]
+         .sort((a, b) => Number(a.pass) - Number(b.pass))
+@@ -83,19 +83,16 @@
+           </div>
+         ))}
+       <details>
+-        <summary>What this review covers</summary>
++        <summary>Review scope</summary>
+         <p>
+-          The review compares initial HTML with the rendered preview and
+-          inspects indexing directives. It does not measure live crawling,
+-          search position, AI citations or referral traffic. Run checks again
+-          after changing a release.
++          Review excludes live crawling, rankings, citations and traffic.
+         </p>
+         <a
+           href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+           target="_blank"
+           rel="noreferrer"
+         >
+-          Google Search guidance
++          Open Google guide
+         </a>
+       </details>
+     </div>
+--- a/studio/src/Comparison.jsx
++++ b/studio/src/Comparison.jsx
+@@ -4,8 +4,8 @@
+   if (!c) return null
+   const n = c.differences.length
+   const title = state.pending
+-    ? 'Compared with active release'
+-    : 'Since the previous check'
++    ? 'Release comparison'
++    : 'Check comparison'
+   return (
+     <div className="comparison">
+       <h3>{title}</h3>
+@@ -14,18 +14,18 @@
+         {c.patchChanged ? 'Patch changed' : 'Same patch'}
+       </small>
+       {!c.complete && (
+-        <p>Run checks to compare browser results and anonymous access.</p>
++        <p>Comparison requires verification.</p>
+       )}
+       {n === 0 ? (
+         <p>
+           {c.complete
+-            ? 'No changes to workflow access, checks, handoffs or discoverability.'
+-            : 'No changes to workflow access.'}
++            ? 'No changes detected.'
++            : 'Workflow access unchanged.'}
+         </p>
+       ) : (
+         <ul>
+           <li className="compareHeader" aria-hidden="true">
+-            <span>Review item</span>
++            <span>Item</span>
+             <span>Previous</span>
+             <span>Current</span>
+           </li>
+--- a/studio/src/readiness.js
++++ b/studio/src/readiness.js
+@@ -13,7 +13,7 @@
+         label: j.label,
+         evidence: j.reason,
+         advice:
+-          'Review this record handoff and confirm the destination against the same source data.',
++          'Record verification requires a matching destination.',
+       })),
+     ...audit.checks
+       .filter((c) => !c.pass)
+@@ -21,7 +21,7 @@
+         ...c,
+         advice: publicReview
+           ? c.advice
+-          : 'Preserve access controls. Review indexing policy for this entry page separately from the authenticated application.',
++          : 'Indexing rules do not replace access controls.',
+       })),
+     ...enabled
+       .filter((c) => !state.evidence?.[c.name])
+@@ -29,12 +29,12 @@
+         label: c.label,
+         evidence: 'No verified browser evidence',
+         advice:
+-          'Verify the intended user role and test a fresh application session before activation.',
++          'Activation requires browser verification.',
+       })),
+   ]
+   const stats = [
+-    ['Agent workflows', enabled.length + ' / ' + state.capabilities.length],
+-    ['Browser checks passed', verified.length + ' / ' + enabled.length],
++    ['Enabled workflows', enabled.length + ' / ' + state.capabilities.length],
++    ['Verified workflows', verified.length + ' / ' + enabled.length],
+     [
+       'Record matches',
+       journeys.length

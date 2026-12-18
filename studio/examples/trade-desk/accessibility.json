@@ -1,0 +1,38 @@
+[
+  {
+    "view": "Workflows",
+    "violations": [],
+    "passes": 42,
+    "incomplete": []
+  },
+  {
+    "view": "Assistant",
+    "violations": [],
+    "passes": 25,
+    "incomplete": []
+  },
+  {
+    "view": "Verification",
+    "violations": [],
+    "passes": 31,
+    "incomplete": []
+  },
+  {
+    "view": "Changes",
+    "violations": [],
+    "passes": 36,
+    "incomplete": []
+  },
+  {
+    "view": "Confirmation",
+    "violations": [],
+    "passes": 18,
+    "incomplete": []
+  },
+  {
+    "view": "Mobile",
+    "violations": [],
+    "passes": 42,
+    "incomplete": []
+  }
+]

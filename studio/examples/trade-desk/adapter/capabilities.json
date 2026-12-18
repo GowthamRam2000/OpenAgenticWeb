@@ -1,0 +1,6 @@
+[
+  { "name": "get_account_terms", "source": "source/trade.js:6" },
+  { "name": "prepare_rfq", "source": "source/index.html:3" },
+  { "name": "submit_rfq", "source": "source/trade.js:7" },
+  { "name": "login", "source": "source/trade.js:8" }
+]

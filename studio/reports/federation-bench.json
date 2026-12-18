@@ -1,0 +1,2271 @@
+{
+  "at": "2026-12-17T15:15:15.920Z",
+  "chrome": "159.0.8154.60",
+  "base": "http://127.0.0.1:4514",
+  "peers": {
+    "governance_verifier": "http://127.0.0.1:4515",
+    "kanboard_peer": "http://127.0.0.1:4516",
+    "datasette_peer": "http://127.0.0.1:4517",
+    "retailcheck_peer": "http://127.0.0.1:4518"
+  },
+  "sequential": {
+    "ms": 147.3,
+    "bodyBytes": 651223,
+    "roundTrips": 132,
+    "jsonBytes": 38487,
+    "http": [
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/verifier.network.json",
+        "bodyBytes": 1888,
+        "jsonBytes": 1888
+      },
+      {
+        "url": "http://127.0.0.1:4515/links.json",
+        "bodyBytes": 69,
+        "jsonBytes": 69
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/evidence-digests.json",
+        "bodyBytes": 930,
+        "jsonBytes": 930
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/evidence-digests.json",
+        "bodyBytes": 930,
+        "jsonBytes": 930
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/verifier.network.json",
+        "bodyBytes": 1650,
+        "jsonBytes": 1650
+      },
+      {
+        "url": "http://127.0.0.1:4516/links.json",
+        "bodyBytes": 63,
+        "jsonBytes": 63
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/evidence-digests.json",
+        "bodyBytes": 1921,
+        "jsonBytes": 1921
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/evidence-digests.json",
+        "bodyBytes": 1921,
+        "jsonBytes": 1921
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4517/verifier.network.json",
+        "bodyBytes": 1533,
+        "jsonBytes": 1533
+      },
+      {
+        "url": "http://127.0.0.1:4517/links.json",
+        "bodyBytes": 64,
+        "jsonBytes": 64
+      },
+      {
+        "url": "http://127.0.0.1:4517/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4517/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4517/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4517/evidence-digests.json",
+        "bodyBytes": 1856,
+        "jsonBytes": 1856
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4518/verifier.network.json",
+        "bodyBytes": 1551,
+        "jsonBytes": 1551
+      },
+      {
+        "url": "http://127.0.0.1:4518/links.json",
+        "bodyBytes": 66,
+        "jsonBytes": 66
+      },
+      {
+        "url": "http://127.0.0.1:4518/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4518/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4518/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4518/evidence-digests.json",
+        "bodyBytes": 1875,
+        "jsonBytes": 1875
+      }
+    ],
+    "chainLength": 6,
+    "chain": [
+      {
+        "network": "governance_verifier",
+        "peerOrigin": "http://127.0.0.1:4515",
+        "previousHash": null,
+        "receipt": {
+          "action": "http://127.0.0.1:4515/governance_verifier#verify_digest",
+          "requestId": "83808c4c-26ca-4fe9-a993-e1d3a0a07c24:0",
+          "status": "succeeded",
+          "result": {
+            "reviewIdReceived": false,
+            "releases": [
+              {
+                "title": "Datasette",
+                "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+                "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b"
+              },
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f"
+              },
+              {
+                "title": "RetailCheck",
+                "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+                "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2"
+              }
+            ]
+          }
+        },
+        "receiptHash": "0edbb005daf93ae95174ee0dce28ce2d8c7cf5a09cbff9eda4331ddaab0d84e8"
+      },
+      {
+        "network": "governance_verifier",
+        "peerOrigin": "http://127.0.0.1:4515",
+        "previousHash": "0edbb005daf93ae95174ee0dce28ce2d8c7cf5a09cbff9eda4331ddaab0d84e8",
+        "receipt": {
+          "action": "http://127.0.0.1:4515/governance_verifier#audit_policy_boundaries",
+          "requestId": "7fd3ec8b-3ce4-4649-853d-781f4a13c03c:0",
+          "status": "succeeded",
+          "result": {
+            "reviewIdReceived": false,
+            "releases": [
+              {
+                "title": "Datasette",
+                "rbac": [],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              },
+              {
+                "title": "Kanboard",
+                "rbac": [
+                  "Signed-out session denied",
+                  "Member denied global project, group, permissions and private board"
+                ],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              },
+              {
+                "title": "RetailCheck",
+                "rbac": [],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              }
+            ]
+          }
+        },
+        "receiptHash": "97f275074a92fcc577994d5c0da6a4bd86e4ab501ae6e9f4a21c8aae8f54df96"
+      },
+      {
+        "network": "kanboard_peer",
+        "peerOrigin": "http://127.0.0.1:4516",
+        "previousHash": "97f275074a92fcc577994d5c0da6a4bd86e4ab501ae6e9f4a21c8aae8f54df96",
+        "receipt": {
+          "action": "http://127.0.0.1:4516/kanboard_peer#kanboard_evidence",
+          "requestId": "fcbb38fd-15e6-413f-9255-b09c90ac7376:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "workflows": [
+                  {
+                    "label": "Project overview totals",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assignments by project",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Board task records",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Dashboard navigation destinations",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Task detail record",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assigned task list",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assigned subtask workload",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Dashboard search draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New task title draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New team project name draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New group name draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Project membership and roles",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+                "coverage": "11/12",
+                "verified": 11,
+                "attempted": 11,
+                "baseline": {
+                  "verified": 4,
+                  "digest": "9c4f25728f18b3c65a966f42a0aa73250479af6107a0f6adfb2de73d57d36f08",
+                  "change": 7
+                },
+                "governance": {
+                  "rbac": [
+                    "Signed-out session denied",
+                    "Member denied global project, group, permissions and private board"
+                  ],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 223.69612499999994,
+                  "agentMs": 206.88579199999958,
+                  "stepsEliminated": 2,
+                  "payloadReductionPct": 92.25627313862609
+                },
+                "readiness": {
+                  "score": 49,
+                  "scope": "protected",
+                  "actions": [
+                    "Add main, navigation, header and section or article landmarks.",
+                    "Provide a descriptive H1.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+                  ]
+                },
+                "runtime": "PHP",
+                "manualBoundaries": [
+                  "Project membership and roles"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "2f1083329421f9950b4a658db1ee881754698e548776a97fbad27777945fb755"
+      },
+      {
+        "network": "kanboard_peer",
+        "peerOrigin": "http://127.0.0.1:4516",
+        "previousHash": "2f1083329421f9950b4a658db1ee881754698e548776a97fbad27777945fb755",
+        "receipt": {
+          "action": "http://127.0.0.1:4516/kanboard_peer#kanboard_rbac",
+          "requestId": "f017a413-9b1f-4ae1-bd9d-083d550c4d24:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "rbac": [
+                  "Signed-out session denied",
+                  "Member denied global project, group, permissions and private board"
+                ],
+                "unchanged": true
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "c9c16b086a778cf4c46db3a07ad6d2568d2f83564940dab6baee7db95aec472d"
+      },
+      {
+        "network": "datasette_peer",
+        "peerOrigin": "http://127.0.0.1:4517",
+        "previousHash": "c9c16b086a778cf4c46db3a07ad6d2568d2f83564940dab6baee7db95aec472d",
+        "receipt": {
+          "action": "http://127.0.0.1:4517/datasette_peer#datasette_evidence",
+          "requestId": "bc739492-e23b-4f2e-a4ee-baef72ae3f19:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Datasette",
+                "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+                "workflows": [
+                  {
+                    "label": "Database catalog review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Database table overview",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table record review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table result summary",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Record detail review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table filter draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bulk table export",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+                "coverage": "6/7",
+                "verified": 6,
+                "attempted": 6,
+                "baseline": {
+                  "verified": 3,
+                  "digest": "810a00969434a05eac28d794c15d4857dfb8c46e8052cfd36a0fd82932647aff",
+                  "change": 3
+                },
+                "governance": {
+                  "rbac": [],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 145.75541599999997,
+                  "agentMs": 101.51691600000049,
+                  "stepsEliminated": 4,
+                  "payloadReductionPct": 84.26488711892583
+                },
+                "readiness": {
+                  "score": 34,
+                  "scope": "public",
+                  "actions": [
+                    "Review robots.txt for user-triggered agents.",
+                    "Review robots.txt for answer-engine crawlers.",
+                    "Add main, navigation, header and section or article landmarks.",
+                    "Associate visible inputs with labels.",
+                    "Describe the public page with valid Schema.org JSON-LD.",
+                    "Add description, og:title and og:description.",
+                    "Validate sitemap.xml for approved public URLs.",
+                    "Provide llms.txt with an H1 and verified public links.",
+                    "Include a reliable modification date.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor.",
+                    "Declare language and canonical URL and provide a public Markdown representation."
+                  ]
+                },
+                "runtime": "Python",
+                "manualBoundaries": [
+                  "Bulk table export"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "c26ea8ad1d3f2589672b6ee29e65ec3ebf1a0f6b4dc0bf30549524ba2c1fd1cc"
+      },
+      {
+        "network": "retailcheck_peer",
+        "peerOrigin": "http://127.0.0.1:4518",
+        "previousHash": "c26ea8ad1d3f2589672b6ee29e65ec3ebf1a0f6b4dc0bf30549524ba2c1fd1cc",
+        "receipt": {
+          "action": "http://127.0.0.1:4518/retailcheck_peer#retailcheck_evidence",
+          "requestId": "4d24dcc8-c96c-4979-ba85-f8c6daabf908:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "RetailCheck",
+                "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+                "workflows": [
+                  {
+                    "label": "Product catalog review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Product catalog search",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New product name preparation",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Checkout shortcut review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bill totals review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Checkout barcode preparation",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bill issuance",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  },
+                  {
+                    "label": "Catalog product removal",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  },
+                  {
+                    "label": "Date-range sales review",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+                "coverage": "6/9",
+                "verified": 6,
+                "attempted": 6,
+                "baseline": null,
+                "governance": {
+                  "rbac": [],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 385.2330830000001,
+                  "agentMs": 108.55420800000002,
+                  "stepsEliminated": 2,
+                  "payloadReductionPct": 86.89570616569368
+                },
+                "readiness": {
+                  "score": 40,
+                  "scope": "public",
+                  "actions": [
+                    "Review robots.txt for user-triggered agents.",
+                    "Review robots.txt for answer-engine crawlers.",
+                    "Associate visible inputs with labels.",
+                    "Describe the public page with valid Schema.org JSON-LD.",
+                    "Add description, og:title and og:description.",
+                    "Validate sitemap.xml for approved public URLs.",
+                    "Provide llms.txt with an H1 and verified public links.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor.",
+                    "Declare language and canonical URL and provide a public Markdown representation."
+                  ]
+                },
+                "runtime": "Node.js",
+                "manualBoundaries": [
+                  "Bill issuance",
+                  "Catalog product removal",
+                  "Date-range sales review"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "22594355da008d2375020a76a4b831a8ced78ab2124d25489586a2feea53ddf5"
+      }
+    ],
+    "leaks": 0,
+    "early": [],
+    "declines": []
+  },
+  "parallel": {
+    "ms": 73.6,
+    "bodyBytes": 651223,
+    "roundTrips": 132,
+    "jsonBytes": 38487,
+    "http": [
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4515/verifier.network.json",
+        "bodyBytes": 1888,
+        "jsonBytes": 1888
+      },
+      {
+        "url": "http://127.0.0.1:4516/verifier.network.json",
+        "bodyBytes": 1650,
+        "jsonBytes": 1650
+      },
+      {
+        "url": "http://127.0.0.1:4518/verifier.network.json",
+        "bodyBytes": 1551,
+        "jsonBytes": 1551
+      },
+      {
+        "url": "http://127.0.0.1:4517/verifier.network.json",
+        "bodyBytes": 1533,
+        "jsonBytes": 1533
+      },
+      {
+        "url": "http://127.0.0.1:4515/links.json",
+        "bodyBytes": 69,
+        "jsonBytes": 69
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/links.json",
+        "bodyBytes": 66,
+        "jsonBytes": 66
+      },
+      {
+        "url": "http://127.0.0.1:4516/links.json",
+        "bodyBytes": 63,
+        "jsonBytes": 63
+      },
+      {
+        "url": "http://127.0.0.1:4517/links.json",
+        "bodyBytes": 64,
+        "jsonBytes": 64
+      },
+      {
+        "url": "http://127.0.0.1:4518/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4517/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4514/mode",
+        "bodyBytes": 14,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4518/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4517/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/agent-manifest.json",
+        "bodyBytes": 913,
+        "jsonBytes": 913
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4517/agent-manifest.json",
+        "bodyBytes": 903,
+        "jsonBytes": 903
+      },
+      {
+        "url": "http://127.0.0.1:4515/evidence-digests.json",
+        "bodyBytes": 930,
+        "jsonBytes": 930
+      },
+      {
+        "url": "http://127.0.0.1:4515/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4518/evidence-digests.json",
+        "bodyBytes": 1875,
+        "jsonBytes": 1875
+      },
+      {
+        "url": "http://127.0.0.1:4517/evidence-digests.json",
+        "bodyBytes": 1856,
+        "jsonBytes": 1856
+      },
+      {
+        "url": "http://127.0.0.1:4516/evidence-digests.json",
+        "bodyBytes": 1921,
+        "jsonBytes": 1921
+      },
+      {
+        "url": "http://127.0.0.1:4516/bridge.html",
+        "bodyBytes": 166,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-bridge.js",
+        "bodyBytes": 169,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/action-transport.js",
+        "bodyBytes": 15375,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/actions.js",
+        "bodyBytes": 14028,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/form-actions.js",
+        "bodyBytes": 15711,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/discovered-actions.js",
+        "bodyBytes": 7872,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/trusted-types.js",
+        "bodyBytes": 1891,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/runtime/web-crypto.js",
+        "bodyBytes": 3920,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4516/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4515/site-actions.js",
+        "bodyBytes": 2136,
+        "jsonBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:4516/agent-manifest.json",
+        "bodyBytes": 921,
+        "jsonBytes": 921
+      },
+      {
+        "url": "http://127.0.0.1:4515/agent-manifest.json",
+        "bodyBytes": 949,
+        "jsonBytes": 949
+      },
+      {
+        "url": "http://127.0.0.1:4515/evidence-digests.json",
+        "bodyBytes": 930,
+        "jsonBytes": 930
+      },
+      {
+        "url": "http://127.0.0.1:4516/evidence-digests.json",
+        "bodyBytes": 1921,
+        "jsonBytes": 1921
+      }
+    ],
+    "chainLength": 6,
+    "chain": [
+      {
+        "network": "governance_verifier",
+        "peerOrigin": "http://127.0.0.1:4515",
+        "previousHash": null,
+        "receipt": {
+          "action": "http://127.0.0.1:4515/governance_verifier#verify_digest",
+          "requestId": "473bd493-14de-4b77-8718-de59658b9b1f:0",
+          "status": "succeeded",
+          "result": {
+            "reviewIdReceived": false,
+            "releases": [
+              {
+                "title": "Datasette",
+                "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+                "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b"
+              },
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f"
+              },
+              {
+                "title": "RetailCheck",
+                "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+                "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2"
+              }
+            ]
+          }
+        },
+        "receiptHash": "ec246519211fd6fd939dc946263dee346d73e2670e0cba57165158097bca2c68"
+      },
+      {
+        "network": "governance_verifier",
+        "peerOrigin": "http://127.0.0.1:4515",
+        "previousHash": "ec246519211fd6fd939dc946263dee346d73e2670e0cba57165158097bca2c68",
+        "receipt": {
+          "action": "http://127.0.0.1:4515/governance_verifier#audit_policy_boundaries",
+          "requestId": "16a359d2-682f-4aee-a3d7-19d96f7fbc64:0",
+          "status": "succeeded",
+          "result": {
+            "reviewIdReceived": false,
+            "releases": [
+              {
+                "title": "Datasette",
+                "rbac": [],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              },
+              {
+                "title": "Kanboard",
+                "rbac": [
+                  "Signed-out session denied",
+                  "Member denied global project, group, permissions and private board"
+                ],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              },
+              {
+                "title": "RetailCheck",
+                "rbac": [],
+                "unchanged": true,
+                "effects": [
+                  "read",
+                  "draft",
+                  "manual"
+                ]
+              }
+            ]
+          }
+        },
+        "receiptHash": "7e9b96ef480b91a1434b298e44bf326dfca25f51bf49f22a049d5dac1f07f687"
+      },
+      {
+        "network": "kanboard_peer",
+        "peerOrigin": "http://127.0.0.1:4516",
+        "previousHash": "7e9b96ef480b91a1434b298e44bf326dfca25f51bf49f22a049d5dac1f07f687",
+        "receipt": {
+          "action": "http://127.0.0.1:4516/kanboard_peer#kanboard_evidence",
+          "requestId": "0c288669-b9c3-499e-98c0-6f59dbfd2793:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "workflows": [
+                  {
+                    "label": "Project overview totals",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assignments by project",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Board task records",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Dashboard navigation destinations",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Task detail record",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assigned task list",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Assigned subtask workload",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Dashboard search draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New task title draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New team project name draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New group name draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Project membership and roles",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+                "coverage": "11/12",
+                "verified": 11,
+                "attempted": 11,
+                "baseline": {
+                  "verified": 4,
+                  "digest": "9c4f25728f18b3c65a966f42a0aa73250479af6107a0f6adfb2de73d57d36f08",
+                  "change": 7
+                },
+                "governance": {
+                  "rbac": [
+                    "Signed-out session denied",
+                    "Member denied global project, group, permissions and private board"
+                  ],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 223.69612499999994,
+                  "agentMs": 206.88579199999958,
+                  "stepsEliminated": 2,
+                  "payloadReductionPct": 92.25627313862609
+                },
+                "readiness": {
+                  "score": 49,
+                  "scope": "protected",
+                  "actions": [
+                    "Add main, navigation, header and section or article landmarks.",
+                    "Provide a descriptive H1.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+                  ]
+                },
+                "runtime": "PHP",
+                "manualBoundaries": [
+                  "Project membership and roles"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "4defe174f4fd388118276dfd1a47ddc4a6bb61129df3feeaf957bbbaf1afb697"
+      },
+      {
+        "network": "kanboard_peer",
+        "peerOrigin": "http://127.0.0.1:4516",
+        "previousHash": "4defe174f4fd388118276dfd1a47ddc4a6bb61129df3feeaf957bbbaf1afb697",
+        "receipt": {
+          "action": "http://127.0.0.1:4516/kanboard_peer#kanboard_rbac",
+          "requestId": "9a377f3f-66ee-4493-9b92-7ff4b6fa80c5:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Kanboard",
+                "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+                "rbac": [
+                  "Signed-out session denied",
+                  "Member denied global project, group, permissions and private board"
+                ],
+                "unchanged": true
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "2376dd244c43008f1f755fbef76c422431cd036c0a2eff5b877e507b4e627756"
+      },
+      {
+        "network": "datasette_peer",
+        "peerOrigin": "http://127.0.0.1:4517",
+        "previousHash": "2376dd244c43008f1f755fbef76c422431cd036c0a2eff5b877e507b4e627756",
+        "receipt": {
+          "action": "http://127.0.0.1:4517/datasette_peer#datasette_evidence",
+          "requestId": "efddbf04-9023-4890-b65a-64cf871c0373:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "Datasette",
+                "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+                "workflows": [
+                  {
+                    "label": "Database catalog review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Database table overview",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table record review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table result summary",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Record detail review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Table filter draft",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bulk table export",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+                "coverage": "6/7",
+                "verified": 6,
+                "attempted": 6,
+                "baseline": {
+                  "verified": 3,
+                  "digest": "810a00969434a05eac28d794c15d4857dfb8c46e8052cfd36a0fd82932647aff",
+                  "change": 3
+                },
+                "governance": {
+                  "rbac": [],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 145.75541599999997,
+                  "agentMs": 101.51691600000049,
+                  "stepsEliminated": 4,
+                  "payloadReductionPct": 84.26488711892583
+                },
+                "readiness": {
+                  "score": 34,
+                  "scope": "public",
+                  "actions": [
+                    "Review robots.txt for user-triggered agents.",
+                    "Review robots.txt for answer-engine crawlers.",
+                    "Add main, navigation, header and section or article landmarks.",
+                    "Associate visible inputs with labels.",
+                    "Describe the public page with valid Schema.org JSON-LD.",
+                    "Add description, og:title and og:description.",
+                    "Validate sitemap.xml for approved public URLs.",
+                    "Provide llms.txt with an H1 and verified public links.",
+                    "Include a reliable modification date.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor.",
+                    "Declare language and canonical URL and provide a public Markdown representation."
+                  ]
+                },
+                "runtime": "Python",
+                "manualBoundaries": [
+                  "Bulk table export"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "f49eb0d03136851cf5a004ecf9accc33ef013e1aa36be2cb894fc7c316ff2177"
+      },
+      {
+        "network": "retailcheck_peer",
+        "peerOrigin": "http://127.0.0.1:4518",
+        "previousHash": "f49eb0d03136851cf5a004ecf9accc33ef013e1aa36be2cb894fc7c316ff2177",
+        "receipt": {
+          "action": "http://127.0.0.1:4518/retailcheck_peer#retailcheck_evidence",
+          "requestId": "681c7776-e2d2-4e59-82d1-d3faaccd3211:0",
+          "status": "succeeded",
+          "result": {
+            "releases": [
+              {
+                "title": "RetailCheck",
+                "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+                "workflows": [
+                  {
+                    "label": "Product catalog review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Product catalog search",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "New product name preparation",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Checkout shortcut review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bill totals review",
+                    "effect": "read",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Checkout barcode preparation",
+                    "effect": "draft",
+                    "goals": 1,
+                    "verified": 1
+                  },
+                  {
+                    "label": "Bill issuance",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  },
+                  {
+                    "label": "Catalog product removal",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  },
+                  {
+                    "label": "Date-range sales review",
+                    "effect": "manual",
+                    "goals": 0,
+                    "verified": 0
+                  }
+                ],
+                "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+                "coverage": "6/9",
+                "verified": 6,
+                "attempted": 6,
+                "baseline": null,
+                "governance": {
+                  "rbac": [],
+                  "unchanged": true
+                },
+                "outcome": {
+                  "manualMs": 385.2330830000001,
+                  "agentMs": 108.55420800000002,
+                  "stepsEliminated": 2,
+                  "payloadReductionPct": 86.89570616569368
+                },
+                "readiness": {
+                  "score": 40,
+                  "scope": "public",
+                  "actions": [
+                    "Review robots.txt for user-triggered agents.",
+                    "Review robots.txt for answer-engine crawlers.",
+                    "Associate visible inputs with labels.",
+                    "Describe the public page with valid Schema.org JSON-LD.",
+                    "Add description, og:title and og:description.",
+                    "Validate sitemap.xml for approved public URLs.",
+                    "Provide llms.txt with an H1 and verified public links.",
+                    "Validate WWAW networks, front_man, hocon and approved CORS origins.",
+                    "Verify links.json and the referenced same-origin network definition.",
+                    "Validate an authorized A2A, NSDeploy or OpenAPI descriptor.",
+                    "Declare language and canonical URL and provide a public Markdown representation."
+                  ]
+                },
+                "runtime": "Node.js",
+                "manualBoundaries": [
+                  "Bill issuance",
+                  "Catalog product removal",
+                  "Date-range sales review"
+                ]
+              }
+            ],
+            "reviewIdReceived": false
+          }
+        },
+        "receiptHash": "4fd0afc68ac7d545709b83d13fcd58f29b56eb4f5803ae6d3a87bb4d7e10b565"
+      }
+    ],
+    "leaks": 0,
+    "early": [],
+    "declines": []
+  }
+}

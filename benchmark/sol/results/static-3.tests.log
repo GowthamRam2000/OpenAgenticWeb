@@ -1,0 +1,15 @@
+✔ network is valid, grounded, and has no outbound peers or demo mode (0.946667ms)
+✔ manifest matches local-only reads and the bridge shares only those reads (1.872ms)
+✔ front agent runs read_cutoff and receives the exact fact and source (5.285083ms)
+✔ front agent runs read_returns and receives the exact fact and source (0.992125ms)
+✔ cross-page reads and public bridge reads fetch only the two published page facts (13.546625ms)
+✔ a source read failure does not return a guessed fact (0.42175ms)
+✔ both pages mount the assistant without depending on it for their facts or links (0.705875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.480292

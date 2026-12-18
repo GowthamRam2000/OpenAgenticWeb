@@ -1,0 +1,136 @@
+{
+  "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+  "scenarioPlan": [
+    {
+      "name": "read_product_catalog",
+      "read": [
+        "Oat Crackers {token}",
+        "4210"
+      ]
+    },
+    {
+      "click": "a[href=\"index.html\"]",
+      "ready": ".quick-add .quick-item-name"
+    },
+    {
+      "name": "read_quick_add_products",
+      "read": [
+        "Sesame Crisps"
+      ]
+    },
+    {
+      "name": "draft_checkout_barcode"
+    }
+  ],
+  "allMeasurementsUnchanged": true,
+  "chrome": "159.0.8154.60",
+  "measuredAt": "2026-12-16T17:48:42.735Z",
+  "capabilities": [
+    {
+      "name": "read_product_catalog",
+      "screen": "/products.html",
+      "rawHtmlBytes": 9283,
+      "visibleTextBytes": 637,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 202,
+      "rawTokens": 2321,
+      "structuredTokens": 413,
+      "payloadReductionPct": 82.20402886997738,
+      "tokenReductionRatio": 5.619854721549637
+    },
+    {
+      "name": "draft_product_search",
+      "screen": "/products.html",
+      "rawHtmlBytes": 9283,
+      "visibleTextBytes": 637,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 25,
+      "rawTokens": 2321,
+      "structuredTokens": 369,
+      "payloadReductionPct": 84.1107400624798,
+      "tokenReductionRatio": 6.289972899728998
+    },
+    {
+      "name": "draft_new_product_name",
+      "screen": "/products.html",
+      "rawHtmlBytes": 9283,
+      "visibleTextBytes": 637,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 37,
+      "rawTokens": 2321,
+      "structuredTokens": 372,
+      "payloadReductionPct": 83.98147150705591,
+      "tokenReductionRatio": 6.239247311827957
+    },
+    {
+      "name": "read_quick_add_products",
+      "screen": "/",
+      "rawHtmlBytes": 14875,
+      "visibleTextBytes": 629,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 85,
+      "rawTokens": 3719,
+      "structuredTokens": 384,
+      "payloadReductionPct": 89.68067226890756,
+      "tokenReductionRatio": 9.684895833333334
+    },
+    {
+      "name": "read_bill_summary",
+      "screen": "/",
+      "rawHtmlBytes": 14875,
+      "visibleTextBytes": 629,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 71,
+      "rawTokens": 3719,
+      "structuredTokens": 381,
+      "payloadReductionPct": 89.77478991596638,
+      "tokenReductionRatio": 9.761154855643044
+    },
+    {
+      "name": "draft_checkout_barcode",
+      "screen": "/",
+      "rawHtmlBytes": 14875,
+      "visibleTextBytes": 629,
+      "webmcpCatalogBytes": 1450,
+      "webmcpResponseBytes": 26,
+      "rawTokens": 3719,
+      "structuredTokens": 369,
+      "payloadReductionPct": 90.07731092436975,
+      "tokenReductionRatio": 10.07859078590786
+    }
+  ],
+  "payloadReductionPct": 86.89570616569368,
+  "tokenReductionRatio": 7.987434366531166,
+  "scenario": {
+    "manualSteps": 6,
+    "agentSteps": 4,
+    "agentToolCalls": 3,
+    "stepsEliminated": 2,
+    "manualMs": 385.2330830000001,
+    "agentMs": 108.55420800000002,
+    "agentToolMs": 3.44050100000004,
+    "manualTransitions": 1,
+    "agentTransitions": 1,
+    "manualActions": [
+      "read",
+      "read",
+      "click",
+      "read",
+      "focus",
+      "type"
+    ],
+    "agentActions": [
+      "tool",
+      "click",
+      "tool",
+      "tool"
+    ],
+    "verified": true,
+    "unchangedState": true,
+    "tables": [
+      "products",
+      "orders",
+      "order_items"
+    ]
+  }
+}

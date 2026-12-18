@@ -1,0 +1,19 @@
+{
+  "title": "Kanboard",
+  "description": "Manage project work through Kanban boards, task assignments, and project permissions.",
+  "asset": "assets/js/app.min.js",
+  "capabilities": [
+    {"name":"overview_project_totals","label":"Project overview totals","description":"Read the open-task counts by column for the visible projects on the dashboard overview.","access":"Signed-in user","effect":"read","source":"app/Template/dashboard/overview.php:44","example":{}},
+    {"name":"overview_grouped_assignments","label":"Assignments by project","description":"Read the visible assigned tasks grouped under their projects on the dashboard overview.","access":"Signed-in assignee","effect":"read","source":"app/Template/dashboard/overview.php:62","example":{}},
+    {"name":"board_task_records","label":"Board task records","description":"Read visible task card titles and their detail links on the private project board.","access":"Project viewer","effect":"read","source":"app/Template/board/task_private.php:34","example":{}},
+    {"name":"dashboard_sidebar_links","label":"Dashboard navigation destinations","description":"Inspect the visible dashboard sidebar links without following them.","access":"Signed-in user","effect":"read","source":"app/Template/dashboard/sidebar.php:4","example":{}},
+    {"name":"task_record_detail","label":"Task detail record","description":"Read the visible task title and record link after a person opens the task detail page.","access":"Project viewer","effect":"read","source":"app/Template/task/show.php:3","example":{}},
+    {"name":"assigned_task_list","label":"Assigned task list","description":"Read the total and visible task records on the My tasks screen.","access":"Signed-in user","effect":"read","source":"app/Template/dashboard/tasks.php:2","example":{}},
+    {"name":"assigned_subtask_list","label":"Assigned subtask workload","description":"Read the assigned subtask count and visible parent task links on the My subtasks screen.","access":"Signed-in user","effect":"read","source":"app/Template/dashboard/subtasks.php:2","example":{}},
+    {"name":"draft_dashboard_search","label":"Dashboard search draft","description":"Prepare a task search on the dashboard overview for a person to run.","access":"Signed-in user","effect":"draft","source":"app/Template/dashboard/overview.php:9","example":{"value":"status:open"}},
+    {"name":"draft_task_title","label":"New task title draft","description":"Prepare a title in an open New task form for a person to review and save.","access":"Authorized project member","effect":"draft","source":"app/Template/task_creation/show.php:4","example":{"value":"Review project checklist"}},
+    {"name":"draft_project_name","label":"New team project name draft","description":"Prepare a name in an open team-project form for a person to review and save.","access":"Application manager","effect":"draft","source":"app/Template/project_creation/create.php:11","example":{"value":"Quarterly planning"}},
+    {"name":"draft_group_name","label":"New group name draft","description":"Prepare a name in an open New group form for an administrator to review and save.","access":"Application administrator","effect":"draft","source":"app/Template/group_creation/show.php:8","example":{"value":"Planning review"}},
+    {"name":"manage_project_permissions","label":"Project membership and roles","description":"Require a project manager to review and change project membership or roles in Permissions.","access":"Project manager","effect":"manual","source":"app/Template/project_permission/index.php:2","example":{}}
+  ]
+}

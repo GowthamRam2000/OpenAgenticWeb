@@ -1,0 +1,804 @@
+{
+  "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+  "title": "Kanboard",
+  "days": 30,
+  "preview": {
+    "median": null,
+    "trials": 0,
+    "goals": 0,
+    "verified": 0,
+    "unavailable": 0,
+    "calls": 0,
+    "ok": 0,
+    "declined": 0,
+    "p95": null,
+    "last": null,
+    "units": null
+  },
+  "agent": {
+    "median": 3650,
+    "trials": 1,
+    "goals": 11,
+    "verified": 11,
+    "unavailable": 0,
+    "calls": 11,
+    "ok": 11,
+    "declined": 0,
+    "p95": 3.2,
+    "last": 1797443098553,
+    "units": null
+  },
+  "workflows": [
+    {
+      "name": "overview_project_totals",
+      "label": "Project overview totals",
+      "effect": "read",
+      "median": 5088,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.9,
+      "last": 1797443054811,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "overview_grouped_assignments",
+      "label": "Assignments by project",
+      "effect": "read",
+      "median": 4243,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.7,
+      "last": 1797443059653,
+      "units": 2,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "board_task_records",
+      "label": "Board task records",
+      "effect": "read",
+      "median": 4479,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2,
+      "last": 1797443064810,
+      "units": 2,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "dashboard_sidebar_links",
+      "label": "Dashboard navigation destinations",
+      "effect": "read",
+      "median": 3796,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2,
+      "last": 1797443069213,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "task_record_detail",
+      "label": "Task detail record",
+      "effect": "read",
+      "median": 3495,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1,
+      "last": 1797443073457,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "assigned_task_list",
+      "label": "Assigned task list",
+      "effect": "read",
+      "median": 3650,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 3.2,
+      "last": 1797443077782,
+      "units": 2,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "assigned_subtask_list",
+      "label": "Assigned subtask workload",
+      "effect": "read",
+      "median": 3283,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.1,
+      "last": 1797443081746,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_dashboard_search",
+      "label": "Dashboard search draft",
+      "effect": "draft",
+      "median": 3679,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2,
+      "last": 1797443086015,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_task_title",
+      "label": "New task title draft",
+      "effect": "draft",
+      "median": 3646,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.3,
+      "last": 1797443090363,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_project_name",
+      "label": "New team project name draft",
+      "effect": "draft",
+      "median": 3578,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1,
+      "last": 1797443094604,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_group_name",
+      "label": "New group name draft",
+      "effect": "draft",
+      "median": 3260,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.9,
+      "last": 1797443098553,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": 1797443098553,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3260,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 372,
+        "cachedInputTokens": 0,
+        "outputTokens": 27
+      },
+      "costUsd": 0.001521,
+      "label": "New group name draft"
+    },
+    {
+      "at": 1797443097072,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 1.9,
+      "units": null,
+      "reason": null,
+      "label": "New group name draft"
+    },
+    {
+      "at": 1797443094604,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3578,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 375,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00156,
+      "label": "New team project name draft"
+    },
+    {
+      "at": 1797443092946,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 1,
+      "units": null,
+      "reason": null,
+      "label": "New team project name draft"
+    },
+    {
+      "at": 1797443090363,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3646,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 375,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00156,
+      "label": "New task title draft"
+    },
+    {
+      "at": 1797443088411,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 1.3,
+      "units": null,
+      "reason": null,
+      "label": "New task title draft"
+    },
+    {
+      "at": 1797443086015,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3679,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 505,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00195,
+      "label": "Dashboard search draft"
+    },
+    {
+      "at": 1797443084478,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2,
+      "units": null,
+      "reason": null,
+      "label": "Dashboard search draft"
+    },
+    {
+      "at": 1797443081746,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3283,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 333,
+        "cachedInputTokens": 0,
+        "outputTokens": 33
+      },
+      "costUsd": 0.001494,
+      "label": "Assigned subtask workload"
+    },
+    {
+      "at": 1797443080381,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2.1,
+      "units": null,
+      "reason": null,
+      "label": "Assigned subtask workload"
+    },
+    {
+      "at": 1797443077782,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3650,
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 396,
+        "cachedInputTokens": 0,
+        "outputTokens": 117
+      },
+      "costUsd": 0.002943,
+      "label": "Assigned task list"
+    },
+    {
+      "at": 1797443075981,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 3.2,
+      "units": null,
+      "reason": null,
+      "label": "Assigned task list"
+    },
+    {
+      "at": 1797443073457,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3495,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 352,
+        "cachedInputTokens": 0,
+        "outputTokens": 66
+      },
+      "costUsd": 0.002046,
+      "label": "Task detail record"
+    },
+    {
+      "at": 1797443071742,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 1,
+      "units": null,
+      "reason": null,
+      "label": "Task detail record"
+    },
+    {
+      "at": 1797443069213,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 3796,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 608,
+        "cachedInputTokens": 0,
+        "outputTokens": 164
+      },
+      "costUsd": 0.004284,
+      "label": "Dashboard navigation destinations"
+    },
+    {
+      "at": 1797443066966,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2,
+      "units": null,
+      "reason": null,
+      "label": "Dashboard navigation destinations"
+    },
+    {
+      "at": 1797443064810,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 4479,
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 396,
+        "cachedInputTokens": 0,
+        "outputTokens": 112
+      },
+      "costUsd": 0.002868,
+      "label": "Board task records"
+    },
+    {
+      "at": 1797443062790,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2,
+      "units": null,
+      "reason": null,
+      "label": "Board task records"
+    },
+    {
+      "at": 1797443059653,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 4243,
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 614,
+        "cachedInputTokens": 0,
+        "outputTokens": 159
+      },
+      "costUsd": 0.004227,
+      "label": "Assignments by project"
+    },
+    {
+      "at": 1797443057343,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2.7,
+      "units": null,
+      "reason": null,
+      "label": "Assignments by project"
+    },
+    {
+      "at": 1797443054811,
+      "kind": "goal",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "verified",
+      "ms": 5088,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 649,
+        "cachedInputTokens": 0,
+        "outputTokens": 191
+      },
+      "costUsd": 0.004812,
+      "label": "Project overview totals"
+    },
+    {
+      "at": 1797443051509,
+      "kind": "agent",
+      "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+      "status": "succeeded",
+      "ms": 2.9,
+      "units": null,
+      "reason": null,
+      "label": "Project overview totals"
+    }
+  ],
+  "trial": "055e981c-9c91-46dc-bca2-4bc674fd54c1",
+  "activeDeployment": "oaw-sol",
+  "reasoningEffort": "low",
+  "attempted": 11,
+  "verified": 11,
+  "failed": 0,
+  "totalCostUsd": 0.029265,
+  "costPerVerifiedTaskUsd": 0.0026604545454545453,
+  "tasks": [
+    {
+      "id": "7eb94f57-dcff-4352-b4ac-db923a9d6fee",
+      "name": "overview_project_totals",
+      "ms": 5088,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 649,
+        "cachedInputTokens": 0,
+        "outputTokens": 191
+      },
+      "costUsd": 0.004812
+    },
+    {
+      "id": "371bc7f4-b0e4-42e0-9732-f4d24f7afa42",
+      "name": "overview_grouped_assignments",
+      "ms": 4243,
+      "status": "verified",
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 614,
+        "cachedInputTokens": 0,
+        "outputTokens": 159
+      },
+      "costUsd": 0.004227
+    },
+    {
+      "id": "aab94c39-0382-4ac2-b5d5-13d30150e9aa",
+      "name": "board_task_records",
+      "ms": 4479,
+      "status": "verified",
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 396,
+        "cachedInputTokens": 0,
+        "outputTokens": 112
+      },
+      "costUsd": 0.002868
+    },
+    {
+      "id": "fa606e77-92c6-415e-bb70-d1ee2f09ee76",
+      "name": "dashboard_sidebar_links",
+      "ms": 3796,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 608,
+        "cachedInputTokens": 0,
+        "outputTokens": 164
+      },
+      "costUsd": 0.004284
+    },
+    {
+      "id": "46c93fd7-7891-4549-9051-f88c77a32338",
+      "name": "task_record_detail",
+      "ms": 3495,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 352,
+        "cachedInputTokens": 0,
+        "outputTokens": 66
+      },
+      "costUsd": 0.002046
+    },
+    {
+      "id": "71b54072-228e-411d-8e94-7024508415f4",
+      "name": "assigned_task_list",
+      "ms": 3650,
+      "status": "verified",
+      "units": 2,
+      "reason": null,
+      "usage": {
+        "inputTokens": 396,
+        "cachedInputTokens": 0,
+        "outputTokens": 117
+      },
+      "costUsd": 0.002943
+    },
+    {
+      "id": "9f5396f8-7066-4549-a03b-068d31146f4f",
+      "name": "assigned_subtask_list",
+      "ms": 3283,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 333,
+        "cachedInputTokens": 0,
+        "outputTokens": 33
+      },
+      "costUsd": 0.001494
+    },
+    {
+      "id": "c1a71bd6-c24d-4ad3-84d9-8ea7e77666b5",
+      "name": "draft_dashboard_search",
+      "ms": 3679,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 505,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00195
+    },
+    {
+      "id": "b1839562-128c-4baf-84ab-4fee08e762de",
+      "name": "draft_task_title",
+      "ms": 3646,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 375,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00156
+    },
+    {
+      "id": "79fffda1-fedb-4f04-96cf-599f51be992f",
+      "name": "draft_project_name",
+      "ms": 3578,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 375,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.00156
+    },
+    {
+      "id": "edc302a8-990e-4c7b-84ef-b09b2985d7ee",
+      "name": "draft_group_name",
+      "ms": 3260,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 372,
+        "cachedInputTokens": 0,
+        "outputTokens": 27
+      },
+      "costUsd": 0.001521
+    }
+  ]
+}

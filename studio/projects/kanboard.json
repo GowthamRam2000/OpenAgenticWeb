@@ -1,0 +1,52 @@
+{
+  "default": true,
+  "repository": "https://github.com/kanboard/kanboard",
+  "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+  "version": "1.2.59",
+  "checkout": "sources/kanboard",
+  "runtime": "php",
+  "entry": "index.php",
+  "static": [
+    "assets",
+    "favicon.ico"
+  ],
+  "account": {
+    "userField": "username",
+    "passwordField": "password",
+    "username": "admin",
+    "password": "admin"
+  },
+  "release": "releases/kanboard",
+  "acceptance": "./projects/acceptance.mjs",
+  "scenario": [
+    {
+      "name": "board_task_records",
+      "read": [
+        "{titles.0}",
+        "{titles.1}"
+      ]
+    },
+    {
+      "clickText": "{titles.0}",
+      "ready": "#task-view"
+    },
+    {
+      "name": "task_record_detail",
+      "read": [
+        "{titles.0}"
+      ]
+    },
+    {
+      "back": true,
+      "ready": "table#board"
+    },
+    {
+      "click": ".board-add-icon a",
+      "ready": "#modal-content #form-title"
+    },
+    {
+      "name": "draft_task_title",
+      "field": "#modal-content #form-title"
+    }
+  ]
+}

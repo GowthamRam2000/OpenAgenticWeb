@@ -1,0 +1,80 @@
+(node:13833) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/runtime/hocon.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Network: marrow_point_harbor_tours
+Front agent: harbor_tours_assistant
+Agents: 3
+Toolbox agents for website actions: 10, 10 of them added by this build for names agents list
+  - harbor_tours_assistant: 4996 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_tours_state, website_get_good_to_know, website_find_departures, website_look_up_reservation, website_book_departure, website_cancel_tour_booking, tours_basket, tours_reservations, http://127.0.0.1:8080/tidewhistle_guesthouse, http://[::1]:8083/little_oven_pizza]
+  - tours_basket: 2175 instruction chars (+1678 CRUSE context added by the runtime); tools: [website_get_tours_state, website_find_departures, website_add_trip_to_basket, website_remove_trip_from_basket, website_reserve_basket]
+  - tours_reservations: 1710 instruction chars (+1678 CRUSE context added by the runtime); tools: [website_cancel_reservation]
+  - website_get_tours_state: toolbox agent for the website action get_tours_state (added)
+  - website_get_good_to_know: toolbox agent for the website action get_good_to_know (added)
+  - website_find_departures: toolbox agent for the website action find_departures (added)
+  - website_look_up_reservation: toolbox agent for the website action look_up_reservation (added)
+  - website_book_departure: toolbox agent for the website action book_departure (added)
+  - website_cancel_tour_booking: toolbox agent for the website action cancel_tour_booking (added)
+  - website_add_trip_to_basket: toolbox agent for the website action add_trip_to_basket (added)
+  - website_remove_trip_from_basket: toolbox agent for the website action remove_trip_from_basket (added)
+  - website_reserve_basket: toolbox agent for the website action reserve_basket (added)
+  - website_cancel_reservation: toolbox agent for the website action cancel_reservation (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: tidewhistle_guesthouse -> http://127.0.0.1:8080/tidewhistle_guesthouse ("Tidewhistle Guesthouse")
+  Before hosting: http://127.0.0.1:8080/tidewhistle_guesthouse works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: little_oven_pizza -> http://[::1]:8083/little_oven_pizza ("Little Oven Pizza")
+  Before hosting: http://[::1]:8083/little_oven_pizza works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/marrow_point_harbor_tours.network.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/agent-mcp.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/.well-known/nsdeploy.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/.well-known/nsdeploy-agent.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/bridge/action-bridge.html
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR/bridge/agent-manifest.json
+build passed
+(node:13834) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/kernel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Output: /var/folders/hl/8fv_gs292rl5107bx4ybkdvc0000gn/T/linking-check-NSQ4h5
+Site guesthouse: /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/guesthouse_agentified
+Site tours: /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR
+Site caller: /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/tests/linking/fixtures/caller_site (test site)
+Site pizza: /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/marrow_point_pizza_agentified
+Mock router: http://127.0.0.1:8791/v1
+Serving the guesthouse at http://127.0.0.1:8080/ from /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/examples/guesthouse_agentified
+Serving the tour site at http://localhost:8081/ from /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR
+Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+PASS C4 gh-to-tours
+  - visitor model; every model call expected on gpt-5.2
+  - consent to the partner's answer: 367 ms
+  - the partner served 23 requests; the caller's own page had 6 website_* tools; the partner's manifest lists 10
+  - the calling page's action note after the call: "You confirm actions that cannot be undone before they run. Other actions run right away."
+  - the partner's bridge shares with this caller: book_departure, cancel_tour_booking
+Serving the tour site at http://localhost:8081/ from /var/folders/hl/8fv_gs292rl5107bx4ybkdvc0000gn/T/linking-check-NSQ4h5/sites/tours_other_model
+Serving the tour site at http://localhost:8081/ from /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/work/tours.8GFhwR
+PASS C2 gh-to-tours
+  - no visitor model; every model call expected on alibaba/qwen3.8-flash
+  - consent to the partner's answer: 364 ms
+  - the partner served 23 requests; the caller's own page had 6 website_* tools; the partner's manifest lists 10
+  - both sites name alibaba/qwen3.8-flash, so the partner was served naming gpt-4o-mini, to show which site chose the partner's model
+  - the calling page's action note after the call: "You confirm actions that cannot be undone before they run. Other actions run right away."
+  - the partner's bridge shares with this caller: book_departure, cancel_tour_booking
+PASS C3 gh-to-tours
+PASS C10 gh-to-tours
+  - the partner's agent called website_book_departure; the window booked or ordered
+PASS C11 gh-to-tours
+  - the partner's agent called website_book_departure; the window was cancelled
+PASS C12 gh-to-tours
+  - code HT-R25Z: kept as sly_data by the guesthouse's chat; 8 model requests searched
+  - screenshots: /var/folders/hl/8fv_gs292rl5107bx4ybkdvc0000gn/T/linking-check-NSQ4h5/cases/C12-gh-to-tours-*.png
+PASS C5 guesthouse
+PASS C6 guesthouse
+  - site modules the bridge loaded: /js/booking-page.js, /js/guesthouse-data.js, /js/house-policies.js, /js/reservation-book.js, /js/calendar.js, /js/booking-facts.js, /js/price-calculator.js, /js/stay-rules.js
+PASS C5 tours
+PASS C6 tours
+  - site modules the bridge loaded: /js/good-to-know.js, /js/tours-page.js, /js/trip-book.js, /js/calendar.js, /js/fare-calculator.js, /js/tour-data.js, /js/trip-rules.js
+10 passed, 0 failed, 0 skipped, 0 for information.
+Report: /var/folders/hl/8fv_gs292rl5107bx4ybkdvc0000gn/T/linking-check-NSQ4h5/report.json

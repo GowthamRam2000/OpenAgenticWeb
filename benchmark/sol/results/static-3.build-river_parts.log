@@ -1,0 +1,17 @@
+Network: river_parts
+Front agent: river_parts
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - river_parts: 1440 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_read_cutoff, website_read_returns]
+  - website_read_cutoff: toolbox agent for the website action read_cutoff (added)
+  - website_read_returns: toolbox agent for the website action read_returns (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/river_parts.network.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/agent-mcp.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/.well-known/nsdeploy.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/.well-known/nsdeploy-agent.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/bridge/action-bridge.html
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/static-3/output/bridge/agent-manifest.json

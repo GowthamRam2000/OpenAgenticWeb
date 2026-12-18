@@ -1,0 +1,11 @@
+{
+  "job": "pair-3-mutant",
+  "runtime_match": true,
+  "actions": [
+    "get_order_minimum"
+  ],
+  "build-supplier_assistant": true,
+  "tests": false,
+  "conformance": true,
+  "check_seconds": 6.9
+}

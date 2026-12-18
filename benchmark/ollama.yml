@@ -1,0 +1,18 @@
+- id: agent-default-model
+  config:
+    provider: local-ollama
+    model: oaw-bench-gemma
+- id: llm-pi-ai
+  config:
+    providers:
+      local-ollama:
+        api: openai-completions
+        apiKeyEnv: LOCAL_DSH_KEY
+        baseURL: http://127.0.0.1:11434/v1
+        models:
+          - id: oaw-bench-gemma
+            name: Local Gemma
+            contextWindow: 32768
+        retryPolicy:
+          mode: normal
+          maxRetries: 0

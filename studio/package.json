@@ -1,0 +1,48 @@
+{
+  "name": "openagenticweb-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.20"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/catalog.mjs",
+    "test": "node tests/test-all.mjs",
+    "verify": "node tests/verify-all.mjs",
+    "test:measurement": "node tests/test-all.mjs --measurement",
+    "test:laptop": "node tests/laptop.mjs",
+    "test:evidence": "node --test tests/evidence.test.mjs",
+    "build:public": "node challenge/public.mjs",
+    "build:art": "cd ../tools/oaw-art && clang++ -std=c++20 -O2 -Wall -Wextra -Werror oaw_art.cpp -o oaw_art && node build.mjs"
+  },
+  "dependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@ag-ui/core": "1.0.5",
+    "@ag-ui/encoder": "1.0.5",
+    "@copilotkit/react-core": "1.93.0",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "ajv": "8.20.0",
+    "cheerio": "1.2.0",
+    "clsx": "2.1.1",
+    "fflate": "0.8.4",
+    "ipaddr.js": "2.5.0",
+    "lucide-react": "1.93.0",
+    "playwright-core": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "robots-parser": "3.1.2",
+    "saxes": "6.0.0",
+    "vite": "8.4.4"
+  },
+  "overrides": {
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "prettier": "3.10.3",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "job": "static-3",
+  "usage": {
+    "requests": 0,
+    "tokens": 0,
+    "backoff": 0,
+    "outputs": []
+  },
+  "seconds": 0.826,
+  "records": [
+    {
+      "id": "boot",
+      "pass": true,
+      "observed": [
+        {
+          "name": "read_cutoff",
+          "effect": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "read_returns",
+          "effect": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 14:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 30 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 14:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 30 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-tab-update",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 14:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 14 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reload-update",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 14:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 14 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-tab-cutoff",
+      "pass": false,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 14:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 14 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cutoff-reload",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 12:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Return unused parts within 14 days.",
+              "page": {
+                "title": "Returns",
+                "url": "http://127.0.0.1:8172/returns.html#days"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-stale-terms",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 12:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "unknown",
+            "error": "The published fact was not found on the source page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "unrelated-cutoff-still-available",
+      "pass": true,
+      "observed": [
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_cutoff",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "text": "Same-day order cutoff is 12:00 UTC.",
+              "page": {
+                "title": "River Parts",
+                "url": "http://127.0.0.1:8172/index.html#cutoff"
+              }
+            }
+          }
+        },
+        {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/river_parts#read_returns",
+            "requestId": "case:0",
+            "status": "unknown",
+            "error": "The published fact was not found on the source page."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/Vigneshwaran-NM/retail-checkout-system",
+  "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+  "version": "9f3ab91",
+  "checkout": "sources/retail-checkout-system",
+  "runtime": "node",
+  "release": "releases/retail-checkout-system-9f3ab916-4203",
+  "scenario": [
+    {
+      "name": "read_product_catalog",
+      "read": [
+        "Oat Crackers {token}",
+        "4210"
+      ]
+    },
+    {
+      "click": "a[href=\"index.html\"]",
+      "ready": ".quick-add .quick-item-name"
+    },
+    {
+      "name": "read_quick_add_products",
+      "read": [
+        "Sesame Crisps"
+      ]
+    },
+    {
+      "name": "draft_checkout_barcode"
+    }
+  ]
+}

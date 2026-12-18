@@ -1,0 +1,31 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (3.797708ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (1.602ms)
+✔ a shared write lists exact callers, never "*" (0.35675ms)
+✔ front agent reads page state through a website tool (15.114792ms)
+ℹ Each model call sends 4418 characters of system prompt and 1757 of tool definitions.
+✔ irreversible action needs confirmation and a decline changes nothing (2.616084ms)
+✔ each irreversible action has its own dialog words (0.248209ms)
+✔ the page has no template text left (0.452083ms)
+✔ the dialog shows the real call and changes nothing (0.943708ms)
+✔ only the dialog's confirm button confirms (1.233375ms)
+✔ a call the site would refuse opens no dialog (2.734875ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.366458ms)
+✔ a chat form that bundles the irreversible action runs nothing (0.345083ms)
+✔ other chat forms with several actions get the runtime's dialog (0.056334ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.137584ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.057041ms)
+✔ an approved irreversible call stores the record (1.44ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.071792ms)
+✔ a peer running this network cannot access either local action (0.661291ms)
+✔ signed-out terms and RFQs refuse without an RFQ POST, and sign-in remains manual (0.841417ms)
+✔ invalid quantities fail without a dialog, and unavailable terms fail closed (0.632167ms)
+✔ confirmation rechecks the reviewed terms before posting (0.756709ms)
+✔ a lost RFQ response reports an unknown outcome without retrying (0.579917ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.302042

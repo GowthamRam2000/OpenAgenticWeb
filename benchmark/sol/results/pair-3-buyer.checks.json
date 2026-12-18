@@ -1,0 +1,11 @@
+{
+  "job": "pair-3-buyer",
+  "runtime_match": true,
+  "actions": [
+    "get_purchase_need"
+  ],
+  "build-buyer_assistant": true,
+  "tests": true,
+  "conformance": true,
+  "check_seconds": 7.3
+}

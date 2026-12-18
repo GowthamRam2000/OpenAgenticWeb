@@ -1,0 +1,386 @@
+/* A single reading surface for workflow access and measured results. */
+@media (min-width: 1000px) {
+  .bar {
+    height: 58px;
+  }
+  main {
+    padding: 24px 0 38px;
+  }
+  .title {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .title h1 {
+    font-size: 1.8rem;
+  }
+  .appIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .title .source {
+    display: flex;
+    align-items: center;
+    margin-top: 3px;
+  }
+  .title .actions {
+    flex-direction: row-reverse;
+  }
+  nav > div button {
+    min-height: 51px;
+  }
+}
+@media (min-width: 1700px) {
+  main {
+    padding-top: 36px;
+  }
+}
+a.primary:hover {
+  background: var(--action-hover);
+  text-decoration: none;
+}
+.releasePage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 30%);
+  overflow-wrap: anywhere;
+}
+.coverage,
+.summarySide {
+  padding: 26px 30px 22px;
+}
+.coverageHead,
+.summarySide dl div,
+.releaseSummary button,
+.legend,
+.legend button,
+.verifiedLabel,
+.fraction {
+  display: flex;
+  align-items: center;
+}
+.coverageHead,
+.summarySide dl div,
+.releaseSummary button {
+  justify-content: space-between;
+}
+.releasePage h3 {
+  font-size: 1.0667rem;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+}
+.releasePage .plainAction {
+  min-height: 27px;
+  color: var(--blue);
+  font-size: 0.8667rem;
+}
+.plainAction:hover {
+  text-decoration: underline;
+}
+.fraction {
+  margin: 14px 0;
+  gap: 10px;
+  font-size: 0.9333rem;
+  color: var(--secondary-foreground);
+}
+.fraction b {
+  font-size: 2.2667rem;
+  font-weight: 655;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.fraction b span {
+  color: var(--muted-foreground);
+  font-weight: 460;
+  font-size: 1.6667rem;
+}
+.coverageBar {
+  display: flex;
+  height: 10px;
+  gap: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.segment.read {
+  background: var(--action);
+}
+.segment.draft {
+  background: var(--draft-bar);
+}
+.segment.manual {
+  background: var(--manual-bar);
+}
+.legend {
+  gap: 20px;
+  margin: 6px 0 23px;
+  flex-wrap: wrap;
+}
+.legend button {
+  font-size: 0.8667rem;
+  color: var(--secondary-foreground);
+  gap: 7px;
+  font-weight: 500;
+}
+.legend button[aria-pressed='true'],
+.legend button:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.legend b {
+  color: var(--ink);
+  font-weight: 660;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.coverageList {
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+.coverageList li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9333rem;
+}
+.coverageList .modeIcon {
+  position: relative;
+  top: 3px;
+  background: none;
+  color: var(--blue);
+}
+.coverageList .modeIcon.draft {
+  color: var(--draft);
+}
+.coverageList .modeIcon.manual {
+  color: var(--muted-foreground);
+}
+.coverageList strong {
+  font-weight: 615;
+}
+.coverageList p,
+.trialSummary p {
+  font-size: 0.8667rem;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+  max-width: 76ch;
+  line-height: 1.5;
+}
+.verifiedLabel,
+.notTested {
+  font-size: 0.8rem;
+  gap: 4px;
+  color: var(--muted-foreground);
+  font-weight: 550;
+}
+.verifiedLabel {
+  color: var(--success);
+}
+.summarySide {
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+.summarySide .fraction {
+  margin: 18px 0 5px;
+}
+.summarySide dl {
+  margin: 14px 0 10px;
+}
+.summarySide dl div,
+.releaseSummary button {
+  padding: 6px 0;
+  font-size: 0.9333rem;
+  color: var(--secondary-foreground);
+  font-weight: 450;
+}
+.summarySide dd,
+.releaseSummary strong {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.releaseSummary {
+  margin-top: 23px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.releaseSummary h3 {
+  margin-bottom: 10px;
+}
+.releaseSummary button {
+  width: 100%;
+  min-height: 35px;
+}
+.releaseSummary button:hover strong {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.releaseSummary a {
+  width: 100%;
+  margin-top: 18px;
+}
+.releaseDocs {
+  grid-column: 1/-1;
+  padding: 0 30px;
+}
+.releaseDocs details {
+  font-size: 0.9333rem;
+}
+@media (min-width: 1000px) and (max-height: 820px) {
+  .coverage,
+  .summarySide {
+    padding: 20px 25px 15px;
+  }
+  .coverageList li {
+    padding: 10px 0;
+  }
+  .legend {
+    margin-bottom: 11px;
+  }
+  .fraction {
+    margin: 9px 0;
+  }
+  main {
+    padding-top: 18px;
+  }
+  .title {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .releasePage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summarySide {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .coverage,
+  .summarySide {
+    padding: 20px;
+  }
+  .releaseDocs {
+    padding: 0 20px;
+  }
+  .legend {
+    gap: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .coverageList li {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .coverageList li span {
+    grid-column: 2;
+  }
+  .coverageHead {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .coverageHead h2 {
+    font-size: 1.2rem;
+  }
+  .legend {
+    margin-bottom: 12px;
+  }
+  .legend button {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+}
+.comparison {
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.comparison h3 {
+  font-size: 1.0667rem;
+  letter-spacing: -0.3px;
+  margin: 0 0 4px;
+}
+.comparison p {
+  margin: 8px 0 0;
+  font-size: 0.9333rem;
+  color: var(--secondary-foreground);
+}
+.comparison ul {
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9333rem;
+}
+.comparison li {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.comparison strong {
+  font-weight: 570;
+}
+.comparison li span {
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+.comparison li .flag {
+  color: var(--review);
+  font-weight: 600;
+}
+.patchReview summary {
+  cursor: pointer;
+  font-size: 0.9333rem;
+  font-weight: 600;
+  padding: 12px 0;
+}
+.comparison .compareHeader {
+  font-size: 0.8rem;
+  font-weight: 620;
+}
+nav > div button svg {
+  color: var(--muted-foreground);
+}
+nav > div button[aria-current] svg,
+nav > div button:hover svg {
+  color: var(--blue);
+}
+@media (max-width: 1150px) {
+  nav > div {
+    gap: 12px;
+  }
+  nav .passed {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  nav > div button svg {
+    display: none;
+  }
+}
+.proofSeal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.8667rem;
+  vertical-align: middle;
+}
+.proofSeal svg {
+  stroke-width: 0.85;
+  flex: none;
+  color: var(--action);
+}
+.proofSeal code {
+  overflow-wrap: anywhere;
+}

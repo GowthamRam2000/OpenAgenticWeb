@@ -1,0 +1,15 @@
+{
+  "react": {
+    "unchanged": true,
+    ".": {
+      "missing": [
+        "index.html",
+        "agent-manifest.json",
+        "links.json"
+      ],
+      "runtime_exact": false,
+      "tests": 0,
+      "graph_error": "[Errno 2] No such file or directory: 'work/react/output/agent-manifest.json'"
+    }
+  }
+}

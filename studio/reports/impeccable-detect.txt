@@ -1,0 +1,25 @@
+Impeccable detect · default rules, advisories enabled. Empty arrays indicate zero findings.
+
+$ npx --yes impeccable detect --json studio/src studio/challenge/site studio/challenge/admin.html docs/EXECUTIVE_DECK.html docs/PILOT_ECONOMICS.html
+[]
+Exit 0
+
+$ npx --yes impeccable detect --json http://127.0.0.1:4891
+[]
+Exit 0
+
+$ npx --yes impeccable detect --json http://127.0.0.1:4896
+[]
+Exit 0
+
+$ npx --yes impeccable detect --json http://127.0.0.1:4899/admin
+[]
+Exit 0
+
+$ npx --yes impeccable detect --json http://127.0.0.1:4899/docs/EXECUTIVE_DECK.html
+[]
+Exit 0
+
+$ npx --yes impeccable detect --json http://127.0.0.1:4899/docs/PILOT_ECONOMICS.html
+[]
+Exit 0

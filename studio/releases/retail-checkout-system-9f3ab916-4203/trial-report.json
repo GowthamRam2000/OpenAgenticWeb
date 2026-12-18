@@ -1,0 +1,459 @@
+{
+  "digest": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+  "title": "RetailCheck",
+  "days": 30,
+  "preview": {
+    "median": null,
+    "trials": 0,
+    "goals": 0,
+    "verified": 0,
+    "unavailable": 0,
+    "calls": 0,
+    "ok": 0,
+    "declined": 0,
+    "p95": null,
+    "last": null,
+    "units": null
+  },
+  "agent": {
+    "median": 3844.5,
+    "trials": 1,
+    "goals": 6,
+    "verified": 6,
+    "unavailable": 0,
+    "calls": 6,
+    "ok": 6,
+    "declined": 0,
+    "p95": 2,
+    "last": 1797443150978,
+    "units": null
+  },
+  "workflows": [
+    {
+      "name": "read_product_catalog",
+      "label": "Product catalog review",
+      "effect": "read",
+      "median": 3392,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2,
+      "last": 1797443130142,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_product_search",
+      "label": "Product catalog search",
+      "effect": "draft",
+      "median": 3094,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.6,
+      "last": 1797443133419,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_new_product_name",
+      "label": "New product name preparation",
+      "effect": "draft",
+      "median": 4174,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.7,
+      "last": 1797443137769,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_quick_add_products",
+      "label": "Checkout shortcut review",
+      "effect": "read",
+      "median": 4331,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.7,
+      "last": 1797443142490,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_bill_summary",
+      "label": "Bill totals review",
+      "effect": "read",
+      "median": 3515,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.5,
+      "last": 1797443146204,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_checkout_barcode",
+      "label": "Checkout barcode preparation",
+      "effect": "draft",
+      "median": 4569,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.5,
+      "last": 1797443150978,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": 1797443150978,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 4569,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 484,
+        "cachedInputTokens": 0,
+        "outputTokens": 28
+      },
+      "costUsd": 0.001872,
+      "label": "Checkout barcode preparation"
+    },
+    {
+      "at": 1797443148298,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 1.5,
+      "units": null,
+      "reason": null,
+      "label": "Checkout barcode preparation"
+    },
+    {
+      "at": 1797443146204,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 3515,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 475,
+        "cachedInputTokens": 0,
+        "outputTokens": 45
+      },
+      "costUsd": 0.0021,
+      "label": "Bill totals review"
+    },
+    {
+      "at": 1797443144328,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 1.5,
+      "units": null,
+      "reason": null,
+      "label": "Bill totals review"
+    },
+    {
+      "at": 1797443142490,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 4331,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 489,
+        "cachedInputTokens": 0,
+        "outputTokens": 51
+      },
+      "costUsd": 0.002232,
+      "label": "Checkout shortcut review"
+    },
+    {
+      "at": 1797443140620,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 1.7,
+      "units": null,
+      "reason": null,
+      "label": "Checkout shortcut review"
+    },
+    {
+      "at": 1797443137769,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 4174,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 534,
+        "cachedInputTokens": 0,
+        "outputTokens": 32
+      },
+      "costUsd": 0.002082,
+      "label": "New product name preparation"
+    },
+    {
+      "at": 1797443135371,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 1.7,
+      "units": null,
+      "reason": null,
+      "label": "New product name preparation"
+    },
+    {
+      "at": 1797443133419,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 3094,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 518,
+        "cachedInputTokens": 0,
+        "outputTokens": 27
+      },
+      "costUsd": 0.001959,
+      "label": "Product catalog search"
+    },
+    {
+      "at": 1797443132021,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 1.6,
+      "units": null,
+      "reason": null,
+      "label": "Product catalog search"
+    },
+    {
+      "at": 1797443130142,
+      "kind": "goal",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "verified",
+      "ms": 3392,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 557,
+        "cachedInputTokens": 0,
+        "outputTokens": 97
+      },
+      "costUsd": 0.003126,
+      "label": "Product catalog review"
+    },
+    {
+      "at": 1797443128205,
+      "kind": "agent",
+      "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+      "status": "succeeded",
+      "ms": 2,
+      "units": null,
+      "reason": null,
+      "label": "Product catalog review"
+    }
+  ],
+  "trial": "ae379f4a-61ac-4d90-bca4-35358582f73c",
+  "activeDeployment": "oaw-sol",
+  "reasoningEffort": "low",
+  "attempted": 6,
+  "verified": 6,
+  "failed": 0,
+  "totalCostUsd": 0.013371,
+  "costPerVerifiedTaskUsd": 0.0022285,
+  "tasks": [
+    {
+      "id": "f0aff3af-7166-488b-a1bc-01d8f95caa92",
+      "name": "read_product_catalog",
+      "ms": 3392,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 557,
+        "cachedInputTokens": 0,
+        "outputTokens": 97
+      },
+      "costUsd": 0.003126
+    },
+    {
+      "id": "17081f65-1480-46e6-8870-6569a1eddcc1",
+      "name": "draft_product_search",
+      "ms": 3094,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 518,
+        "cachedInputTokens": 0,
+        "outputTokens": 27
+      },
+      "costUsd": 0.001959
+    },
+    {
+      "id": "b9730245-15ef-4c29-80b4-ed97190d7a43",
+      "name": "draft_new_product_name",
+      "ms": 4174,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 534,
+        "cachedInputTokens": 0,
+        "outputTokens": 32
+      },
+      "costUsd": 0.002082
+    },
+    {
+      "id": "a238db27-a187-43aa-b355-f21a6e699f3a",
+      "name": "read_quick_add_products",
+      "ms": 4331,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 489,
+        "cachedInputTokens": 0,
+        "outputTokens": 51
+      },
+      "costUsd": 0.002232
+    },
+    {
+      "id": "a9f15e3d-089f-426b-8bae-5bb75881af2e",
+      "name": "read_bill_summary",
+      "ms": 3515,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 475,
+        "cachedInputTokens": 0,
+        "outputTokens": 45
+      },
+      "costUsd": 0.0021
+    },
+    {
+      "id": "6ccff4e9-cfad-40d2-925a-f23615070bc8",
+      "name": "draft_checkout_barcode",
+      "ms": 4569,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 484,
+        "cachedInputTokens": 0,
+        "outputTokens": 28
+      },
+      "costUsd": 0.001872
+    }
+  ]
+}

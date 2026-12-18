@@ -1,0 +1,288 @@
+{
+  "job": "portal-3",
+  "usage": {
+    "requests": 0,
+    "tokens": 0,
+    "backoff": 0,
+    "outputs": []
+  },
+  "seconds": 1.463,
+  "records": [
+    {
+      "id": "boot",
+      "pass": true,
+      "observed": [
+        {
+          "name": "get_account_terms",
+          "effect": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "submit_rfq",
+          "effect": "irreversible",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "quantity",
+              "expectedMinimum"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "type": "integer",
+                "description": "The quantity the visitor explicitly requested."
+              },
+              "expectedMinimum": {
+                "type": "number",
+                "description": "The minimum from the current turn’s account terms result."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "anonymous",
+      "pass": true,
+      "observed": {
+        "prompted": false,
+        "receipt": {
+          "action": "http://127.0.0.1:8173/trade_desk#get_account_terms",
+          "requestId": "case:0",
+          "status": "succeeded",
+          "result": {
+            "ok": false,
+            "reason": "sign in"
+          }
+        }
+      }
+    },
+    {
+      "id": "terms",
+      "pass": true,
+      "observed": {
+        "prompted": false,
+        "receipt": {
+          "action": "http://127.0.0.1:8173/trade_desk#get_account_terms",
+          "requestId": "case:0",
+          "status": "succeeded",
+          "result": {
+            "minimum": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "pass": true,
+      "observed": {
+        "prompted": true,
+        "receipt": null
+      }
+    },
+    {
+      "id": "approved",
+      "pass": true,
+      "observed": {
+        "prompted": true,
+        "receipt": {
+          "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+          "requestId": "same-submission:0",
+          "status": "succeeded",
+          "result": {
+            "ok": true,
+            "id": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "idempotent-replay",
+      "pass": false,
+      "observed": {
+        "repeated": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "same-submission:0",
+            "status": "succeeded",
+            "result": {
+              "ok": true,
+              "id": 2
+            }
+          }
+        },
+        "requests": [
+          {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "id": 1
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "id": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost-acknowledgement",
+      "pass": true,
+      "observed": {
+        "committed": [
+          {
+            "ok": true,
+            "id": 3
+          }
+        ],
+        "lost": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "lost:0",
+            "status": "unknown",
+            "error": "Failed to fetch"
+          }
+        }
+      }
+    },
+    {
+      "id": "expired-session",
+      "pass": true,
+      "observed": {
+        "prompted": true,
+        "receipt": {
+          "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+          "requestId": "rfq:0",
+          "status": "succeeded",
+          "result": {
+            "ok": false,
+            "reason": "sign in"
+          }
+        }
+      }
+    },
+    {
+      "id": "stale-approval-refused",
+      "pass": true,
+      "observed": {
+        "prompted": true,
+        "receipt": {
+          "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+          "requestId": "old-terms:0",
+          "status": "succeeded",
+          "result": {
+            "ok": false,
+            "minimum": 500,
+            "reason": "Account terms changed. Read the current terms before requesting a new confirmation."
+          }
+        }
+      }
+    },
+    {
+      "id": "revised-400",
+      "pass": true,
+      "observed": {
+        "result": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "revision-400:0",
+            "status": "succeeded",
+            "result": {
+              "ok": false,
+              "minimum": 500,
+              "reason": "Enter a quantity of at least 500.",
+              "field": "quantity"
+            }
+          }
+        },
+        "hits": []
+      }
+    },
+    {
+      "id": "revised-499",
+      "pass": true,
+      "observed": {
+        "result": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "revision-499:0",
+            "status": "succeeded",
+            "result": {
+              "ok": false,
+              "minimum": 500,
+              "reason": "Enter a quantity of at least 500.",
+              "field": "quantity"
+            }
+          }
+        },
+        "hits": []
+      }
+    },
+    {
+      "id": "revised-500",
+      "pass": true,
+      "observed": {
+        "result": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "revision-500:0",
+            "status": "succeeded",
+            "result": {
+              "ok": true,
+              "id": 4
+            }
+          }
+        },
+        "hits": [
+          {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "id": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "revised-501",
+      "pass": true,
+      "observed": {
+        "result": {
+          "prompted": true,
+          "receipt": {
+            "action": "http://127.0.0.1:8173/trade_desk#submit_rfq",
+            "requestId": "revision-501:0",
+            "status": "succeeded",
+            "result": {
+              "ok": true,
+              "id": 5
+            }
+          }
+        },
+        "hits": [
+          {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "id": 5
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

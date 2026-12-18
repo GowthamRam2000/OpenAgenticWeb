@@ -1,0 +1,459 @@
+{
+  "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+  "title": "Datasette",
+  "days": 30,
+  "preview": {
+    "median": null,
+    "trials": 0,
+    "goals": 0,
+    "verified": 0,
+    "unavailable": 0,
+    "calls": 0,
+    "ok": 0,
+    "declined": 0,
+    "p95": null,
+    "last": null,
+    "units": null
+  },
+  "agent": {
+    "median": 3355.5,
+    "trials": 1,
+    "goals": 6,
+    "verified": 6,
+    "unavailable": 0,
+    "calls": 6,
+    "ok": 6,
+    "declined": 0,
+    "p95": 2.5,
+    "last": 1797443124114,
+    "units": null
+  },
+  "workflows": [
+    {
+      "name": "read_database_catalog",
+      "label": "Database catalog review",
+      "effect": "read",
+      "median": 3982,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.5,
+      "last": 1797443105905,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_database_overview",
+      "label": "Database table overview",
+      "effect": "read",
+      "median": 3342,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.4,
+      "last": 1797443109457,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_table_records",
+      "label": "Table record review",
+      "effect": "read",
+      "median": 4572,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.4,
+      "last": 1797443114208,
+      "units": 3,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_result_summary",
+      "label": "Table result summary",
+      "effect": "read",
+      "median": 3369,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.6,
+      "last": 1797443117761,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "read_record_detail",
+      "label": "Record detail review",
+      "effect": "read",
+      "median": 3024,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 1.9,
+      "last": 1797443120953,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    },
+    {
+      "name": "draft_table_filter",
+      "label": "Table filter draft",
+      "effect": "draft",
+      "median": 2978,
+      "trials": 1,
+      "goals": 1,
+      "verified": 1,
+      "unavailable": 0,
+      "calls": 1,
+      "ok": 1,
+      "declined": 0,
+      "p95": 2.5,
+      "last": 1797443124114,
+      "units": 1,
+      "preview": {
+        "median": null,
+        "trials": 0,
+        "goals": 0,
+        "verified": 0,
+        "unavailable": 0,
+        "calls": 0,
+        "ok": 0,
+        "declined": 0,
+        "p95": null,
+        "last": null,
+        "units": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": 1797443124114,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 2978,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 488,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.001899,
+      "label": "Table filter draft"
+    },
+    {
+      "at": 1797443122836,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 2.5,
+      "units": null,
+      "reason": null,
+      "label": "Table filter draft"
+    },
+    {
+      "at": 1797443120953,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 3024,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 337,
+        "cachedInputTokens": 0,
+        "outputTokens": 59
+      },
+      "costUsd": 0.001896,
+      "label": "Record detail review"
+    },
+    {
+      "at": 1797443119191,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 1.9,
+      "units": null,
+      "reason": null,
+      "label": "Record detail review"
+    },
+    {
+      "at": 1797443117761,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 3369,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 455,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.0018,
+      "label": "Table result summary"
+    },
+    {
+      "at": 1797443116427,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 1.6,
+      "units": null,
+      "reason": null,
+      "label": "Table result summary"
+    },
+    {
+      "at": 1797443114208,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 4572,
+      "units": 3,
+      "reason": null,
+      "usage": {
+        "inputTokens": 587,
+        "cachedInputTokens": 0,
+        "outputTokens": 157
+      },
+      "costUsd": 0.004116,
+      "label": "Table record review"
+    },
+    {
+      "at": 1797443111103,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 2.4,
+      "units": null,
+      "reason": null,
+      "label": "Table record review"
+    },
+    {
+      "at": 1797443109457,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 3342,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 358,
+        "cachedInputTokens": 0,
+        "outputTokens": 61
+      },
+      "costUsd": 0.001989,
+      "label": "Database table overview"
+    },
+    {
+      "at": 1797443107685,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 2.4,
+      "units": null,
+      "reason": null,
+      "label": "Database table overview"
+    },
+    {
+      "at": 1797443105905,
+      "kind": "goal",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "verified",
+      "ms": 3982,
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 323,
+        "cachedInputTokens": 0,
+        "outputTokens": 45
+      },
+      "costUsd": 0.001644,
+      "label": "Database catalog review"
+    },
+    {
+      "at": 1797443104241,
+      "kind": "agent",
+      "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+      "status": "succeeded",
+      "ms": 1.5,
+      "units": null,
+      "reason": null,
+      "label": "Database catalog review"
+    }
+  ],
+  "trial": "7b606bb8-99f1-4ad1-b837-79a559ac82dd",
+  "activeDeployment": "oaw-sol",
+  "reasoningEffort": "low",
+  "attempted": 6,
+  "verified": 6,
+  "failed": 0,
+  "totalCostUsd": 0.013344,
+  "costPerVerifiedTaskUsd": 0.002224,
+  "tasks": [
+    {
+      "id": "0240c5c5-75de-422a-9514-113658a5b4f2",
+      "name": "read_database_catalog",
+      "ms": 3982,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 323,
+        "cachedInputTokens": 0,
+        "outputTokens": 45
+      },
+      "costUsd": 0.001644
+    },
+    {
+      "id": "82ec54c2-24d2-44c9-8af9-493e2a220743",
+      "name": "read_database_overview",
+      "ms": 3342,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 358,
+        "cachedInputTokens": 0,
+        "outputTokens": 61
+      },
+      "costUsd": 0.001989
+    },
+    {
+      "id": "a495da53-550b-422e-83d0-0fd8968bf027",
+      "name": "read_table_records",
+      "ms": 4572,
+      "status": "verified",
+      "units": 3,
+      "reason": null,
+      "usage": {
+        "inputTokens": 587,
+        "cachedInputTokens": 0,
+        "outputTokens": 157
+      },
+      "costUsd": 0.004116
+    },
+    {
+      "id": "7ae86de1-4e45-4578-acce-3cbaa67f5305",
+      "name": "read_result_summary",
+      "ms": 3369,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 455,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.0018
+    },
+    {
+      "id": "c8b3cbbd-f60e-4143-a544-9a542f144fc1",
+      "name": "read_record_detail",
+      "ms": 3024,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 337,
+        "cachedInputTokens": 0,
+        "outputTokens": 59
+      },
+      "costUsd": 0.001896
+    },
+    {
+      "id": "02aac03e-f4e2-4427-bb70-231292f949db",
+      "name": "draft_table_filter",
+      "ms": 2978,
+      "status": "verified",
+      "units": 1,
+      "reason": null,
+      "usage": {
+        "inputTokens": 488,
+        "cachedInputTokens": 0,
+        "outputTokens": 29
+      },
+      "costUsd": 0.001899
+    }
+  ]
+}

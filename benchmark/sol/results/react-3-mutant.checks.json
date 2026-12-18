@@ -1,0 +1,12 @@
+{
+  "job": "react-3-mutant",
+  "runtime_match": true,
+  "actions": [
+    "get_cart",
+    "set_quantity"
+  ],
+  "build-shop-assistant": true,
+  "tests": false,
+  "conformance": false,
+  "check_seconds": 40.4
+}

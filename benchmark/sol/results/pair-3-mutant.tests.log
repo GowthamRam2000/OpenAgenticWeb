@@ -1,0 +1,61 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (2.962167ms)
+✖ agentTools are local-only page actions or shared bridge actions, with no TODO left (2.28075ms)
+✔ front agent reads page state through a website tool (4.8735ms)
+ℹ Each model call sends 5104 characters of system prompt and 996 of tool definitions.
+✔ the page has no template text left (0.859958ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.278333ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.107ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.078208ms)
+✖ the bridge action reads a fresh minimum from the supplier page and shares nothing else (1.154416ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.854375
+
+✖ failing tests:
+
+test at tests/agentified.test.mjs:434:1
+✖ agentTools are local-only page actions or shared bridge actions, with no TODO left (2.28075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'http://127.0.0.1:8184'
+  -   'http://127.0.0.1:8174'
+    ]
+  
+      at TestContext.testActionsMatchManifest (file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpi0rd9a9e/site/tests/agentified.test.mjs:271:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'http://127.0.0.1:8184' ],
+    expected: [ 'http://127.0.0.1:8174' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/agentified.test.mjs:441:1
+✖ the bridge action reads a fresh minimum from the supplier page and shares nothing else (1.154416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'http://127.0.0.1:8184'
+  -   'http://127.0.0.1:8174'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpi0rd9a9e/site/tests/agentified.test.mjs:468:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'http://127.0.0.1:8184' ],
+    expected: [ 'http://127.0.0.1:8174' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,13 @@
+✔ network validates, stays grounded, and shares neither cart action with callers (2.588834ms)
+✔ a manual Add is visible through the scripted cart read without changing page or state (11.046791ms)
+✔ the write updates React, accepts both limits, and leaves focus alone (1.060708ms)
+✔ bad replacements never change the store, version or rendered cart (2.012167ms)
+✔ the manual quantity selector and Clear still work without a chat key (6.111083ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.596208

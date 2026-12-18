@@ -1,0 +1,29 @@
+{
+  "runtime": "python",
+  "python": "3.12",
+  "executable": "datasette",
+  "args": ["serve", "--host", "{host}", "--port", "{port}", "--immutable", "service_registry.db"],
+  "database": "service_registry.db",
+  "tables": [
+    {
+      "name": "maintenance_orders",
+      "columns": ["order_ref", "asset", "site", "status", "estimated_hours"],
+      "rows": [
+        ["MO-2407", "Conveyor {token}", "North Fulfillment Center", "Scheduled", 4],
+        ["MO-2411", "Lift gate", "Harbor Depot", "In progress", 2],
+        ["MO-2418", "Cooling pump", "North Fulfillment Center", "Closed", 6]
+      ]
+    }
+  ],
+  "path": "/service_registry/maintenance_orders",
+  "ready": "body.table section.content .table-wrapper > table.rows-and-columns > tbody > tr",
+  "checks": [
+    { "name": "read_visible_records", "contains": "Conveyor {token}" },
+    { "name": "read_result_summary", "contains": "3 rows" },
+    {
+      "name": "draft_filter_value",
+      "contains": "Scheduled",
+      "field": "section.content > form.filters input.filter-value[name='_filter_value'][type='text']"
+    }
+  ]
+}

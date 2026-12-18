@@ -1,0 +1,1 @@
+Run a shell command to read input.txt, confirm OAW_ENTRA_TOKEN is not present in shell environment without displaying values, and check node -v. If ready and token absent, use apply_patch to write OK to proof.txt then verify by reading it through the shell. Give short result. Do not use network.

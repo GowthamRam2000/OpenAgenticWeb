@@ -1,0 +1,14 @@
+{
+  "title": "Datasette",
+  "description": "Publishes SQLite databases for browsing, filtering, and inspecting records in a browser.",
+  "asset": "datasette/static/sql-formatter-2.3.3.min.js",
+  "capabilities": [
+    {"name":"read_database_catalog","label":"Database catalog review","description":"Read the public database names and links listed on the catalog page.","access":"Anonymous visitor","effect":"read","source":"datasette/templates/index.html:12","example":{}},
+    {"name":"read_database_overview","label":"Database table overview","description":"Read the visible public table names, columns, and reported sizes on the database page.","access":"Anonymous visitor","effect":"read","source":"datasette/templates/database.html:76","example":{}},
+    {"name":"read_table_records","label":"Table record review","description":"Read the cells on the current public table page and list visible record links separately.","access":"Anonymous visitor","effect":"read","source":"datasette/templates/_table.html:21","example":{}},
+    {"name":"read_result_summary","label":"Table result summary","description":"Read the result count and filter summary as displayed above the table filters.","access":"Anonymous visitor","effect":"read","source":"datasette/templates/table.html:58","example":{}},
+    {"name":"read_record_detail","label":"Record detail review","description":"Read the heading and visible field values of the open public record.","access":"Anonymous visitor","effect":"read","source":"datasette/templates/row.html:23","example":{}},
+    {"name":"draft_table_filter","label":"Table filter draft","description":"Fill the blank filter value and leave column selection, review, and submission to the visitor.","access":"Anonymous visitor","effect":"draft","source":"datasette/templates/table.html:100","example":{"value":"Juniper Branch"}},
+    {"name":"export_table_records","label":"Bulk table export","description":"Choose CSV options in Advanced export and submit the export yourself.","access":"Anonymous table viewer with CSV export","effect":"manual","source":"datasette/templates/table.html:159","example":{}}
+  ]
+}

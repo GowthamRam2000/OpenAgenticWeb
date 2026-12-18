@@ -1,0 +1,88 @@
+{
+  "title": "RetailCheck",
+  "description": "A single-shop checkout system for maintaining products, generating bills, and reviewing sales; the browser screens have no user login or enforced role separation.",
+  "asset": "public/fix-currency.js",
+  "capabilities": [
+    {
+      "name": "read_product_catalog",
+      "label": "Product catalog review",
+      "description": "Read the visible product rows and the displayed product count on the Products screen.",
+      "access": "Product clerk (no login)",
+      "effect": "read",
+      "source": "public/products.html:64",
+      "example": {}
+    },
+    {
+      "name": "draft_product_search",
+      "label": "Product catalog search",
+      "description": "Draft a query in the empty product search box without running the search; the clerk applies it.",
+      "access": "Product clerk (no login)",
+      "effect": "draft",
+      "source": "public/products.js:260",
+      "example": {"query": "Oat"}
+    },
+    {
+      "name": "draft_new_product_name",
+      "label": "New product name preparation",
+      "description": "Draft a name in the empty new-product name field; the clerk completes the remaining fields and saves the product.",
+      "access": "Product clerk (no login)",
+      "effect": "draft",
+      "source": "public/products.html:41",
+      "example": {"name": "Roasted Almonds"}
+    },
+    {
+      "name": "read_quick_add_products",
+      "label": "Checkout shortcut review",
+      "description": "Read the product names, prices, and sold counts displayed in Quick Add on the Billing screen.",
+      "access": "Cashier (no login)",
+      "effect": "read",
+      "source": "public/app.js:334",
+      "example": {}
+    },
+    {
+      "name": "read_bill_summary",
+      "label": "Bill totals review",
+      "description": "Read the displayed subtotal, discount, and total before the cashier generates a bill.",
+      "access": "Cashier (no login)",
+      "effect": "read",
+      "source": "public/index.html:164",
+      "example": {}
+    },
+    {
+      "name": "draft_checkout_barcode",
+      "label": "Checkout barcode preparation",
+      "description": "Draft a barcode in the empty product entry field; the cashier starts the lookup.",
+      "access": "Cashier (no login)",
+      "effect": "draft",
+      "source": "public/index.html:62",
+      "example": {"barcode": "4210"}
+    },
+    {
+      "name": "save_and_print_bill",
+      "label": "Bill issuance",
+      "description": "The cashier reviews the cart, generates the bill to save the sale, and chooses whether to print it.",
+      "access": "Cashier (no login)",
+      "effect": "manual",
+      "source": "public/app.js:551",
+      "example": {}
+    },
+    {
+      "name": "delete_catalog_product",
+      "label": "Catalog product removal",
+      "description": "The clerk opens the product editor and confirms deletion of the selected product.",
+      "access": "Product clerk (no login)",
+      "effect": "manual",
+      "source": "public/products.js:211",
+      "example": {}
+    },
+    {
+      "name": "review_sales_dashboard",
+      "label": "Date-range sales review",
+      "description": "The shop operator applies a date range on the Dashboard to review sales totals and recent bills.",
+      "access": "Shop operator (no login)",
+      "effect": "manual",
+      "source": "public/dashboard.html:34",
+      "example": {}
+    }
+  ]
+}

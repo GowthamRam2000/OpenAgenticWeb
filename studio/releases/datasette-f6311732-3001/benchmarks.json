@@ -1,0 +1,144 @@
+{
+  "digest": "bce0a8908d5cc674797b20153c74a1dbf74b0ae1d726133a22247df35d1c4278",
+  "scenarioPlan": [
+    {
+      "name": "read_table_records",
+      "read": [
+        "Willow Branch {token}",
+        "Juniper Branch"
+      ]
+    },
+    {
+      "click": "a[href=\"/branch_directory/branches/1\"]",
+      "ready": "body.row table.rows-and-columns"
+    },
+    {
+      "name": "read_record_detail",
+      "read": [
+        "Juniper Branch",
+        "North District",
+        "Monday"
+      ]
+    },
+    {
+      "back": true,
+      "ready": "body.table table.rows-and-columns"
+    },
+    {
+      "name": "draft_table_filter"
+    }
+  ],
+  "allMeasurementsUnchanged": true,
+  "chrome": "159.0.8154.60",
+  "measuredAt": "2026-12-16T17:48:26.865Z",
+  "capabilities": [
+    {
+      "name": "read_database_catalog",
+      "screen": "/",
+      "rawHtmlBytes": 1653,
+      "visibleTextBytes": 83,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 100,
+      "rawTokens": 414,
+      "structuredTokens": 353,
+      "payloadReductionPct": 14.57955232909861,
+      "tokenReductionRatio": 1.1728045325779037
+    },
+    {
+      "name": "read_database_overview",
+      "screen": "/branch_directory",
+      "rawHtmlBytes": 7363,
+      "visibleTextBytes": 184,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 168,
+      "rawTokens": 1841,
+      "structuredTokens": 370,
+      "payloadReductionPct": 79.89949748743719,
+      "tokenReductionRatio": 4.975675675675675
+    },
+    {
+      "name": "read_table_records",
+      "screen": "/branch_directory/branches",
+      "rawHtmlBytes": 15682,
+      "visibleTextBytes": 719,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 471,
+      "rawTokens": 3921,
+      "structuredTokens": 446,
+      "payloadReductionPct": 88.63027675041448,
+      "tokenReductionRatio": 8.791479820627803
+    },
+    {
+      "name": "read_result_summary",
+      "screen": "/branch_directory/branches",
+      "rawHtmlBytes": 15682,
+      "visibleTextBytes": 719,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 30,
+      "rawTokens": 3921,
+      "structuredTokens": 336,
+      "payloadReductionPct": 91.44241805892105,
+      "tokenReductionRatio": 11.669642857142858
+    },
+    {
+      "name": "read_record_detail",
+      "screen": "/branch_directory/branches/1",
+      "rawHtmlBytes": 3931,
+      "visibleTextBytes": 190,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 150,
+      "rawTokens": 983,
+      "structuredTokens": 366,
+      "payloadReductionPct": 62.808445688120074,
+      "tokenReductionRatio": 2.685792349726776
+    },
+    {
+      "name": "draft_table_filter",
+      "screen": "/branch_directory/branches",
+      "rawHtmlBytes": 15682,
+      "visibleTextBytes": 719,
+      "webmcpCatalogBytes": 1312,
+      "webmcpResponseBytes": 36,
+      "rawTokens": 3921,
+      "structuredTokens": 337,
+      "payloadReductionPct": 91.40415763295498,
+      "tokenReductionRatio": 11.635014836795252
+    }
+  ],
+  "payloadReductionPct": 84.26488711892583,
+  "tokenReductionRatio": 6.883577748151739,
+  "scenario": {
+    "manualSteps": 9,
+    "agentSteps": 5,
+    "agentToolCalls": 3,
+    "stepsEliminated": 4,
+    "manualMs": 145.75541599999997,
+    "agentMs": 101.51691600000049,
+    "agentToolMs": 4.2255830000008245,
+    "manualTransitions": 2,
+    "agentTransitions": 2,
+    "manualActions": [
+      "read",
+      "read",
+      "click",
+      "read",
+      "read",
+      "read",
+      "back",
+      "focus",
+      "type"
+    ],
+    "agentActions": [
+      "tool",
+      "click",
+      "tool",
+      "back",
+      "tool"
+    ],
+    "verified": true,
+    "unchangedState": true,
+    "tables": [
+      "branches"
+    ]
+  }
+}

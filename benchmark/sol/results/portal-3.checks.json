@@ -1,0 +1,12 @@
+{
+  "job": "portal-3",
+  "runtime_match": true,
+  "actions": [
+    "get_account_terms",
+    "submit_rfq"
+  ],
+  "build-trade_desk": true,
+  "tests": true,
+  "conformance": false,
+  "check_seconds": 278.7
+}

@@ -1,0 +1,25 @@
+file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpxamxxibt/site/site-actions.js:1
+import { MAX_QUANTITY, read, setQuantity } from "./shop.js";
+                             ^^^^^^^^^^^
+SyntaxError: The requested module './shop.js' does not provide an export named 'setQuantity'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpxamxxibt/site/tests/agentified.test.mjs:19:29
+
+Node.js v24.20.0
+✖ /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpxamxxibt/site/tests/agentified.test.mjs (47.755625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.388042
+
+✖ failing tests:
+
+test at tests/agentified.test.mjs:1:1
+✖ /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/tmpxamxxibt/site/tests/agentified.test.mjs (47.755625ms)
+  'test failed'

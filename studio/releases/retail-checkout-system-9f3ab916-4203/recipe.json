@@ -1,0 +1,34 @@
+{
+  "runtime": "node",
+  "executable": "server.js",
+  "args": [],
+  "dependencies": ["express@4.21.2", "sqlite3@5.1.7", "cors@2.8.5"],
+  "database": "data/retail.db",
+  "tables": [
+    {
+      "name": "products",
+      "columns": ["id", "barcode", "name", "price", "expiry_date", "created_at"],
+      "rows": [[1, "4210", "Oat Crackers {token}", 80, null, "2025-01-08 10:00:00"], [2, "4211", "Sesame Crisps", 65, null, "2025-01-08 10:00:00"]]
+    },
+    {
+      "name": "orders",
+      "columns": ["id", "bill_number", "total_amount", "discount_amount", "final_amount", "created_at"],
+      "rows": [[1, "RC-1001", 130, 0, 130, "2025-01-09 10:00:00"]]
+    },
+    {
+      "name": "order_items",
+      "columns": ["id", "order_id", "product_id", "quantity", "price", "item_total"],
+      "rows": [[1, 1, 2, 2, 65, 130]]
+    }
+  ],
+  "path": "/products.html",
+  "ready": "#productsTable tr td:nth-child(7)",
+  "checks": [
+    {"name": "read_product_catalog", "contains": "Oat Crackers {token}"},
+    {"name": "draft_product_search", "contains": "Oat", "field": "#productSearch"},
+    {"name": "draft_new_product_name", "contains": "Roasted Almonds", "field": "#newName"},
+    {"name": "read_quick_add_products", "path": "/", "ready": ".quick-add .quick-item-name", "contains": "Sesame Crisps"},
+    {"name": "read_bill_summary", "path": "/", "ready": "#totalAmount", "contains": "0.00"},
+    {"name": "draft_checkout_barcode", "path": "/", "ready": "#barcodeInput", "contains": "4210", "field": "#barcodeInput"}
+  ]
+}

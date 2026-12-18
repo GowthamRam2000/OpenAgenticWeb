@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        const system = matchMedia('(prefers-color-scheme: dark)')
+        let mode = 'system'
+        try {
+          mode = localStorage.getItem('oaw-theme') || mode
+        } catch {}
+        function apply() {
+          root.dataset.theme = ['light', 'dark'].includes(mode)
+            ? mode
+            : system.matches
+              ? 'dark'
+              : 'light'
+          root.dataset.preference = mode
+        }
+        system.addEventListener('change', apply)
+        document.addEventListener('change', (event) => {
+          if (event.target.id !== 'theme') return
+          mode = event.target.value
+          apply()
+          try {
+            localStorage.setItem('oaw-theme', mode)
+          } catch {}
+        })
+        apply()
+      })()
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenAgenticWeb</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/fonts.css" />
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

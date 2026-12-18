@@ -1,0 +1,218 @@
+{
+  "at": "2026-12-16T17:56:00.373Z",
+  "scope": "protected",
+  "status": 200,
+  "language": "en",
+  "publicUrl": null,
+  "score": 49,
+  "band": "Partly ready",
+  "earned": 29,
+  "possible": 59,
+  "sections": {
+    "universal": {
+      "earned": 21,
+      "possible": 27,
+      "max": 60
+    },
+    "protocol": {
+      "earned": 8,
+      "possible": 32,
+      "max": 40
+    }
+  },
+  "checks": [
+    {
+      "id": "page_accessible",
+      "section": "universal",
+      "points": 12,
+      "status": "pass",
+      "pass": true,
+      "earned": 12,
+      "advice": null
+    },
+    {
+      "id": "user_agents_allowed",
+      "section": "universal",
+      "points": 6,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "search_crawlers_allowed",
+      "section": "universal",
+      "points": 4,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "raw_html_content",
+      "section": "universal",
+      "points": 6,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "semantic_html",
+      "section": "universal",
+      "points": 4,
+      "status": "fail",
+      "pass": false,
+      "earned": 0,
+      "advice": "Add main, navigation, header and section or article landmarks."
+    },
+    {
+      "id": "accessible_icons",
+      "section": "universal",
+      "points": 3,
+      "status": "pass",
+      "pass": true,
+      "earned": 3,
+      "advice": null
+    },
+    {
+      "id": "labelled_forms",
+      "section": "universal",
+      "points": 3,
+      "status": "pass",
+      "pass": true,
+      "earned": 3,
+      "advice": null
+    },
+    {
+      "id": "image_alt_text",
+      "section": "universal",
+      "points": 3,
+      "status": "pass",
+      "pass": true,
+      "earned": 3,
+      "advice": null
+    },
+    {
+      "id": "h1_heading",
+      "section": "universal",
+      "points": 2,
+      "status": "fail",
+      "pass": false,
+      "earned": 0,
+      "advice": "Provide a descriptive H1."
+    },
+    {
+      "id": "json_ld",
+      "section": "universal",
+      "points": 5,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "meta_og",
+      "section": "universal",
+      "points": 3,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "sitemap_xml",
+      "section": "universal",
+      "points": 3,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "llms_txt",
+      "section": "universal",
+      "points": 4,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "freshness",
+      "section": "universal",
+      "points": 2,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    },
+    {
+      "id": "wwaw_manifest",
+      "section": "protocol",
+      "points": 10,
+      "status": "fail",
+      "pass": false,
+      "earned": 0,
+      "advice": "Validate WWAW networks, front_man, hocon and approved CORS origins."
+    },
+    {
+      "id": "wwaw_network_links",
+      "section": "protocol",
+      "points": 8,
+      "status": "fail",
+      "pass": false,
+      "earned": 0,
+      "advice": "Verify links.json and the referenced same-origin network definition."
+    },
+    {
+      "id": "webmcp_or_actions",
+      "section": "protocol",
+      "points": 8,
+      "status": "pass",
+      "pass": true,
+      "earned": 8,
+      "advice": null
+    },
+    {
+      "id": "discovery_cards",
+      "section": "protocol",
+      "points": 6,
+      "status": "fail",
+      "pass": false,
+      "earned": 0,
+      "advice": "Validate an authorized A2A, NSDeploy or OpenAPI descriptor."
+    },
+    {
+      "id": "canonical_and_markdown",
+      "section": "protocol",
+      "points": 8,
+      "status": "not_applicable_protected",
+      "pass": null,
+      "earned": 0,
+      "advice": null
+    }
+  ],
+  "llmsFull": null,
+  "protection": {
+    "authBoundary": true,
+    "noindex": true,
+    "recordIndicators": false,
+    "guarded": true
+  },
+  "summary": "Protected scope · 29/59 applicable points · Auth boundary observed, no record indicators detected.",
+  "digest": "0043a8117e0019d6633b9d6a3d32ade765b3846a720d7138fb1f0c01d0179651",
+  "verifiedCapabilities": [
+    "overview_project_totals",
+    "overview_grouped_assignments",
+    "board_task_records",
+    "dashboard_sidebar_links",
+    "task_record_detail",
+    "assigned_task_list",
+    "assigned_subtask_list",
+    "draft_dashboard_search",
+    "draft_task_title",
+    "draft_project_name",
+    "draft_group_name"
+  ]
+}

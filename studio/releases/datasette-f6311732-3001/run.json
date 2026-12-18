@@ -1,0 +1,15 @@
+{
+  "id": "4202",
+  "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+  "source": "9a5f014256065a23647150e259e9b52fd5bb923961e2ae6f45e1507d3c72a6b5",
+  "seconds": 219.8,
+  "usage": {
+    "input_tokens": 446952,
+    "cached_input_tokens": 407330,
+    "cache_write_input_tokens": 39539,
+    "output_tokens": 12589,
+    "reasoning_output_tokens": 2566
+  },
+  "promptHash": "04b49dac0a3365bc95000e7f259583365f03dfc3f08cc70f16bf6aa7715d48dd",
+  "model": "oaw-sol"
+}

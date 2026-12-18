@@ -1,0 +1,12 @@
+{
+  "job": "react-3",
+  "runtime_match": true,
+  "actions": [
+    "get_cart",
+    "set_quantity"
+  ],
+  "build-shop-assistant": true,
+  "tests": true,
+  "conformance": true,
+  "check_seconds": 6.0
+}

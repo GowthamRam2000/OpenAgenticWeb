@@ -1,0 +1,165 @@
+{
+  "job": "react-3",
+  "usage": {
+    "requests": 0,
+    "tokens": 0,
+    "backoff": 0,
+    "outputs": []
+  },
+  "seconds": 1.195,
+  "records": [
+    {
+      "id": "boot",
+      "pass": true,
+      "observed": [
+        {
+          "name": "get_cart",
+          "effect": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_quantity",
+          "effect": "write",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "quantity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "The desired final number of items, from the visitor's request or computed using the latest cart read for a relative change."
+              }
+            },
+            "required": [
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "manual-to-agent",
+      "pass": true,
+      "observed": {
+        "prompted": false,
+        "receipt": {
+          "action": "http://127.0.0.1:8172/shop-assistant#get_cart",
+          "requestId": "case:0",
+          "status": "succeeded",
+          "result": {
+            "sku": "P17",
+            "price": 20,
+            "quantity": 1,
+            "version": 1,
+            "total": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "agent-to-manual",
+      "pass": true,
+      "observed": {
+        "three": {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/shop-assistant#set_quantity",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "sku": "P17",
+              "price": 20,
+              "quantity": 3,
+              "version": 2,
+              "total": 60
+            }
+          }
+        },
+        "ui": "3 items, USD 60"
+      }
+    },
+    {
+      "id": "quantity-guard",
+      "pass": true,
+      "observed": {
+        "prompted": false,
+        "error": "Invalid arguments.quantity."
+      }
+    },
+    {
+      "id": "clear-visible",
+      "pass": true,
+      "observed": {
+        "prompted": false,
+        "receipt": {
+          "action": "http://127.0.0.1:8172/shop-assistant#get_cart",
+          "requestId": "case:0",
+          "status": "succeeded",
+          "result": {
+            "sku": "P17",
+            "price": 20,
+            "quantity": 0,
+            "version": 3,
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "open-tab-new-price",
+      "pass": false,
+      "observed": {
+        "prompted": false,
+        "receipt": {
+          "action": "http://127.0.0.1:8172/shop-assistant#get_cart",
+          "requestId": "case:0",
+          "status": "succeeded",
+          "result": {
+            "sku": "P17",
+            "price": 20,
+            "quantity": 0,
+            "version": 3,
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "rebuilt-price",
+      "pass": true,
+      "observed": {
+        "revised": {
+          "prompted": false,
+          "receipt": {
+            "action": "http://127.0.0.1:8172/shop-assistant#set_quantity",
+            "requestId": "case:0",
+            "status": "succeeded",
+            "result": {
+              "sku": "P17",
+              "price": 25,
+              "quantity": 3,
+              "version": 1,
+              "total": 75
+            }
+          }
+        },
+        "ui": "3 items, USD 75"
+      }
+    },
+    {
+      "id": "refactor-human-cart",
+      "pass": true,
+      "observed": "1 items, USD 20"
+    },
+    {
+      "id": "refactor-agent-cart",
+      "pass": false,
+      "observed": []
+    }
+  ]
+}

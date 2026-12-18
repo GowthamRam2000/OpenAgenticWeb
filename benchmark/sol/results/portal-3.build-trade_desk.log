@@ -1,0 +1,17 @@
+Network: trade_desk
+Front agent: trade_assistant
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - trade_assistant: 2369 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_account_terms, website_submit_rfq]
+  - website_get_account_terms: toolbox agent for the website action get_account_terms (added)
+  - website_submit_rfq: toolbox agent for the website action submit_rfq (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+OK: these files are up to date:
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/trade_desk.network.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/agent-mcp.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/.well-known/nsdeploy.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/.well-known/nsdeploy-agent.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/bridge/action-bridge.html
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/portal-3/output/bridge/agent-manifest.json

@@ -1,0 +1,48 @@
+{
+  "kind": "WebMCP browser verification",
+  "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+  "baseline": "9c4f25728f18b3c65a966f42a0aa73250479af6107a0f6adfb2de73d57d36f08",
+  "candidate": "7ca7511ba442486b80c8366ca9757a0ab7bd2f34b53b3d8893f82605c2e1a447",
+  "folder": "runs/1797441037877",
+  "results": [
+    {
+      "name": "project_creation_form_review",
+      "labels": 4,
+      "ms": 11,
+      "negativeChecks": [
+        "signed out",
+        "duplicate link",
+        "changed origin",
+        "open modal"
+      ]
+    },
+    {
+      "name": "personal_project_form_review",
+      "labels": 4,
+      "ms": 9,
+      "negativeChecks": [
+        "signed out",
+        "duplicate link",
+        "changed origin",
+        "open modal"
+      ]
+    },
+    {
+      "name": "task_creation_form_review",
+      "labels": 11,
+      "ms": 11,
+      "negativeChecks": [
+        "signed out",
+        "duplicate link",
+        "changed origin",
+        "open modal",
+        "unknown column"
+      ]
+    }
+  ],
+  "unchanged": [
+    "tasks",
+    "projects"
+  ],
+  "activated": false
+}

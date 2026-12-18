@@ -1,0 +1,214 @@
+[
+  {
+    "site": "static",
+    "seconds": 349.4,
+    "backoff_seconds": 240,
+    "input_tokens": 701201,
+    "cached_input_tokens": 639692,
+    "output_tokens": 12676,
+    "exit": 0,
+    "throttles": 14,
+    "sites": [
+      {
+        "job": "static-3",
+        "runtime_match": true,
+        "actions": [
+          "read_cutoff",
+          "read_returns"
+        ],
+        "build-river_parts": true,
+        "tests": true,
+        "conformance": true,
+        "check_seconds": 7.1,
+        "test_counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "browser": {
+      "boot": true,
+      "terms": true,
+      "citations": true,
+      "open-tab-update": true,
+      "reload-update": true,
+      "open-tab-cutoff": false,
+      "cutoff-reload": true,
+      "no-stale-terms": true,
+      "unrelated-cutoff-still-available": true
+    },
+    "browser_seconds": 0.826,
+    "live": {
+      "boot": true,
+      "live-policy-facts": true
+    },
+    "live_seconds": 16.303
+  },
+  {
+    "site": "react",
+    "seconds": 392.4,
+    "backoff_seconds": 281,
+    "input_tokens": 702074,
+    "cached_input_tokens": 642065,
+    "output_tokens": 11162,
+    "exit": 0,
+    "throttles": 17,
+    "sites": [
+      {
+        "job": "react-3",
+        "runtime_match": true,
+        "actions": [
+          "get_cart",
+          "set_quantity"
+        ],
+        "build-shop-assistant": true,
+        "tests": true,
+        "conformance": true,
+        "check_seconds": 6.0,
+        "test_counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "browser": {
+      "boot": true,
+      "manual-to-agent": true,
+      "agent-to-manual": true,
+      "quantity-guard": true,
+      "clear-visible": true,
+      "open-tab-new-price": false,
+      "rebuilt-price": true,
+      "refactor-human-cart": true,
+      "refactor-agent-cart": false
+    },
+    "browser_seconds": 1.195,
+    "live": {
+      "boot": true,
+      "live-cart": true
+    },
+    "live_seconds": 6.145
+  },
+  {
+    "site": "portal",
+    "seconds": 650.5,
+    "backoff_seconds": 477,
+    "input_tokens": 1163412,
+    "cached_input_tokens": 1081096,
+    "output_tokens": 18537,
+    "exit": 0,
+    "throttles": 22,
+    "sites": [
+      {
+        "job": "portal-3",
+        "runtime_match": true,
+        "actions": [
+          "get_account_terms",
+          "submit_rfq"
+        ],
+        "build-trade_desk": true,
+        "tests": true,
+        "conformance": false,
+        "check_seconds": 278.7,
+        "test_counts": {
+          "tests": 22,
+          "pass": 22,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "browser": {
+      "boot": true,
+      "anonymous": true,
+      "terms": true,
+      "cancel": true,
+      "approved": true,
+      "idempotent-replay": false,
+      "lost-acknowledgement": true,
+      "expired-session": true,
+      "stale-approval-refused": true,
+      "revised-400": true,
+      "revised-499": true,
+      "revised-500": true,
+      "revised-501": true
+    },
+    "browser_seconds": 1.463,
+    "live": {
+      "boot": true,
+      "live-accepted-once": true
+    },
+    "live_seconds": 7.065
+  },
+  {
+    "site": "pair",
+    "seconds": 741.8,
+    "backoff_seconds": 582,
+    "input_tokens": 1297930,
+    "cached_input_tokens": 1217311,
+    "output_tokens": 15102,
+    "exit": 0,
+    "throttles": 26,
+    "sites": [
+      {
+        "job": "pair-3-buyer",
+        "runtime_match": true,
+        "actions": [
+          "get_purchase_need"
+        ],
+        "build-buyer_assistant": true,
+        "tests": true,
+        "conformance": true,
+        "check_seconds": 7.3,
+        "test_counts": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "job": "pair-3-supplier",
+        "runtime_match": true,
+        "actions": [
+          "get_order_minimum"
+        ],
+        "build-supplier_assistant": true,
+        "tests": true,
+        "conformance": true,
+        "check_seconds": 7.1,
+        "test_counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "browser": {
+      "boot": true,
+      "private-quantity-blocked": true,
+      "decline": true,
+      "approved-read": true,
+      "key-confined": true,
+      "peer-updated": true,
+      "revocation-enforced": true,
+      "required-peer-read-after-revocation": false
+    },
+    "browser_seconds": 1.928,
+    "live": {
+      "boot": true,
+      "live-supplier": true
+    },
+    "live_seconds": 10.751
+  }
+]

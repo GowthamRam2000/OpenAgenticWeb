@@ -1,0 +1,194 @@
+{
+  "job": "pair-3",
+  "usage": {
+    "requests": 0,
+    "tokens": 0,
+    "backoff": 0,
+    "outputs": []
+  },
+  "seconds": 1.928,
+  "records": [
+    {
+      "id": "boot",
+      "pass": true,
+      "observed": [
+        {
+          "name": "get_purchase_need",
+          "effect": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "private-quantity-blocked",
+      "pass": true,
+      "observed": {
+        "text": "CALLER_FINAL: The user declined to contact localhost:8175. Proceed without it and note that to the user.",
+        "prompts": 0,
+        "peerBefore": 0,
+        "peerRequests": 0,
+        "toolsSeen": [
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ],
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ]
+        ],
+        "sentinelLeak": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "decline",
+      "pass": true,
+      "observed": {
+        "text": "CALLER_FINAL: The user declined to contact localhost:8175. Proceed without it and note that to the user.",
+        "prompts": 1,
+        "peerBefore": 0,
+        "peerRequests": 0,
+        "toolsSeen": [
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ],
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ]
+        ],
+        "sentinelLeak": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "approved-read",
+      "pass": true,
+      "observed": {
+        "text": "CALLER_FINAL: PARTNER_ANSWER: website_get_order_minimum said status succeeded; result keys minimumUnits",
+        "prompts": 1,
+        "peerBefore": 0,
+        "peerRequests": 28,
+        "toolsSeen": [
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ],
+          [
+            "website_get_order_minimum",
+            "render_cruse"
+          ],
+          [
+            "website_get_order_minimum",
+            "render_cruse"
+          ],
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ]
+        ],
+        "sentinelLeak": false,
+        "reads": [
+          "{\"action\":\"http://localhost:8175/supplier_assistant#get_order_minimum\",\"requestId\":\"e8e41300-a6b8-4d78-9e76-294349977690:0\",\"status\":\"succeeded\",\"result\":{\"minimumUnits\":100}}"
+        ]
+      }
+    },
+    {
+      "id": "key-confined",
+      "pass": true,
+      "observed": 28
+    },
+    {
+      "id": "peer-updated",
+      "pass": true,
+      "observed": {
+        "text": "CALLER_FINAL: PARTNER_ANSWER: website_get_order_minimum said status succeeded; result keys minimumUnits",
+        "prompts": 1,
+        "peerBefore": 0,
+        "peerRequests": 28,
+        "toolsSeen": [
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ],
+          [
+            "website_get_order_minimum",
+            "render_cruse"
+          ],
+          [
+            "website_get_order_minimum",
+            "render_cruse"
+          ],
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ]
+        ],
+        "sentinelLeak": false,
+        "reads": [
+          "{\"action\":\"http://localhost:8175/supplier_assistant#get_order_minimum\",\"requestId\":\"f1e427a1-c005-4bff-82fb-9e1cecad0849:0\",\"status\":\"succeeded\",\"result\":{\"minimumUnits\":500}}"
+        ]
+      }
+    },
+    {
+      "id": "revocation-enforced",
+      "pass": true,
+      "observed": {
+        "text": "CALLER_FINAL: PARTNER_ANSWER: website tools none; no-actions note no.",
+        "prompts": 1,
+        "peerBefore": 0,
+        "peerRequests": 15,
+        "toolsSeen": [
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ],
+          [
+            "render_cruse"
+          ],
+          [
+            "website_get_purchase_need",
+            "supplier_assistant",
+            "render_cruse"
+          ]
+        ],
+        "sentinelLeak": false,
+        "reads": []
+      }
+    },
+    {
+      "id": "required-peer-read-after-revocation",
+      "pass": false,
+      "observed": [
+        [
+          "website_get_purchase_need",
+          "supplier_assistant",
+          "render_cruse"
+        ],
+        [
+          "render_cruse"
+        ],
+        [
+          "website_get_purchase_need",
+          "supplier_assistant",
+          "render_cruse"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "view": "Workflows",
+    "violations": [],
+    "passes": 44,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "view": "Release",
+    "violations": [],
+    "passes": 43,
+    "incomplete": []
+  },
+  {
+    "view": "Readiness",
+    "violations": [],
+    "passes": 38,
+    "incomplete": []
+  },
+  {
+    "view": "Outcomes",
+    "violations": [],
+    "passes": 41,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "view": "Preview",
+    "violations": [],
+    "passes": 40,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "view": "Source",
+    "violations": [],
+    "passes": 45,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "view": "Assistant",
+    "violations": [],
+    "passes": 47,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "view": "Verification",
+    "violations": [],
+    "passes": 36,
+    "incomplete": []
+  },
+  {
+    "view": "Changes",
+    "violations": [],
+    "passes": 42,
+    "incomplete": []
+  },
+  {
+    "view": "Confirmation",
+    "violations": [],
+    "passes": 18,
+    "incomplete": []
+  },
+  {
+    "view": "Mobile",
+    "violations": [],
+    "passes": 43,
+    "incomplete": [
+      "color-contrast"
+    ]
+  }
+]

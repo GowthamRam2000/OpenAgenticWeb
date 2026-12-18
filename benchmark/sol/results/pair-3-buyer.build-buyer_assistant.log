@@ -1,0 +1,18 @@
+Network: buyer_assistant
+Front agent: buyer_guide
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - buyer_guide: 4836 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_purchase_need, http://localhost:8175/supplier_assistant]
+  - website_get_purchase_need: toolbox agent for the website action get_purchase_need (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: supplier_assistant -> http://localhost:8175/supplier_assistant ("River Parts")
+  Before hosting: http://localhost:8175/supplier_assistant works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/buyer_assistant.network.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/agent-mcp.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/.well-known/nsdeploy.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/.well-known/nsdeploy-agent.json
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/bridge/action-bridge.html
+  - /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/sol/private/pair-3/output/buyer/bridge/agent-manifest.json

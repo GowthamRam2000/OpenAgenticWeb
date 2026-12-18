@@ -1,0 +1,27 @@
+{
+  "site": "static",
+  "job": "static-3",
+  "skill": "329ed5c840fdba845880401ff4c1fe3394a7a8c9",
+  "source": "3ca0bf2f2712cc1e6bda2d27281de16cbed16f700a69606f0afa302a3de17aeb",
+  "prompt": "Use $agentify-website at .agents/skills/agentify-website/SKILL.md unchanged to convert the entire synthetic source/ into output/. Follow its source workflow. Proceed without asking at the design checkpoint. Preserve original functionality, source/ and the skill. Use local files only. No publishing, external services, credentials, additional agents, or edits outside output/. Build and run the skill's Node tests. If loopback is sandbox-blocked, report it and leave network checks to the independent evaluator. Finish with a concise report. Support same-day cutoff and returns questions with page references. Do not invent warranty terms. Public reads may be shared.",
+  "started": "2026-12-16T14:02:20Z",
+  "seconds": 349.4,
+  "exit": 0,
+  "source_intact": true,
+  "skill_intact": true,
+  "usage": {
+    "input_tokens": 701201,
+    "cached_input_tokens": 639692,
+    "cache_write_input_tokens": 61458,
+    "output_tokens": 12676,
+    "reasoning_output_tokens": 691
+  },
+  "events": {
+    "error": 1,
+    "agent_message": 4,
+    "command_execution": 20,
+    "tool_call": 4,
+    "reasoning": 6,
+    "file_change": 1
+  }
+}

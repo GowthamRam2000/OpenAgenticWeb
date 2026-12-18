@@ -1,0 +1,9 @@
+# OpenAgenticWeb evaluation — Python >=3.14. No third-party Python imports.
+# Keep application dependencies in pyproject.toml and uv.lock.
+-r benchmark/sol/requirements.txt
+
+# Studio uses Python standard library only. Node dependencies are pinned in studio/package-lock.json.
+# Kanboard review host requires PHP 8.4 with SQLite, mbstring and GD. Set OAW_PHP for a custom path.
+
+# Python preview runner requires uv. Each target has its own isolated installation.
+# Datasette uses Python 3.12 and studio/releases/datasette-f6311732-3001/requirements.lock.

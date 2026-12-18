@@ -1,0 +1,211 @@
+{
+  "capUsd": 8,
+  "sealedMaxUsd": 10,
+  "spentUsd": 1.237971,
+  "reservedUsd": 0,
+  "remainingUsd": 6.762029,
+  "totalRequests": 82,
+  "totalInputTokens": 761641,
+  "totalCachedTokens": 652692,
+  "totalOutputTokens": 28107,
+  "bySource": {
+    "paced": {
+      "totalRequests": 36,
+      "totalInputTokens": 751061,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 26491,
+      "spentUsd": 1.181991,
+      "reservedUsd": 0
+    },
+    "trials": {
+      "totalRequests": 46,
+      "totalInputTokens": 10580,
+      "totalCachedTokens": 0,
+      "totalOutputTokens": 1616,
+      "spentUsd": 0.05598,
+      "reservedUsd": 0
+    }
+  },
+  "startingSpentUsd": 1.181991,
+  "additionalSpendUsd": 0.05598,
+  "checks": [
+    {
+      "release": "releases/kanboard",
+      "when": "before",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.181991,
+      "reservedUsd": 0,
+      "remainingUsd": 1.5,
+      "totalRequests": 36,
+      "totalInputTokens": 751061,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 26491,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        }
+      }
+    },
+    {
+      "release": "releases/kanboard",
+      "when": "after",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.211256,
+      "reservedUsd": 0,
+      "remainingUsd": 1.470735,
+      "totalRequests": 58,
+      "totalInputTokens": 756036,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 27447,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        },
+        "trials": {
+          "totalRequests": 22,
+          "totalInputTokens": 4975,
+          "totalCachedTokens": 0,
+          "totalOutputTokens": 956,
+          "spentUsd": 0.029265,
+          "reservedUsd": 0
+        }
+      }
+    },
+    {
+      "release": "releases/datasette-f6311732-3001",
+      "when": "before",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.211256,
+      "reservedUsd": 0,
+      "remainingUsd": 1.470735,
+      "totalRequests": 58,
+      "totalInputTokens": 756036,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 27447,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        },
+        "trials": {
+          "totalRequests": 22,
+          "totalInputTokens": 4975,
+          "totalCachedTokens": 0,
+          "totalOutputTokens": 956,
+          "spentUsd": 0.029265,
+          "reservedUsd": 0
+        }
+      }
+    },
+    {
+      "release": "releases/datasette-f6311732-3001",
+      "when": "after",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.2246,
+      "reservedUsd": 0,
+      "remainingUsd": 1.457391,
+      "totalRequests": 70,
+      "totalInputTokens": 758584,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 27827,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        },
+        "trials": {
+          "totalRequests": 34,
+          "totalInputTokens": 7523,
+          "totalCachedTokens": 0,
+          "totalOutputTokens": 1336,
+          "spentUsd": 0.042609,
+          "reservedUsd": 0
+        }
+      }
+    },
+    {
+      "release": "releases/retail-checkout-system-9f3ab916-4203",
+      "when": "before",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.2246,
+      "reservedUsd": 0,
+      "remainingUsd": 1.457391,
+      "totalRequests": 70,
+      "totalInputTokens": 758584,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 27827,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        },
+        "trials": {
+          "totalRequests": 34,
+          "totalInputTokens": 7523,
+          "totalCachedTokens": 0,
+          "totalOutputTokens": 1336,
+          "spentUsd": 0.042609,
+          "reservedUsd": 0
+        }
+      }
+    },
+    {
+      "release": "releases/retail-checkout-system-9f3ab916-4203",
+      "when": "after",
+      "capUsd": 2.681991,
+      "sealedMaxUsd": 10,
+      "spentUsd": 1.237971,
+      "reservedUsd": 0,
+      "remainingUsd": 1.44402,
+      "totalRequests": 82,
+      "totalInputTokens": 761641,
+      "totalCachedTokens": 652692,
+      "totalOutputTokens": 28107,
+      "bySource": {
+        "paced": {
+          "totalRequests": 36,
+          "totalInputTokens": 751061,
+          "totalCachedTokens": 652692,
+          "totalOutputTokens": 26491,
+          "spentUsd": 1.181991,
+          "reservedUsd": 0
+        },
+        "trials": {
+          "totalRequests": 46,
+          "totalInputTokens": 10580,
+          "totalCachedTokens": 0,
+          "totalOutputTokens": 1616,
+          "spentUsd": 0.05598,
+          "reservedUsd": 0
+        }
+      }
+    }
+  ]
+}

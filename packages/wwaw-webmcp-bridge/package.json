@@ -1,0 +1,13 @@
+{
+  "name": "@openagenticweb/wwaw-webmcp-bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "bin": {
+    "wwaw-webmcp-bridge": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

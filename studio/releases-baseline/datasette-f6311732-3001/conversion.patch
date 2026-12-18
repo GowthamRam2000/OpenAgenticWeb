@@ -1,0 +1,530 @@
+diff --git a/datasette/static/table.js b/datasette/static/table.js
+index 096a27a..5720855 100644
+--- a/datasette/static/table.js
++++ b/datasette/static/table.js
+@@ -237 +237,343 @@ var DROPDOWN_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" heig
+ })();
++
++;(() => {
++  // <define:APPROVED_ACTIONS>
++  var define_APPROVED_ACTIONS_default = [["read_visible_records", "read"], ["read_result_summary", "read"], ["draft_filter_value", "draft"]];
++
++  // releases/datasette-f6311732-3001/tools.js
++  function isVisible(element) {
++    if (!element || !element.isConnected || !element.getClientRects().length) return false;
++    if (element.closest("[hidden], details:not([open])")) return false;
++    if (getComputedStyle(element).visibility !== "visible") return false;
++    for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
++      const style = getComputedStyle(ancestor);
++      if (style.display === "none" || style.opacity === "0" || style.contentVisibility === "hidden") {
++        return false;
++      }
++    }
++    return true;
++  }
++  function publicTable() {
++    if (!document.body?.classList.contains("table") || document.querySelector("header .actor")) {
++      return null;
++    }
++    const content = document.querySelector("section.content");
++    const heading = content?.querySelector(":scope > .page-header > h1");
++    const filters = content?.querySelector(":scope > form.filters");
++    if (!isVisible(heading) || !isVisible(filters) || filters.method !== "get") return null;
++    const title = heading.innerText.trim();
++    if (!title || title.includes("\u{1F512}")) return null;
++    return { content, filters, title };
++  }
++  function hasInputKeys(args, keys) {
++    return args !== null && typeof args === "object" && !Array.isArray(args) && Object.keys(args).length === keys.length && keys.every((key) => Object.hasOwn(args, key));
++  }
++  var tools_default = [
++    {
++      name: "read_visible_records",
++      description: "Read the displayed cells of records on the current public table page.",
++      inputSchema: { type: "object", properties: {}, additionalProperties: false },
++      execute: async (args) => {
++        if (!hasInputKeys(args, [])) return { ok: false, reason: "Expected an empty input object." };
++        const page = publicTable();
++        if (!page) return { ok: false, reason: "Open a public table as an anonymous visitor." };
++        const tables = [...page.content.querySelectorAll(":scope > .table-wrapper > table.rows-and-columns")].filter(isVisible);
++        if (tables.length !== 1) {
++          return { ok: false, reason: "No single visible record grid found." };
++        }
++        const rows = [];
++        for (const row of tables[0].querySelectorAll(":scope > tbody > tr")) {
++          if (!isVisible(row)) continue;
++          const cells = [...row.cells].filter((cell) => cell.tagName === "TD" && isVisible(cell));
++          if (cells.length) rows.push(cells.map((cell) => cell.innerText.trim()));
++        }
++        return { ok: true, table: page.title, rows };
++      }
++    },
++    {
++      name: "read_result_summary",
++      description: "Read the result count and any filter summary displayed above the table filters.",
++      inputSchema: { type: "object", properties: {}, additionalProperties: false },
++      execute: async (args) => {
++        if (!hasInputKeys(args, [])) return { ok: false, reason: "Expected an empty input object." };
++        const page = publicTable();
++        if (!page) return { ok: false, reason: "Open a public table as an anonymous visitor." };
++        const heading = page.filters.previousElementSibling;
++        const summary = heading?.tagName === "H3" && isVisible(heading) ? heading.innerText.trim() : "";
++        if (!summary) return { ok: false, reason: "No result summary is displayed above the filters." };
++        return { ok: true, table: page.title, summary };
++      }
++    },
++    {
++      name: "draft_filter_value",
++      description: "Fill the empty new filter value field without choosing a column or applying the filter.",
++      inputSchema: {
++        type: "object",
++        properties: {
++          value: { type: "string", minLength: 1, maxLength: 256, description: "Single-line filter text." }
++        },
++        additionalProperties: false,
++        required: ["value"]
++      },
++      execute: async (args) => {
++        if (!hasInputKeys(args, ["value"]) || typeof args.value !== "string" || !args.value.trim() || args.value.length > 256 || /[\r\n\t\u0000]/.test(args.value)) {
++          return { ok: false, reason: "Provide nonblank single-line filter text of up to 256 characters." };
++        }
++        const page = publicTable();
++        if (!page) return { ok: false, reason: "Open a public table as an anonymous visitor." };
++        const fields = page.filters.querySelectorAll("input.filter-value[name='_filter_value'][type='text']");
++        const field = fields[0];
++        if (fields.length !== 1 || !isVisible(field) || field.form !== page.filters || field.readOnly || field.matches(":disabled") || field.closest("[inert]")) {
++          return { ok: false, reason: "The new filter value field is not available for editing." };
++        }
++        if (field.value !== "") return { ok: false, reason: "The filter value field is not empty." };
++        field.value = args.value;
++        return { ok: true, value: field.value };
++      }
++    }
++  ];
++
++  // ../benchmark/upstream/skills/agentify-website/runtime/actions.js
++  var plain = (v) => !!v && typeof v === "object" && !Array.isArray(v);
++  var badKeys = /* @__PURE__ */ new Set(["__proto__", "prototype", "constructor"]);
++  function cloneData(value) {
++    const text = JSON.stringify(value);
++    if (!text || text.length > 65536) throw new Error("Action data exceeds 64 KB.");
++    return JSON.parse(text, (key, v) => {
++      if (badKeys.has(key)) throw new Error("Unsafe object key.");
++      return v;
++    });
++  }
++  var keywords = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties", "items", "enum", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems", "format", "title", "description", "default"]);
++  function checkSchema(schema, depth = 0) {
++    if (!plain(schema) || depth > 8) throw new Error("Invalid action schema.");
++    for (const key of Object.keys(schema)) if (!keywords.has(key) && !key.startsWith("x-")) throw new Error(`Unsupported action schema keyword: ${key}`);
++    if (!["object", "array", "string", "integer", "number", "boolean"].includes(schema.type)) throw new Error("Action schema requires a supported type.");
++    if (schema.enum && (!Array.isArray(schema.enum) || !schema.enum.length)) throw new Error("Invalid enum.");
++    if (schema.format && !["date", "email"].includes(schema.format)) throw new Error("Supported formats: date, email.");
++    for (const key of ["minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems"]) {
++      if (schema[key] !== void 0 && !Number.isFinite(schema[key])) throw new Error(`Invalid ${key}.`);
++    }
++    if (schema.type === "object") {
++      if (!plain(schema.properties)) throw new Error("Object schema requires properties.");
++      if (schema.additionalProperties !== void 0 && schema.additionalProperties !== false) throw new Error("Action objects must reject extra fields.");
++      if (schema.required && (!Array.isArray(schema.required) || schema.required.some((k) => !Object.hasOwn(schema.properties, k)))) throw new Error("Invalid required fields.");
++      Object.values(schema.properties).forEach((s) => checkSchema(s, depth + 1));
++    }
++    if (schema.type === "array") checkSchema(schema.items, depth + 1);
++  }
++  function validateData(schema, value, path = "arguments") {
++    const fail = () => {
++      throw new Error(`Invalid ${path}.`);
++    };
++    if (schema.type === "object") {
++      if (!plain(value)) fail();
++      for (const key of schema.required || []) if (!Object.hasOwn(value, key)) throw new Error(`Missing ${path}.${key}.`);
++      for (const [key, v] of Object.entries(value)) {
++        if (badKeys.has(key) || !Object.hasOwn(schema.properties, key)) throw new Error(`Unexpected ${path}.${key}.`);
++        validateData(schema.properties[key], v, `${path}.${key}`);
++      }
++    } else if (schema.type === "array") {
++      if (!Array.isArray(value) || value.length < (schema.minItems ?? 0) || value.length > (schema.maxItems ?? 1e3)) fail();
++      value.forEach((v, i) => validateData(schema.items, v, `${path}[${i}]`));
++    } else if (schema.type === "integer" || schema.type === "number") {
++      if (typeof value !== "number" || !Number.isFinite(value) || schema.type === "integer" && !Number.isInteger(value) || value < (schema.minimum ?? -Infinity) || value > (schema.maximum ?? Infinity)) fail();
++    } else if (schema.type === "string") {
++      if (typeof value !== "string" || value.length < (schema.minLength ?? 0) || value.length > (schema.maxLength ?? 65536)) fail();
++      if (schema.format === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) fail();
++      if (schema.format === "date" && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value)) fail();
++    } else if (typeof value !== "boolean") fail();
++    if (schema.enum && !schema.enum.some((v) => JSON.stringify(v) === JSON.stringify(value))) fail();
++  }
++  function actionBindings(component) {
++    if (component.kind === "action") return [{ action: component.action, arguments: component.arguments || {} }];
++    return component.submit?.actions || [];
++  }
++  var slyKey = /^[A-Za-z_][\w-]{0,63}$/;
++  function slyDataPolicy(policy) {
++    const lists = { reads: [], writes: [] };
++    if (policy === void 0 || policy === null) return lists;
++    if (!plain(policy)) throw new Error("slyData must be an object with reads and writes.");
++    for (const kind of ["reads", "writes"]) {
++      const keys = policy[kind] ?? [];
++      if (!Array.isArray(keys) || keys.some((k) => typeof k !== "string" || !slyKey.test(k) || badKeys.has(k))) throw new Error(`slyData.${kind} must list sly_data keys.`);
++      lists[kind] = [...new Set(keys)];
++    }
++    return lists;
++  }
++  function pickSlyData(slyData, keys) {
++    const out = {};
++    if (!plain(slyData)) return out;
++    for (const key of keys || []) {
++      if (Object.hasOwn(slyData, key) && slyData[key] !== null && slyData[key] !== void 0) out[key] = slyData[key];
++    }
++    return out;
++  }
++  var ActionRegistry = class {
++    constructor() {
++      this.entries = /* @__PURE__ */ new Map();
++      this.sequence = 0;
++      this.discoveryIssues = [];
++    }
++    register(scope, definition, execute = definition.execute) {
++      const { name, description, inputSchema, outputSchema, effect = "write", availability = "local-only", callerOrigins = [], timeoutMs = 18e4, confirmsInWindow = false, slyData } = cloneData(definition);
++      if (!/^[A-Za-z][\w-]{0,79}$/.test(name || "") || !description || typeof execute !== "function") throw new Error("Action requires name, description and execute function.");
++      if (!["read", "write", "irreversible"].includes(effect) || !["local-only", "bridge", "top-level"].includes(availability)) throw new Error("Invalid action policy.");
++      if (!Array.isArray(callerOrigins) || callerOrigins.some((o) => o !== "*" && new URL(o).origin !== o)) throw new Error("callerOrigins must contain exact origins.");
++      if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 3e5) throw new Error("timeoutMs must be 100\u2013300000.");
++      checkSchema(inputSchema);
++      if (inputSchema.type !== "object") throw new Error("Action input must be an object.");
++      if (outputSchema) checkSchema(outputSchema);
++      const ref = `${scope.base.replace(/\/$/, "")}/${encodeURIComponent(scope.network)}#${name}`;
++      if (this.entries.has(ref)) throw new Error(`Duplicate action: ${name}`);
++      const entry = { ref, name, description, inputSchema, outputSchema, effect, availability, callerOrigins, timeoutMs, confirmsInWindow: confirmsInWindow === true, slyData: slyDataPolicy(slyData), ...scope, execute };
++      this.entries.set(ref, entry);
++      return ref;
++    }
++    catalog(scope) {
++      return [...this.entries.values()].filter((e) => e.base === scope.base && e.network === scope.network).map(({ ref, name, description, inputSchema, effect, availability }) => cloneData({ ref, name, description, inputSchema, effect, availability }));
++    }
++    validatePresentation(result, allowed) {
++      const issues = [];
++      if (result.presentation) result.presentation.components = result.presentation.components.filter((c) => {
++        try {
++          const bindings = actionBindings(c);
++          if (!Array.isArray(bindings) || bindings.length > 12) throw new Error("Invalid action list.");
++          for (const b of bindings) {
++            if (!plain(b) || !allowed.has(b.action) || !this.entries.has(b.action)) throw new Error("Action is not available to this invocation.");
++            if (Object.keys(b).some((k) => !["action", "arguments", "inputs"].includes(k))) throw new Error("Unknown action binding field.");
++            const args = cloneData(b.arguments || {});
++            if (!plain(args) || b.inputs !== void 0 && !plain(b.inputs)) throw new Error("Invalid arguments or input mapping.");
++            for (const [key, field] of Object.entries(b.inputs || {})) {
++              if (c.kind !== "form" || typeof field !== "string" || !Object.hasOwn(c.schema.properties, field) || Object.hasOwn(args, key)) throw new Error("Invalid field mapping.");
++              if (!Object.hasOwn(this.entries.get(b.action).inputSchema.properties, key)) throw new Error("Unknown action argument.");
++            }
++            const schema = this.entries.get(b.action).inputSchema;
++            for (const [key, value] of Object.entries(args)) {
++              if (!Object.hasOwn(schema.properties, key)) throw new Error("Unknown action argument.");
++              validateData(schema.properties[key], value, key);
++            }
++            for (const key of schema.required || []) if (!Object.hasOwn(args, key) && !Object.hasOwn(b.inputs || {}, key)) throw new Error(`Missing action argument: ${key}`);
++          }
++          return true;
++        } catch (err) {
++          issues.push(err.message);
++          return false;
++        }
++      });
++      if (issues.length) result.presentationIssues = [...result.presentationIssues || [], ...issues];
++      if (result.presentation?.components.length === 0) {
++        result.presentation = null;
++        if (!result.text) result.text = "The proposed action could not be validated. Please ask me to try again.";
++      }
++      return result;
++    }
++    prepare(component, values = {}) {
++      values = cloneData(values);
++      return actionBindings(component).map((b) => {
++        const entry = this.entries.get(b.action);
++        if (!entry) throw new Error("Action is no longer available.");
++        const args = cloneData(b.arguments || {});
++        for (const [key, field] of Object.entries(b.inputs || {})) if (Object.hasOwn(values, field)) args[key] = values[field];
++        validateData(entry.inputSchema, args);
++        return { entry, args };
++      });
++    }
++    async execute(plan, confirm, invocationId) {
++      if (!await confirm(plan.map(({ entry, args }) => ({ action: entry.name, description: entry.description, origin: new URL(entry.base).origin, effect: entry.effect, arguments: cloneData(args) })))) return null;
++      const receipts = [];
++      for (let i = 0; i < plan.length; i++) {
++        const { entry, args } = plan[i];
++        const requestId = `${invocationId}:${i}`;
++        const controller = new AbortController();
++        const slyData = pickSlyData(plan[i].slyData, entry.slyData.reads);
++        let timer;
++        try {
++          const returned = cloneData(await Promise.race([
++            Promise.resolve().then(() => entry.execute(cloneData(args), { requestId, signal: controller.signal, slyData: cloneData(slyData) })),
++            new Promise((_, reject) => {
++              timer = setTimeout(() => {
++                controller.abort();
++                reject(new Error("Action timed out; outcome unknown. Check the site before retrying."));
++              }, entry.timeoutMs);
++            })
++          ]));
++          let result = returned;
++          let written = null;
++          if (plain(returned) && Object.hasOwn(returned, "sly_data")) {
++            ({ sly_data: written, ...result } = returned);
++            written = pickSlyData(written, entry.slyData.writes);
++          }
++          if (entry.outputSchema) validateData(entry.outputSchema, result, "result");
++          receipts.push({ action: entry.ref, requestId, status: "succeeded", result, ...written ? { slyData: written } : {} });
++        } catch (error) {
++          receipts.push({ action: entry.ref, requestId, status: "unknown", error: String(error.message || error) });
++          for (const { entry: rest } of plan.slice(i + 1)) receipts.push({ action: rest.ref, status: "not_started" });
++          break;
++        } finally {
++          clearTimeout(timer);
++        }
++      }
++      return receipts;
++    }
++  };
++
++  // <stdin>
++  function measure(name, started, status) {
++    try {
++      const detail = { id: crypto.randomUUID(), name, status, ms: Math.round((performance.now() - started) * 100) / 100 };
++      window.dispatchEvent(new CustomEvent("oaw:interaction", { detail: Object.freeze(detail) }));
++      if (document.cookie.split("; ").includes("oaw_measure_" + location.port + "=1")) {
++        fetch("/_oaw/interaction", { method: "POST", mode: "same-origin", redirect: "error", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(detail) }).catch(() => {
++        });
++      }
++    } catch {
++    }
++  }
++  function connect() {
++    if (window.top !== window.self) return;
++    const manager = [document.modelContext, window.toolManager].find((x) => typeof x?.registerTool === "function");
++    if (!manager) return;
++    const approved = new Map(define_APPROVED_ACTIONS_default);
++    const registry = new ActionRegistry();
++    const controller = new AbortController();
++    const scope = { base: location.origin, network: "application" };
++    const result = (data) => ({ content: [{ type: "text", text: JSON.stringify(data) }] });
++    try {
++      if (tools_default.length !== approved.size) throw Error("Unexpected capability count");
++      for (const { name, description, inputSchema, execute } of tools_default) {
++        const mode = approved.get(name);
++        if (!["read", "draft"].includes(mode)) throw Error("Unapproved capability");
++        approved.delete(name);
++        const ref = registry.register(scope, { name, description, inputSchema, effect: mode === "draft" ? "write" : "read", availability: "local-only" }, execute);
++        manager.registerTool({ name, description, inputSchema, async execute(input = {}) {
++          const started = performance.now();
++          let status = "error";
++          if (controller.signal.aborted) return result({ ok: false, reason: "Inactive session" });
++          try {
++            const action = registry.prepare({ kind: "action", action: ref, arguments: input });
++            const [receipt] = await registry.execute(action, () => true, crypto.randomUUID());
++            if (receipt.status === "succeeded") {
++              const response = result(receipt.result);
++              status = receipt.result?.ok === true ? "succeeded" : "declined";
++              return response;
++            }
++          } catch {
++          } finally {
++            measure(name, started, status);
++          }
++          return result({ ok: false, reason: "Action unavailable" });
++        } }, { signal: controller.signal });
++      }
++      window.addEventListener("pagehide", () => controller.abort(), { once: true });
++    } catch {
++      controller.abort();
++      console.warn("Agent actions unavailable");
++    }
++  }
++  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", connect, { once: true });
++  else connect();
++  window.addEventListener("pageshow", (event) => {
++    if (event.persisted) connect();
++  });
++})();
+diff --git a/OAW-LICENSE.txt b/OAW-LICENSE.txt
+new file mode 100644
+index 0000000..d9a10c0
+--- /dev/null
++++ b/OAW-LICENSE.txt
+@@ -0,0 +1,176 @@
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS

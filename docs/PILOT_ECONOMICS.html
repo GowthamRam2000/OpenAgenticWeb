@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>River Parts · Release review</title>
+<style>
+@import url('../studio/public/fonts.css');
+h1,h2,.brand{font-family:'Instrument Sans Variable',sans-serif}
+code,pre,td{font-family:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#1a2737;font:15px/1.55 'IBM Plex Sans',sans-serif}header{background:#17283d;color:white}nav,main,.top{max-width:1140px;margin:auto;padding:0 5%}.top,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.top{padding-block:22px;justify-content:space-between}.brand{font-weight:740;font-size:19px;letter-spacing:-.5px}.brand:before{content:'◩';margin-right:10px;color:#a8cdfb}nav a{color:#c4d6d1;padding:10px 0;text-decoration:none;border-bottom:1px solid transparent}nav a[aria-current]{color:white;border-color:#a8cdfb}main{padding-block:40px}small,.tag{font:600 11px/1.6 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:1px}h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.035em;margin:13px 0}h2{font-size:19px;letter-spacing:-.4px;margin:0 0 14px}p{text-wrap:pretty;max-width:70ch;color:#485970}article{background:white;border:1px solid #d3dbe5;border-radius:13px;padding:23px;margin:18px 0}.row{justify-content:space-between}button,input,select{font:inherit;border-radius:7px;padding:9px 12px}button{border:1px solid #164d96;background:#164d96;color:white;cursor:pointer;font-weight:600}button:hover{background:#143f77}input,select{border:1px solid #69778b;background:white;color:inherit}input{width:110px}label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.tag{display:inline-block;padding:4px 10px;border-radius:5px;background:#fbe8d6;color:#8c400d}.ok{color:#1f674b;background:#e4f6e2}.muted{background:#e9edef;color:#465960}.amount{font-size:36px;letter-spacing:-1px;font-weight:680}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:14px 9px;border-bottom:1px solid #e4e9e3}th{color:#58736c;font-size:13px}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}details{padding:16px 0}a{color:#185d4a}output{display:block;margin:15px 0;font-weight:600}footer{border-top:1px solid #d6dfd8;margin-top:28px;padding-top:15px;color:#62736e;font-size:13px}.dark{background:#143f37;color:white}.dark p{color:#d1e2dd}.dark .amount{color:#cefa94}button:focus-visible,a:focus-visible{outline:3px solid #e79834} @media(max-width:720px){.grid{display:block}article{padding:15px}nav{gap:12px;font-size:14px}.top{gap:6px}main{padding-block:23px}label{flex-wrap:wrap}td{min-width:110px}}
+</style>
+<header><div class="top"><span class="brand">OpenAgenticWeb</span><small>River Parts &nbsp; / &nbsp; Interactive concept</small></div><nav><a href="#convert">Convert app</a><a href="#review">Release review</a><a href="#buyer">Buyer preview</a><a href="#economics">Business case</a></nav></header>
+<main>
+<section id="convert"><small>01 / Existing application &nbsp; · &nbsp; Simulated import</small><h1>Make an existing app agent-friendly</h1>
+<p>Choose an app and select the work to expose. Keep existing permissions.</p>
+<div class="grid"><article><h2>Applications</h2><label>Repository <select id="repo"><option>River Parts / portal</option><option>Field team / service desk</option></select></label>
+<hr><h2>Discovered workflows</h2><label><span id="readName">Read public order terms</span><input type="checkbox" id="read" checked></label><label><span id="draftName">Prepare quote draft</span><input type="checkbox" id="prepare"></label><label><span id="writeName">Submit order · blocked</span><input type="checkbox" disabled></label>
+<p id="reason">The seller API cannot yet reconcile duplicate submissions.</p><button id="generate">Simulate Codex patch</button></article>
+<article class="dark"><small>Operator copilot · simulated</small><h2 id="phase">Review scope</h2><p id="advice" aria-live="polite"></p><button id="why">Explain blocked action</button><output id="explain"></output></article></div>
+<article id="patch" hidden><h2>Proposed pull request</h2><p id="summary"></p><p>Independent checks pending · No changes published</p><a id="next" href="#review">Inspect the sample release →</a></article>
+<p>Fixed examples let you inspect the release offline without a repository or model.</p></section>
+<section id="review" hidden><small>P17 &nbsp; / &nbsp; Catalog update 042 &nbsp; / &nbsp; Preview only</small>
+<h1>Who can still order 400 units?</h1><p>The public minimum rises from 100 to 500. Contract A still permits 250. A blanket update would turn away an eligible buyer.</p>
+<article><div class="row"><h2>Eligibility by buyer</h2><button id="toggle">Preview scoped fix</button></div>
+<div class="scroll"><table><thead><tr><th>Buyer</th><th>Seller rule</th><th id="version">Blanket update</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Public visitor</td><td>500 minimum</td><td>500 minimum</td><td><span class="tag ok">Correct</span></td></tr>
+<tr><td>Contract A</td><td>250 minimum</td><td id="account">500 minimum</td><td><span id="badge" class="tag">False refusal</span></td></tr>
+<tr><td>Standard · old tab</td><td>500 minimum</td><td id="old">100 minimum</td><td><span class="tag" id="stale">Stale</span></td></tr>
+<tr><td>Expired grant</td><td>Private read blocked</td><td>Sign in again</td><td><span class="tag ok">Correct</span></td></tr>
+</tbody></table></div><output id="verdict" aria-live="polite"></output><a href="#buyer">Try the buyer journey →</a></article>
+<div class="grid"><article><h2>Proposed change</h2>Keep 500 on the public page. Check the signed-in account with the seller before preparing a quote. Recheck when the buyer submits.<details><summary>What Codex would change</summary><p>Update the public terms and draft form, bind the eligibility read to the seller API and add old-tab coverage. The private minimum stays out of public metadata. A separate reviewer verifies the patch.</p></details></article>
+<article><h2>Browser readiness</h2><span class="tag muted">WebMCP · unverified</span><p>Registration worked in experimental Chrome. A browser agent still needs to invoke the read. Keep the ordinary form available.</p></article></div></section>
+<section id="buyer" hidden><small>River Parts &nbsp; / &nbsp; Customer experience</small><h1>P17 industrial coupling</h1><p>Public minimum of 500 units. Sign in to check negotiated terms.</p>
+<div class="grid"><article><h2>Request a quote</h2><label>Simulated session<select id="session"><option value="250">Contract A</option><option value="500">Standard account</option><option value="0">Expired grant</option></select></label><label>Units<input id="qty" type="number" min="1" value="400"></label><output id="eligible" aria-live="polite"></output><button id="draft">Prepare draft</button><output id="receipt" aria-live="polite"></output></article>
+<article><h2>What the buyer controls</h2><p>This preview illustrates the proposed fix. The quantity stays exactly as requested. A browser assistant could prepare this same draft with permission.</p><p>Submission would require explicit confirmation and a seller receipt. This example stops before submission.</p><a href="#review">Return to release review</a></article></div></section>
+<section id="economics" hidden><small>Scenario planner &nbsp; / &nbsp; Illustrative USD</small><h1>Would the customer renew?</h1><p>Edit the assumptions. Set saved hours to zero if the team cannot convert time into savings. These figures are hypothetical.</p><div class="grid"><article><h2>Monthly inputs</h2><form id="inputs"></form><button id="reset">Reset scenario</button></article>
+<div><article class="dark" aria-live="polite"><small>Customer net · year one</small><div class="amount" id="net"></div><p id="breakEven"></p></article><article><h2>Monthly contribution</h2><div id="bridge"></div><details><summary>Calculation</summary><p>Eligible starts × affected share × corrected share × incremental win probability × contribution per win, plus realized labor savings. Subtract operating cost and subscription. Multiply by 12 and deduct integration once.</p></details></article></div></div></section>
+<footer>Fictional distributor and simulated journeys. The example runs offline. &nbsp; <a href="ENTERPRISE_STRATEGY.md">Read the strategy</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+function route(){let id=location.hash.slice(1);if(!['convert','review','buyer','economics'].includes(id))id='convert';document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+id));scrollTo(0,0)}
+onhashchange=route;route()
+function scope(){
+ const other=el('repo').selectedIndex===1
+ put('readName',other?'Read my case status':'Read public order terms')
+ put('draftName',other?'Draft a case update':'Prepare quote draft')
+ put('writeName',other?'Close case · blocked':'Submit order · blocked')
+ put('reason',other?'Only a case supervisor may close a case.':'The seller API cannot yet reconcile duplicate submissions.')
+ const actions=['read','prepare'].filter(id=>el(id).checked)
+ el('generate').disabled=!actions.length
+ put('phase','Review scope')
+ put('advice',actions.length+' selected. '+(other?'Require a signed-in case owner. Keep private case details out of public tools.':''+(el('read').checked?'Offer approved public reads through the WWAW network and optional WebMCP.':'No public reads selected.')+'')+(el('prepare').checked?' Keep drafts editable in the existing app.':''))
+ el('patch').hidden=true;put('explain','')
+}
+el('repo').onchange=()=>{el('prepare').checked=false;el('read').checked=true;scope()}
+el('prepare').onchange=el('read').onchange=scope;scope()
+el('why').onclick=()=>put('explain',el('repo').selectedIndex?'A user with read access cannot be granted supervisor rights by the assistant.':'A lost reply could cause an order to be submitted twice. Require a unique submission key and seller lookup.')
+el('generate').onclick=()=>{
+ el('patch').hidden=false;put('phase','Waiting for review')
+ put('summary',[el('read').checked?el('readName').textContent:'',el('prepare').checked?el('draftName').textContent:''].filter(Boolean).join(' · ')+' — reuse existing handlers, add scoped action bindings and compare manual and agent results.')
+ put('next',el('repo').selectedIndex?'See the separate River Parts example →':'Inspect the River Parts release example →')
+ el('patch').scrollIntoView({block:'nearest'})
+}
+let fixed=false;function preview(){put('toggle',fixed?'Compare blanket update':'Preview scoped fix');put('version',fixed?'Scoped fix':'Blanket update');put('account',fixed?'250 minimum':'500 minimum');put('old',fixed?'500 on recheck':'100 minimum');for(const id of ['badge','stale']){el(id).className=fixed?'tag ok':'tag';put(id,fixed?'Correct':id==='badge'?'False refusal':'Stale')}put('verdict',fixed?'4 of 4 simulated cases pass. WebMCP remains off pending client verification.':'Hold release · 2 of 4 simulated cases fail.')}
+el('toggle').onclick=()=>{fixed=!fixed;preview()};preview()
+function check(){let q=+el('qty').value,m=+el('session').value,valid=Number.isSafeInteger(q)&&q>0;put('eligible',!m?'Sign in again to check your terms.':!valid?'Enter a positive whole number.':q<m?'The minimum is '+m+' units. Ask sales about an exception.':'You qualify for a quote at '+q+' units.');el('draft').hidden=!valid||!m||q<m;put('receipt','')}
+el('qty').oninput=el('session').onchange=check;check();el('draft').onclick=()=>put('receipt','Draft prepared for '+el('qty').value+' units. Awaiting confirmation.')
+const fields=['Eligible starts','Affected (%)','Corrected (%)','Incremental wins among corrected (%)','Contribution per win ($)','Realized hours saved','Loaded hourly cost ($)','Customer operating cost ($)','Subscription ($)','One-time integration ($)'],defaults=[4000,4,50,10,800,60,50,1400,3000,12000],usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+el('inputs').innerHTML=fields.map((f,i)=>'<label>'+f+'<input type="number" required step="any" min="0" '+(f.includes('%')?'max="100"':'')+' value="'+defaults[i]+'"></label>').join('')
+function calc(){if(!el('inputs').checkValidity()){put('net','Check inputs');put('bridge','');put('breakEven','Use nonnegative values and percentages up to 100.');return}
+const [n,a,c,w,g,h,r,o,s,i]=Array.from(el('inputs').elements,x=>+x.value),wins=n*a*c*w/1e6,need=Math.max(0,12*(o+s-h*r)+i)
+put('net',usd(12*(wins*g+h*r-o-s)-i));put('breakEven',need===0?'Savings cover all modeled costs.':g?Math.ceil(need/g)+' incremental wins needed to break even in year one.':'No positive contribution per win.')
+el('bridge').innerHTML=[['Expected extra wins',+wins.toFixed(2)],['Won contribution',usd(wins*g)],['Realized savings',usd(h*r)],['Recurring cost',usd(-o-s)],['Net before integration',usd(wins*g+h*r-o-s)]].map(([l,v])=>'<p class="row">'+l+'<b>'+v+'</b></p>').join('')}
+el('inputs').oninput=calc;el('inputs').onsubmit=e=>e.preventDefault();el('reset').onclick=()=>{el('inputs').reset();calc()};calc()
+</script></html>

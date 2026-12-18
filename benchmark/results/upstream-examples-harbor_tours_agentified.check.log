@@ -1,0 +1,105 @@
+(node:14732) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/upstream/skills/agentify-website/runtime/remote.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/gowthamram/PycharmProjects/OpenAgenticWeb/benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from harbor_tours_assistant (9 tools); the check's script answered: call website_find_departures {"date":"2027-02-15","adults":1,"children":1,"under4s":1}.
+Page check:   model request 2 from harbor_tours_assistant (9 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from harbor_tours_assistant (9 tools); the check's script answered: call tours_basket {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from tours_basket (6 tools); the check's script answered: call website_find_departures {"date":"2027-02-15","adults":1,"children":1,"under4s":1}.
+Page check:   model request 5 from tours_basket (6 tools); the check's script answered: call website_get_tours_state {}.
+Page check:   model request 6 from tours_basket (6 tools); the check's script answered: call website_add_trip_to_basket {"tourId":"seal-rocks","date":"2026-12-17","time":"10:00","adults":1,"children":1,"under4s":1}.
+Page check:   model request 7 from tours_basket (6 tools); the check's script answered: call website_reserve_basket {"firstName":"Seal Rocks Cruise","lastName":"Seal Rocks Cruise","email":"check@example.invalid","phone":"+15555550100","expectedVersion":0}.
+Page check:   model request 8 from tours_basket (6 tools); the check's script answered: call website_remove_trip_from_basket {"tourId":"seal-rocks","date":"2026-12-17","time":"10:00"}.
+Page check:   model request 9 from tours_basket (6 tools); the check's script answered: its final text.
+Page check:   model request 10 from harbor_tours_assistant (9 tools); the check's script answered: call tours_reservations {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 11 from tours_reservations (2 tools); the check's script answered: call website_cancel_reservation {"code":"Stage 1 chec","lastName":"Stage 1 check"}.
+Page check:   model request 12 from tours_reservations (2 tools); the check's script answered: its final text.
+Page check:   model request 13 from harbor_tours_assistant (9 tools); the check's script answered: call website_get_good_to_know {}.
+Page check:   model request 14 from harbor_tours_assistant (9 tools); the check's script answered: call website_look_up_reservation {"code":"Stage 1 chec","lastName":"Stage 1 check"}.
+Page check:   model request 15 from harbor_tours_assistant (9 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+Page check:   model request 16 from harbor_tours_assistant (9 tools); the check's script answered: call little_oven_pizza {"request":"Please ask your partner site for help."}.
+Page check:   the page asked "🔗 Contact Little Oven Pizza on your behalf? [::1]:8083 · est. ~170 tokens “Please ask your partner site for help.” Allo…".
+Page check:   the check answered No to "🔗 Contact Little Oven Pizza on your beh…" (pressed "Decline").
+Page check:   model request 17 from harbor_tours_assistant (9 tools); the check's script answered: its final text.
+Page check: turn C ended: the page showed the answer.
+Conformance check, published files: http://127.0.0.1:8197/
+Read: http://127.0.0.1:8197/agent-manifest.json (200)
+Read: http://127.0.0.1:8197/links.json (200)
+Read: http://127.0.0.1:8197/marrow_point_harbor_tours.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found http://127.0.0.1:8197/agent-manifest.json.
+WARN    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses http on this computer, which is fine for testing. The published site must use https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          http://127.0.0.1:8197/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists marrow_point_harbor_tours (front_man harbor_tours_assistant, hocon ./marrow_point_harbor_tours.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://api.otari.ai/api/v1.
+          INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          allowed_peers lists 2 partner origins.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          http://127.0.0.1:8197/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          http://127.0.0.1:8197/marrow_point_harbor_tours.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          3 agents: harbor_tours_assistant, tours_basket, tours_reservations. 10 tools: website_get_tours_state, website_get_good_to_know, website_find_departures, website_look_up_reservation, website_book_departure, website_cancel_tour_booking, website_add_trip_to_basket, website_remove_trip_from_basket, website_reserve_basket, website_cancel_reservation.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "harbor_tours_assistant" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: harbor_tours_assistant, tours_basket, tours_reservations.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 2 agent calls, 0 coded tools, 0 toolbox tools, 2 partner networks, 0 named links, 0 MCP servers, 12 site actions by name.
+          INFO: Lists site actions by name: website_get_tours_state, website_get_good_to_know, website_find_departures, website_look_up_reservation, website_book_departure, website_cancel_tour_booking, website_get_tours_state, website_find_departures, website_add_trip_to_basket, website_remove_trip_from_basket, website_reserve_basket, website_cancel_reservation. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          Partners: http://127.0.0.1:8080/tidewhistle_guesthouse, http://[::1]:8083/little_oven_pizza.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_tours_state, website_get_good_to_know, website_find_departures, website_look_up_reservation, website_book_departure, website_cancel_tour_booking, website_get_tours_state, website_find_departures, website_add_trip_to_basket, website_remove_trip_from_basket, website_reserve_basket, website_cancel_reservation; site actions in the manifest's actions.agentTools: get_tours_state, get_good_to_know, find_departures, add_trip_to_basket, remove_trip_from_basket, reserve_basket, look_up_reservation, cancel_reservation, book_departure, cancel_tour_booking.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          Named fields only. harbor_tours_assistant to_upstream: tour_code.
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://127.0.0.1:8197/ (Chrome/159.0.8154.60, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 17 model requests for api.otari.ai with the instructions of harbor_tours_assistant, tours_basket, tours_reservations, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_find_departures was offered to harbor_tours_assistant, called, and its result came back.
+          INFO: harbor_tours_assistant lists the site action website_book_departure in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+          INFO: harbor_tours_assistant lists the site action website_cancel_tour_booking in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+WARN    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          INFO: website_reserve_basket is marked irreversible, but the check saw nothing either way: it returned an error, and nothing was sent.
+          INFO: website_cancel_reservation is marked irreversible, but the check saw nothing either way: it returned an error, and nothing was sent.
+          website_remove_trip_from_basket has "remove" in its name, which often means an action can't be undone, but it isn't marked irreversible. If it can't be undone, mark it irreversible, such as with effect: "irreversible" in its action definition. If it can be undone, you can ignore this.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          The page asked before it contacted little_oven_pizza. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.

@@ -1,0 +1,172 @@
+{
+  "app": "RetailCheck",
+  "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+  "originalPatchSha256": "563c5c6b327b99888374b946bf63840a30e1757f26bc0e7bd5291dcc869d2181",
+  "repairedPatchSha256": "6f0d36d3e8bcb96153087b2d005ac0589db6171931288c59fd8e6aeddb669bcc",
+  "upstreamDiff": "--- a/public/index.html\n+++ b/public/index.html\n@@ -161,7 +161,7 @@\n </section>\r\n \r\n                 <!-- BILL SUMMARY -->\r\n-                <section class=\"card bill-summary\">\r\n+                <section class=\"card checkout-totals\">\r\n                     <h2><i class=\"fas fa-receipt\"></i> Bill Summary</h2>\r\n                     <div class=\"summary-details\">\r\n                         <div class=\"summary-row\">\r\n",
+  "baselinePassed": 6,
+  "repairedPassed": 6,
+  "unchangedState": true,
+  "detectMs": 3667.5290000000005,
+  "mttrSeconds": 15.986517207999999,
+  "stages": {
+    "baseline": {
+      "chrome": "159.0.8154.60",
+      "passed": 6,
+      "evidence": {
+        "read_product_catalog": "/products.html",
+        "draft_product_search": "/products.html",
+        "draft_new_product_name": "/products.html",
+        "read_quick_add_products": "/",
+        "read_bill_summary": "/",
+        "draft_checkout_barcode": "/"
+      },
+      "denials": {},
+      "checks": [
+        "Original and converted views match",
+        "Only approved tools registered",
+        "Off-screen tools declined",
+        "Public records match the original application",
+        "Randomized record returned through WebMCP",
+        "Existing user input preserved",
+        "No submission or navigation during tool calls",
+        "Manual navigation without WebMCP"
+      ],
+      "unchangedState": true,
+      "databaseSha256": "a7791ffd023d08b6f5bbe338b0c5c5059719b31cff09dadef0b469ebdb608d4b",
+      "manualFallback": true
+    },
+    "broken": {
+      "chrome": "159.0.8154.60",
+      "passed": 5,
+      "evidence": {
+        "read_product_catalog": "/products.html",
+        "draft_product_search": "/products.html",
+        "draft_new_product_name": "/products.html",
+        "read_quick_add_products": "/",
+        "draft_checkout_barcode": "/"
+      },
+      "denials": {
+        "read_bill_summary": {
+          "ok": false,
+          "reason": "The billing totals are not visible."
+        }
+      },
+      "checks": [
+        "Original and converted views match",
+        "Only approved tools registered",
+        "Off-screen tools declined",
+        "Public records match the original application",
+        "Randomized record returned through WebMCP",
+        "Existing user input preserved",
+        "No submission or navigation during tool calls",
+        "Manual navigation without WebMCP"
+      ],
+      "unchangedState": true,
+      "databaseSha256": "e989f84b6e8b210e9a018e48cfc2b4710873704f3d677c40cf2a226a81dda62b",
+      "manualFallback": true
+    },
+    "repaired": {
+      "chrome": "159.0.8154.60",
+      "passed": 6,
+      "evidence": {
+        "read_product_catalog": "/products.html",
+        "draft_product_search": "/products.html",
+        "draft_new_product_name": "/products.html",
+        "read_quick_add_products": "/",
+        "read_bill_summary": "/",
+        "draft_checkout_barcode": "/"
+      },
+      "denials": {},
+      "checks": [
+        "Original and converted views match",
+        "Only approved tools registered",
+        "Off-screen tools declined",
+        "Public records match the original application",
+        "Randomized record returned through WebMCP",
+        "Existing user input preserved",
+        "No submission or navigation during tool calls",
+        "Manual navigation without WebMCP"
+      ],
+      "unchangedState": true,
+      "databaseSha256": "fb6d64abc2ad9d1b52ea6aa1fdd55ffbb5739920727a3f0624bcdbdcbbb9edfb",
+      "manualFallback": true
+    }
+  },
+  "repairSeconds": 12.062015959000002,
+  "repairDiff": "--- a/tools.js\n+++ b/tools.js\n@@ -123,7 +123,7 @@\n     inputSchema: readSchema(),\n     execute: async (args) => {\n       if (!validArgs(args)) return failure('No input is accepted.');\n-      const panel = screen('billing', 'section.bill-summary', 'Bill Summary');\n+      const panel = screen('billing', 'section.checkout-totals', 'Bill Summary');\n       const subtotal = panel && shown('#subtotalAmount', panel);\n       const discount = panel && shown('#discountAmount', panel);\n       const total = panel && shown('#totalAmount', panel);\n",
+  "inputTokens": 59938,
+  "cachedInputTokens": 46604,
+  "outputTokens": 423,
+  "costUsd": 0.0813,
+  "usage": {
+    "input_tokens": 59938,
+    "cached_input_tokens": 46604,
+    "cache_write_input_tokens": 13319,
+    "output_tokens": 423,
+    "reasoning_output_tokens": 0
+  },
+  "ledger": {
+    "beforeUsd": 1.255587,
+    "afterUsd": 1.336887,
+    "reservedUsd": 0,
+    "entries": [
+      {
+        "id": "4d46f0ff-adb2-4f0e-8170-bf78dcc05f41",
+        "source": "paced",
+        "deployment": "oaw-sol",
+        "state": "settled",
+        "status": "completed",
+        "inputTokens": 10100,
+        "cachedInputTokens": 0,
+        "outputTokens": 112,
+        "cost": 3198000
+      },
+      {
+        "id": "0269b583-b21f-4e7e-b1d9-d8b02c67e549",
+        "source": "paced",
+        "deployment": "oaw-sol",
+        "state": "settled",
+        "status": "completed",
+        "inputTokens": 10579,
+        "cachedInputTokens": 10097,
+        "outputTokens": 58,
+        "cost": 988875
+      },
+      {
+        "id": "4fefba91-72c9-4249-bcfa-4b7d66d15f7a",
+        "source": "paced",
+        "deployment": "oaw-sol",
+        "state": "settled",
+        "status": "completed",
+        "inputTokens": 12848,
+        "cachedInputTokens": 10576,
+        "outputTokens": 58,
+        "cost": 1561800
+      },
+      {
+        "id": "0593db66-4fac-4836-b52e-dd3adb4702cd",
+        "source": "paced",
+        "deployment": "oaw-sol",
+        "state": "settled",
+        "status": "completed",
+        "inputTokens": 13089,
+        "cachedInputTokens": 12845,
+        "outputTokens": 135,
+        "cost": 1239075
+      },
+      {
+        "id": "52585dcb-6bea-4924-b384-704dd42b3100",
+        "source": "paced",
+        "deployment": "oaw-sol",
+        "state": "settled",
+        "status": "completed",
+        "inputTokens": 13322,
+        "cachedInputTokens": 13086,
+        "outputTokens": 60,
+        "cost": 1142250
+      }
+    ]
+  },
+  "at": "2026-12-17T14:56:17.365Z"
+}

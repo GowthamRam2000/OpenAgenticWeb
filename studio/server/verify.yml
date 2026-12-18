@@ -1,0 +1,66 @@
+name: Verify OpenAgenticWeb conversion
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PREVIEW: ${{ vars.OAW_PREVIEW_URL }}
+      MCP: ${{ vars.OAW_MCP_URL }}
+      TOOL: __TOOL__
+      INPUT: __INPUT__
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check verified patch
+        run: echo '__DIGEST__  conversion.patch' | sha256sum -c -
+      - name: Install Chrome driver
+        run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts playwright-core@1.66.0
+      - name: Chrome WebMCP and fail-closed DOM drift
+        working-directory: ${{ runner.temp }}
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core'
+          import assert from 'node:assert/strict'
+          const browser = await chromium.launch({channel:'chrome',args:['--enable-blink-features=WebMCP,ModelContextTesting']})
+          try {
+            const page = await browser.newPage()
+            const cdp = await page.context().newCDPSession(page)
+            let toolId
+            cdp.on('WebMCP.toolsAdded', ({tools}) => {
+              for (const t of tools) if (t.name === process.env.TOOL) toolId = t.toolId
+            })
+            await cdp.send('WebMCP.enable')
+            await page.goto(process.env.PREVIEW)
+            assert.ok(toolId != null)
+            const frameId = (await cdp.send('Page.getFrameTree')).frameTree.frame.id
+            async function read() {
+              const reply = new Promise(resolve => cdp.once('WebMCP.toolResponded', resolve))
+              const {invocationId} = await cdp.send('WebMCP.invokeTool',{frameId,toolId,input:JSON.parse(process.env.INPUT)})
+              const result = await reply
+              assert.equal(result.invocationId,invocationId)
+              const output = typeof result.output === 'string' ? JSON.parse(result.output) : result.output
+              return JSON.parse(output.content[0].text)
+            }
+            assert.equal((await read()).ok,true)
+            await page.evaluate(() => document.body.replaceChildren())
+            assert.equal((await read()).ok,false)
+          } finally { await browser.close() }
+          JS
+      - name: AgentsReady public audit
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          const response = await fetch(process.env.MCP, {
+            method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},
+            body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'audit_url_readiness',arguments:{url:process.env.PREVIEW}}})
+          })
+          const {result} = await response.json()
+          assert.equal(result.isError,false)
+          const report = result.structuredContent
+          console.log(report.summary)
+          assert.ok(report.scope === 'protected' ? report.protection.guarded : report.band === 'Agent-ready')
+          JS
