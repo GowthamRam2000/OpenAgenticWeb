@@ -33,10 +33,10 @@ try {
   await page.screenshot({ path: 'reports/pilot.png' })
   const rows = page.locator('#workflows tr:has(td)')
   const count = await rows.count()
-  await page.getByRole('button', { name: 'Candidates' }).click()
+  await page.getByRole('button', { name: 'Ready for pilot' }).click()
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByText('Export shortlist').click(),
+    page.getByRole('button', { name: 'Shortlist', exact: true }).click(),
   ])
   const { releases } = JSON.parse(readFileSync(await download.path()))
   const candidates = releases.flatMap((s) => s.workflows)

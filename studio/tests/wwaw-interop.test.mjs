@@ -178,7 +178,7 @@ test('§6.5 caller router stays fixed and credentials stay out of requests, trac
     const { Engine } = await import('./runtime/index.js')
     const keyed = new Engine({
       originUrl: location.origin,
-      byokKey: 'synthetic-visitor-canary',
+      byokKey: 'placeholder-visitor-canary',
     })
     let refused = false
     try {
@@ -188,7 +188,7 @@ test('§6.5 caller router stays fixed and credentials stay out of requests, trac
     }
     const e = new Engine({ originUrl: location.origin })
     await e.loadTop()
-    e.byokKey = 'synthetic-visitor-canary'
+    e.byokKey = 'placeholder-visitor-canary'
     const before = { ...e.userRouter }
     const s = await e.resolveRemote(
       e.top.network.links.governance_verifier,
@@ -222,7 +222,7 @@ test('§6.5 caller router stays fixed and credentials stay out of requests, trac
   assert.deepEqual(data.before, data.after)
   assert.equal(data.router, main + '/inference/v1')
   assert(!data.hasKey)
-  assert(!JSON.stringify([requests, data]).includes('synthetic-visitor-canary'))
+  assert(!JSON.stringify([requests, data]).includes('placeholder-visitor-canary'))
   for (const [url, h] of requests)
     if (url.startsWith(peer))
       assert(!h.authorization && !h.cookie && !h['api-key'])

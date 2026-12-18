@@ -79,7 +79,7 @@ export function Glyph({ name, size = 18, ...props }) {
   )
 }
 export const accessLabels = {
-  read: 'Read only',
-  draft: 'Draft',
-  manual: 'Manual',
+  read: 'Reading',
+  draft: 'Form filling',
+  manual: 'People only',
 }

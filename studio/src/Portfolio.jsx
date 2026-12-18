@@ -1,3 +1,4 @@
+import { names } from './labels.js'
 import { LoadingScreen } from './LoadingScreen'
 import { Badge } from './components/ui/badge'
 import { Glyph } from './Icons'
@@ -34,7 +35,7 @@ export function upliftLabel(row) {
   return !row
     ? '—'
     : row.after == null
-      ? 'Protected ' + row.before
+      ? row.before + ' · private'
       : row.before + ' current · ' + row.after + ' projected'
 }
 function Impact({ apps, t }) {
@@ -52,11 +53,11 @@ function Impact({ apps, t }) {
   return (
     <section className="impact split">
       <div>
-        <h2>Measured results</h2>
-        <small>Synthetic data</small>
+        <h2>Speed</h2>
+        <small>Measured on test data</small>
         {[
-          ['Manual', mean('manualMs')],
-          ['WebMCP', mean('agentMs')],
+          ['Person', mean('manualMs')],
+          ['AI', mean('agentMs')],
         ].map(([k, v]) => (
           <div key={k}>
             <div className="spread">
@@ -75,15 +76,15 @@ function Impact({ apps, t }) {
           </div>
         ))}
         <p>
-          {t.stepsEliminated} steps saved · {t.manualSteps} to {t.agentSteps}
+          {t.stepsEliminated} fewer steps · {t.manualSteps} to {t.agentSteps}
         </p>
       </div>
       <div>
-        <h2>Modeled impact</h2>
-        <small>Browser time only. Excludes review and model processing.</small>
+        <h2>Potential savings</h2>
+        <small>An estimate. Counts screen time only, not checking or AI costs.</small>
         {[
-          ['Tasks per month', volume, runs, 500000, 1000],
-          ['Hourly rate', rate, price, 250, 1],
+          ['Jobs per month', volume, runs, 500000, 1000],
+          ['Hourly staff cost', rate, price, 250, 1],
         ].map(([k, v, set, max, step]) => (
           <label key={k}>
             <span className="spread">
@@ -104,7 +105,7 @@ function Impact({ apps, t }) {
           </label>
         ))}
         <p>
-          Estimated time value ·{' '}
+          Estimated monthly staff-time saving ·{' '}
           <b>
             {((delta * volume * rate) / 3600000).toLocaleString('en-US', {
               style: 'currency',
@@ -115,10 +116,10 @@ function Impact({ apps, t }) {
       </div>
       {t.payloadReductionPct != null && t.activeEnabled > 0 && (
         <footer>
-          <strong>Estimated token reduction</strong>
-          <b>{Math.round(saved).toLocaleString()} tokens avoided / month</b>
+          <strong>Estimated monthly token saving</strong>
+          <b>{Math.round(saved).toLocaleString()} fewer tokens / month</b>
           <details>
-            <summary>Method</summary>Equal weighting across {apps.length}{' '}
+            <summary>Calculation</summary>Equal weighting across {apps.length}{' '}
             verified scenarios. Measured {percent(t.payloadReductionPct)} byte
             reduction · 4 bytes per token · one average enabled workflow per
             task
@@ -156,53 +157,58 @@ export default function Portfolio({ catalog, data, choose }) {
     <div className="portfolio">
       <Scene
         id="overviewVerdict"
-        question="Which workflows can go into an agent pilot?"
+        question="Which jobs in your apps can AI help with?"
         verdict={
           <>
-            Agents can help with{' '}
+            AI can help with{' '}
             <span className="keep">
               <em>{t.activeEnabled}</em> of {t.activeTotal}
             </span>{' '}
-            workflows.{' '}
+            jobs.{' '}
             <span className="quiet">
               {t.activeTotal - t.activeEnabled} stay with people.
             </span>
           </>
         }
         note={
-          t.verified +
-          '/' +
-          t.attempted +
-          ' synthetic agent tasks verified across ' +
+          'We tried it on ' +
           apps.length +
-          ' applications. Production results are unmeasured.'
+          ' apps with test data: ' +
+          t.verified +
+          ' of ' +
+          t.attempted +
+          ' trial runs worked. Real-world use is not measured yet.'
         }
         beats={[
           {
             kind: 'platform',
             text:
-              data.safety.passed +
-              '/' +
-              data.safety.total +
-              ' safety checks passed. In testing, drafts never submitted and records stayed unchanged.',
+              data.safety.passed === data.safety.total
+                ? 'All ' +
+                  data.safety.total +
+                  ' safety tests passed. In testing, the AI never pressed submit and never changed the data.'
+                : data.safety.passed +
+                  ' of ' +
+                  data.safety.total +
+                  ' safety tests passed. See Safety tests for what failed.',
           },
           {
             kind: 'tilt',
             text:
-              'Coverage rose from ' +
+              'Up from ' +
               t.baselineEnabled +
-              '/' +
+              ' of ' +
               t.baselineTotal +
-              ' on the two applications with a previous release.',
+              ' jobs in the last version of the two apps we had before.',
           },
           {
             kind: 'resolution',
             text:
-              'Shortlist the ' +
+              'Start a pilot with the ' +
               sum('read') +
-              ' verified reads. The ' +
+              ' jobs where the AI only reads. In the other ' +
               sum('draft') +
-              ' drafts still need a person to submit.',
+              ', a person still presses submit.',
           },
         ]}
         art={<StageMap apps={apps} onPick={openApp} />}
@@ -210,25 +216,25 @@ export default function Portfolio({ catalog, data, choose }) {
       <section className="axes">
         {[
           [
-            'Enabled workflows',
+            'AI-assisted jobs',
             t.activeEnabled + '/' + t.activeTotal,
             apps.length +
-              ' applications · ' +
+              ' apps · ' +
               (t.activeTotal - t.activeEnabled) +
-              ' manual',
+              ' stay with people',
           ],
           [
-            'Safety checks passed',
+            'Safety tests passed',
             data.safety.passed + '/' + data.safety.total,
-            'Access and instruction checks',
+            'Trick and permission tests',
           ],
           [
-            'Data reduction',
+            'Reading reduction',
             percent(t.payloadReductionPct),
-            'HTML to structured tool calls',
+            'Short answers instead of whole pages',
           ],
           [
-            'Recovery time',
+            'Repair time',
             drift ? drift.mttrSeconds.toFixed(2) + ' s' : '—',
             drift ? drift.app + ' · ' + restored(drift) + ' restored' : '—',
           ],
@@ -241,23 +247,27 @@ export default function Portfolio({ catalog, data, choose }) {
         ))}
       </section>
       <section className="fleet" id="fleet">
-        <h2>Applications</h2>
-        <table aria-label="Applications">
+        <h2>Your apps</h2>
+        <table aria-label="Your apps">
           <thead>
             <tr>
               {[
-                'Application',
-                'Stack',
-                'Workflows',
-                'Verified tasks',
-                'Data reduction',
-                'Readiness',
-                'Previous release',
+                'App',
+                'Language',
+                'AI-assisted jobs',
+                'Successful trial runs',
+                'Reading reduction',
+                'AI search score',
+                'Last version',
               ].map((s) => (
                 <th
                   key={s}
                   className={
-                    ['Workflows', 'Verified tasks', 'Data reduction'].includes(
+                    [
+                      'AI-assisted jobs',
+                      'Successful trial runs',
+                      'Reading reduction',
+                    ].includes(
                       s,
                     )
                       ? 'col-num'
@@ -322,47 +332,44 @@ export default function Portfolio({ catalog, data, choose }) {
       </section>
       <Impact apps={apps} t={t} />
       <section className="operations box">
-        <h2>Behind the verdict</h2>
+        <h2>Evidence sources</h2>
         <div>
           {[
             [
               'Federation',
               network &&
                 network.peers.length +
-                  ' peers · ' +
-                  network.benchmark.parallel.ms +
-                  ' ms parallel · ' +
+                  ' independent checkers sent back ' +
                   network.benchmark.parallel.chainLength +
-                  ' receipts',
+                  ' signed answers',
             ],
             [
               'Drift',
               drift &&
                 drift.app +
-                  ' · ' +
+                  ' broke and was fixed in ' +
                   drift.mttrSeconds.toFixed(2) +
-                  ' s observed · ' +
-                  restored(drift) +
-                  ' restored',
+                  ' s',
             ],
             [
               'Security',
               data.safety.passed +
-                '/' +
+                ' of ' +
                 data.safety.total +
-                ' containment & role checks passed',
+                ' trick and permission tests passed',
             ],
             [
               'Protocols',
               protocols &&
-                Object.keys(protocols).filter((k) => k !== 'configs').length +
-                  ' open protocols · MCP · A2A · WebMCP · WWAW · OpenAPI 3.1',
+                'Works with ' +
+                  Object.keys(protocols).filter((k) => k !== 'configs').length +
+                  ' open standards, including MCP',
             ],
           ].map(([page, metric]) => (
             <button key={page} onClick={() => choose(page)}>
               <strong>
                 <Glyph name={page} />
-                {page === 'Drift' ? 'Drift recovery' : page}
+                {names[page]}
               </strong>
               <small>{metric || '—'}</small>
             </button>

@@ -16,5 +16,5 @@ cp -R upstream/skills/agentify-website "work/$1/.agents/skills/"
 cp -R "fixtures/$1" "work/$1/source"
 cd "work/$1"
 timeout 420 "$root/node_modules/.bin/dsh" headless --permission-mode workspace-write --approval-policy never - > "$root/results/$1.txt" 2>"$root/work/$1.stderr" <<PROMPT
-Use .agents/skills/agentify-website/SKILL.md to agentify this synthetic $1 site in source/ into output/ in this workspace. $detail Proceed without asking at the checkpoint. Use the skill runtime and build script. Do not publish, access any external services or change source. Run local tests and report results.
+Use .agents/skills/agentify-website/SKILL.md to agentify this sample $1 site in source/ into output/ in this workspace. $detail Proceed without asking at the checkpoint. Use the skill runtime and build script. Do not publish, access any external services or change source. Run local tests and report results.
 PROMPT

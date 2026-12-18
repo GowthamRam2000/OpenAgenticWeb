@@ -28,7 +28,7 @@ export function telemetry(svg, play, status, ms, receipts) {
   function finish() {
     clearTimeout(timer)
     svg.dataset.phase = 'done'
-    status.textContent = receipts + ' verified receipts · ' + ms + ' ms'
+    status.textContent = receipts + ' signed answers · ' + ms + ' ms'
     play.disabled = false
   }
   function start() {

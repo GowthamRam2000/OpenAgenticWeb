@@ -35,7 +35,7 @@ export function ReleaseProofs({ state }) {
   return (
     <>
       <Provenance
-        label={state.pending ? 'Candidate' : 'Current release'}
+        label={state.pending ? 'New version' : 'Current version'}
         digest={state.digest}
       />
       {state.history
@@ -43,7 +43,7 @@ export function ReleaseProofs({ state }) {
         .map((v) => (
           <Provenance
             key={v.digest}
-            label={v.active ? 'Active release' : 'Previous release'}
+            label={v.active ? 'Version in use' : 'Last version'}
             digest={v.digest}
           />
         ))}

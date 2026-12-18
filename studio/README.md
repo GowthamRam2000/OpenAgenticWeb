@@ -4,10 +4,10 @@
 
 ## From application to verified release
 
-1. Select an application in the header. **Open preview** starts a browser session against the active preview. Use a WebMCP client for agent tasks. The review assistant in Studio answers questions about the release.
-2. Inspect **Workflows**. Expand a row and choose **View source** to inspect the original code. Only **Open on GitHub** leaves Studio for source review.
-3. Use **New conversion** to request a new Azure analysis of the pinned checkout. This incurs charges. In **Changes**, inspect the patch, test it, then activate or discard. Activation switches the local preview. The original Git checkout stays unchanged.
-4. Under **Release**, choose **Download source ZIP** for the complete patched source archive. Use **Release files** for the patch and report. Export before restarting or moving a workspace. Prebuilt releases live under `studio/releases`. Reruns use `studio/runs/<id>` and a local active pointer. Preview sessions use disposable databases under `studio/runs/session-*`. Do not use live data.
+1. Select an app in the sidebar. **Preview** starts a browser session against the active preview. Use a WebMCP client for agent tasks. The review assistant in Studio answers questions about the release.
+2. Open **AI permissions**. Expand a row and choose **View source** to inspect the original code. Only **Open on GitHub** leaves Studio for source review.
+3. Use **New conversion** to request a new Azure analysis of the pinned checkout. This incurs charges. In **Code changes**, inspect the patch, test it, then activate or discard. Activation switches the local preview. The original Git checkout stays unchanged.
+4. Under **Decision**, choose **Source code ZIP** for the complete patched source archive. Use **Version files** for the patch and report. Export before restarting or moving a workspace. Prebuilt releases live under `studio/releases`. Reruns use `studio/runs/<id>` and a local active pointer. Preview sessions use disposable databases under `studio/runs/session-*`. Do not use live data.
 
 ## Datasette 0.65.7
 
@@ -23,7 +23,7 @@ The denominator for coverage is the discovered sample. Conversion seconds includ
 
 Install uv and the prerequisites below. Clone a reviewed public HTTPS GitHub repository inside `studio/sources`. From `studio`, run `../.venv/bin/python conversion/onboard.py sources/NAME`, then restart Studio. The command sends source context to Azure and executes package and application code locally. Use an isolated environment for trusted repositories. The browser cannot import arbitrary URLs. This runner targets public Python applications with an installable CLI, SQLite fixtures and tracked JavaScript. Catalog ports start at 4512 in sorted profile order. For an existing discovery, passing its numeric job ID reuses its artifacts.
 
-To try the standalone Datasette bundle, extract it and follow README.txt. Use a clean folder with Python 3.12 and uv. The archive includes synthetic fixture definitions and excludes session databases.
+To try the standalone Datasette bundle, extract it and follow README.txt. Use a clean folder with Python 3.12 and uv. The archive includes test fixture definitions and excludes session databases.
 
 ## Kanboard
 
@@ -53,7 +53,7 @@ npm run build
 npm start
 ```
 
-Choose **Open preview**. The disposable Kanboard instance uses its upstream initial admin account with username and password both `admin`. Use only local test data. Each server start or activation creates a separate SQLite instance with an Operations project and two tasks. Browser agents on compatible clients can inspect the dashboard and draft a search. A Kanboard page on an unsupported browser retains its manual UI.
+Choose **Preview**. The disposable Kanboard instance uses its upstream initial admin account with username and password both `admin`. Use only local test data. Each server start or activation creates a separate SQLite instance with an Operations project and two tasks. Browser agents on compatible clients can inspect the dashboard and draft a search. A Kanboard page on an unsupported browser retains its manual UI.
 
 In a second terminal from studio, run the following without model calls.
 
@@ -83,13 +83,13 @@ The [test suite](tests/test.mjs) covers 320, 390, 720, 900 and 1440 pixel widths
 
 ## Outcomes and discoverability
 
-**Outcomes** separates Azure agent trials from browser reports. A trial starts a fresh synthetic application, signs into the test account if required, and opens a previously verified screen for each task. The model selects a registered WebMCP tool and interprets its output. The driver checks returned values against fixtures and checks draft fields in Chrome. Task time includes both model turns and the web tool call but excludes launch, login and screen setup. These checks match selected evidence. They cannot establish that every statement in an answer is correct.
+**Outcomes** separates Azure agent trials from browser reports. A trial starts a fresh sample application, signs into the test account if required, and opens a previously verified screen for each task. The model selects a registered WebMCP tool and interprets its output. The driver checks returned values against fixtures and checks draft fields in Chrome. Task time includes both model turns and the web tool call but excludes launch, login and screen setup. These checks match selected evidence. They cannot establish that every statement in an answer is correct.
 
 **Preview activity** shows tool execution, declines and errors. The browser emits a local `oaw:interaction` event. The private preview host opts in with a port-specific cookie and accepts only same-origin reports. Standalone ZIPs require a host collector for persistence. The ledger at `runs/outcomes.sqlite` stores release hashes, timing, workflow, trial and outcome metadata. The date selector filters reporting, without deleting older data. Treat preview reports as client-provided observations. They cannot establish completed business transactions.
 
 **Discoverability** reports anonymous HTML and rendered entry-page checks from verification. Search advice follows [Google's guidance for AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [indexing directives](https://developers.google.com/search/docs/crawling-indexing/block-indexing). No indexing service is contacted.
 
-Run `npm run test:measurement` to test event delivery with an in-memory ledger. Run `python3 tests/archive.py` for a [source review archive](reports/studio-source.zip). It omits installed dependencies, vendor checkouts, private runtime sessions and billing credentials. The [Datasette trial](releases/datasette-f6311732-3001/trial-report.json) and [Kanboard trial](releases/kanboard/trial-report.json) are timestamped observations on synthetic fixtures.
+Run `npm run test:measurement` to test event delivery with an in-memory ledger. Run `python3 tests/archive.py` for a [source review archive](reports/studio-source.zip). It omits installed dependencies, vendor checkouts, private runtime sessions and billing credentials. The [Datasette trial](releases/datasette-f6311732-3001/trial-report.json) and [Kanboard trial](releases/kanboard/trial-report.json) are timestamped observations on test fixtures.
 
 Under **Verification**, record handoffs use a separate browser page to follow an unambiguous visible link and compare detail content with randomized fixture evidence. A browser handoff does not make navigation an agent capability. These measurements exclude inference. **Discoverability → Download review brief** creates a release-specific Markdown brief with evidence, recommended changes, manual tasks, source locations and a retest plan. [AgentsReady’s standard](https://agentsready.dev/standard) inspired separating common checks from task checks. Studio reports its own evidence and does not reproduce that score.
 

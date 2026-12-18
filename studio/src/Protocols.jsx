@@ -86,21 +86,21 @@ export default function Protocols({ state }) {
     <div className="portfolio">
       <Scene
         id="protocolsVerdict"
-        question="How do other agents and tools connect?"
+        question="How do I plug in my own AI tools?"
         verdict={
           <>
-            <em>{names.length} open protocols</em> describe the same verified
-            tools.
+            The same tested jobs work over{' '}
+            <em>{names.length} open standards.</em>
           </>
         }
         beats={[
           {
             kind: 'platform',
-            text: 'MCP, A2A, WebMCP, WWAW and OpenAPI 3.1 all point at this release.',
+            text: 'Claude, Cursor, Codex and other AI tools can connect without custom code.',
           },
           {
             kind: 'resolution',
-            text: 'Try a tool below, then export the PR ZIP to hand the integration to engineering.',
+            text: 'Run one job below, then hand the setup kit to your engineers.',
           },
         ]}
       />
@@ -135,7 +135,7 @@ export default function Protocols({ state }) {
       </section>
       <section className="box">
         <div className="spread">
-          <h2>Tool runner</h2>
+          <h2>Job trial</h2>
           <small>{state.title} · JSON-RPC 2.0</small>
         </div>
         <form className="runner" onSubmit={run}>
@@ -175,7 +175,7 @@ export default function Protocols({ state }) {
             />
           )}
           <button disabled={busy} className="primary">
-            {busy ? 'Running…' : 'Run tool'}
+            {busy ? 'Running…' : 'Tool run'}
           </button>
         </form>
         {output && (
@@ -191,7 +191,7 @@ export default function Protocols({ state }) {
       </section>
       <section className="box">
         <div className="spread">
-          <h2>Pull request files</h2>
+          <h2>Engineering files</h2>
           <small>{state.title} · GitHub Actions</small>
         </div>
         {kit ? (

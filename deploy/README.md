@@ -11,7 +11,7 @@ export PUBLIC_ORIGIN=https://hub.example.com PEER_ORIGIN=https://verifier.exampl
 (cd studio && npm ci && npm run build:public)
 ```
 
-The command prints the hub and peer directories under studio/runs. Each contains public discovery files. Keep the reference runtime unchanged. It contains generic loopback detection code. Never serve the repository root, raw release reports, private ledger or Studio. The [Docker context](../.dockerignore) excludes checkouts and credentials. Both images fetch the pinned runtime and verify synthetic release inputs at startup.
+The command prints the hub and peer directories under studio/runs. Each contains public discovery files. Keep the reference runtime unchanged. It contains generic loopback detection code. Never serve the repository root, raw release reports, private ledger or Studio. The [Docker context](../.dockerignore) excludes checkouts and credentials. Both images fetch the pinned runtime and verify test release inputs at startup.
 
 ## 60-second launch checklist
 

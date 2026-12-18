@@ -394,7 +394,7 @@
        <details>
 -        <summary>Measurement details</summary>
 -        <p>
--          Trials use a fresh browser and synthetic data. Task time includes
+-          Trials use a fresh browser and test data. Task time includes
 -          model requests and tool execution, excluding setup and sign-in.
 -          Browser duration covers tool execution only. Read results may include
 -          the same record across workflows and runs. No savings or revenue are

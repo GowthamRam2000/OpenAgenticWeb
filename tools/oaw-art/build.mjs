@@ -49,7 +49,7 @@ const stageSvg =
         (k) =>
           stage.seats.filter((s) => s.effect === k).length +
           ' ' +
-          { read: 'agent reads', draft: 'agent drafts', manual: 'people only' }[k],
+          { read: 'reading', draft: 'form filling', manual: 'people only' }[k],
       )
       .join(', '),
   ) +
@@ -65,8 +65,8 @@ const stageSvg =
     .join('') +
   stage.rings.map((r) => '<g class="ring"><path d="' + r.d + '"/></g>').join('') +
   '<path class="apron" d="M' + (cx - 78) + ' ' + cy + 'A78 78 0 0 1 ' + (cx + 78) + ' ' + cy + 'Z"/>' +
-  '<text class="apronLabel" x="' + cx + '" y="' + (cy - 30) + '" text-anchor="middle">Your applications</text>' +
-  '<text class="apronSub" x="' + cx + '" y="' + (cy - 12) + '" text-anchor="middle">closer = agent does more</text>' +
+  '<text class="apronLabel" x="' + cx + '" y="' + (cy - 30) + '" text-anchor="middle">Your apps</text>' +
+  '<text class="apronSub" x="' + cx + '" y="' + (cy - 12) + '" text-anchor="middle">closer in = more AI help</text>' +
   stage.seats
     .map(
       (s, i) =>

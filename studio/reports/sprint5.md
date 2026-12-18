@@ -1,6 +1,6 @@
 # Sprint 5 verification
 
-The flagship combines Kanboard (11/12 workflows), Datasette (6/7) and RetailCheck (6/9). Synthetic trials verified 23 of 23 attempted tasks. Kanboard and Datasette have pinned baselines. RetailCheck has no prior release in the baseline collection. The second origin recomputes hashes against the same local release collection. This checks evidence consistency without independent source attestation.
+The flagship combines Kanboard (11/12 workflows), Datasette (6/7) and RetailCheck (6/9). Test trials verified 23 of 23 attempted tasks. Kanboard and Datasette have pinned baselines. RetailCheck has no prior release in the baseline collection. The second origin recomputes hashes against the same local release collection. This checks evidence consistency without independent source attestation.
 
 | Check | Result |
 | --- | --- |

@@ -1,3 +1,4 @@
+import { say } from '../src/labels.js'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
@@ -33,10 +34,10 @@ try {
   p.on('pageerror', (e) => issues.push(e.message))
   await p.goto(url + '/#Workflows')
   const btn = (name) =>
-    p.getByRole('button', { name, exact: typeof name === 'string' })
+    p.getByRole('button', { name: say(name), exact: typeof name === 'string' })
   await p
     .locator('nav')
-    .getByRole('button', { name: 'Workflows', exact: true })
+    .getByRole('button', { name: say('Workflows'), exact: true })
     .click()
   await p.evaluate(() => document.fonts.ready)
   await p.evaluate(readFileSync('node_modules/axe-core/axe.min.js', 'utf8'))
@@ -92,10 +93,10 @@ try {
     await p.locator('nav > div button svg').count(),
     await p.locator('nav > div button').count(),
   )
-  assert(await p.getByRole('link', { name: 'Download source ZIP' }).isVisible())
+  assert(await p.getByRole('link', { name: 'Source code ZIP' }).isVisible())
   await p
     .locator('nav')
-    .getByRole('button', { name: 'Readiness', exact: true })
+    .getByRole('button', { name: say('Readiness'), exact: true })
     .click()
   await inspect('Readiness')
   const download = p.waitForEvent('download')
@@ -131,12 +132,12 @@ try {
   await btn('Agent trials').click()
   await p
     .locator('nav')
-    .getByRole('button', { name: 'Workflows', exact: true })
+    .getByRole('button', { name: say('Workflows'), exact: true })
     .click()
   for (const [prefix, effect] of [
-    ['Read only', 'read'],
-    ['Draft', 'draft'],
-    ['Manual', 'manual'],
+    ['Reading', 'read'],
+    ['Form filling', 'draft'],
+    ['People only', 'manual'],
   ]) {
     await btn(new RegExp('^' + prefix + ' ')).click()
     assert.equal(
@@ -163,14 +164,14 @@ try {
   await p.locator('.ask').click()
   await p
     .locator('.drawer')
-    .getByRole('button', { name: /^Checks and access/ })
+    .getByRole('button', { name: /^Which tests passed, and who has access/ })
     .click()
   await p
-    .locator('.conversation article p', { hasText: 'checks passed' })
+    .locator('.conversation article p', { hasText: 'tests passed' })
     .waitFor()
   assert(
     (await p.locator('.conversation article p').first().innerText()).includes(
-      'checks passed',
+      'tests passed',
     ),
   )
   await inspect('Assistant')
@@ -191,7 +192,7 @@ try {
   await inspect('Changes')
   await p
     .locator('nav')
-    .getByRole('button', { name: 'Workflows', exact: true })
+    .getByRole('button', { name: say('Workflows'), exact: true })
     .click()
   await btn('Review conversion').click()
   await inspect('Confirmation')
@@ -214,7 +215,7 @@ try {
     ]) {
       await p
         .locator('nav')
-        .getByRole('button', { name: tab, exact: true })
+        .getByRole('button', { name: say(tab), exact: true })
         .click()
       if (tab === 'Outcomes') {
         await btn('Review trial').waitFor()

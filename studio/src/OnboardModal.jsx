@@ -1,33 +1,66 @@
 import { LoadingScreen } from './LoadingScreen'
-import { onboardBlueprint } from './generated/artwork.js'
 import React, { useState } from 'react'
-import { stack } from './Portfolio'
-export default function OnboardModal({ dialog }) {
+import { Check } from 'lucide-react'
+import { stack, workspace } from './Portfolio'
+
+// Three steps, each with its own button, and an ending that says what happens
+// next. Nothing here sends code anywhere or spends money.
+const stepNames = ['Address', 'Lookup', 'Readiness check']
+const stageNames = {
+  'Validate repository': 'Address check',
+  'Inspect stack & license': 'Language and licence',
+  'Verify Spend Governor ceiling': 'Budget check',
+  'Evaluate existing release or recipe plan': 'Tested-version search',
+  'Ready for approved conversion': 'Result',
+}
+
+export default function OnboardModal({ dialog, catalog = [] }) {
   const [repo, edit] = useState(''),
     [info, set] = useState(),
     [steps, update] = useState([]),
     [busy, wait] = useState(false),
     [error, fail] = useState('')
-  async function submit(e) {
+  const done = steps.length === 5
+  const result = done ? steps[4] : null
+  // The highlighted step is always the next thing to do.
+  const step = done ? 4 : info ? 3 : 1
+  // A matching, already-tested version is the only case with a ready app.
+  const converted = result?.plan?.type === 'verified-release'
+  const app = converted
+    ? catalog.find((c) => c.revision === result.revision)
+    : null
+  function reset() {
+    set(null)
+    update([])
+    fail('')
+  }
+  async function lookUp(e) {
     e.preventDefault()
+    wait(true)
+    reset()
+    try {
+      const r = await fetch(
+        '/api/onboard/preflight?repo=' + encodeURIComponent(repo.trim()),
+      )
+      if (!r.ok) throw Error()
+      set(await r.json())
+    } catch {
+      fail('A public GitHub address is needed, like the example.')
+    } finally {
+      wait(false)
+    }
+  }
+  async function check() {
     wait(true)
     fail('')
     update([])
     try {
-      if (!info) {
-        const r = await fetch(
-          '/api/onboard/preflight?repo=' + encodeURIComponent(repo.trim()),
-        )
-        if (!r.ok) throw Error('Unknown repository')
-        set(await r.json())
-        return
-      }
       const r = await fetch('/api/onboard/dry-run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ repo: repo.trim() }),
       })
-      if (!r.ok) throw Error('Check unavailable')
+      if (!r.ok) throw Error()
       let buffer = '',
         count = 0
       for await (const chunk of r.body.pipeThrough(new TextDecoderStream())) {
@@ -40,88 +73,99 @@ export default function OnboardModal({ dialog }) {
           update((prev) => [...prev, data])
         }
       }
-      if (count !== 5) throw Error('Incomplete check')
+      if (count !== 5) throw Error()
     } catch {
-      fail(
-        info
-          ? 'Check incomplete'
-          : 'Use a GitHub HTTPS URL or reviewed checkout key.',
-      )
+      fail('The check stopped early. Try again.')
+      update([])
     } finally {
       wait(false)
     }
   }
   return (
-    <dialog ref={dialog} aria-label="Repository">
-      <h2>Add repository</h2>
-      <svg
-        className="schema"
-        viewBox="0 0 360 80"
-        role="img"
-        aria-label="Repository, inspection, verified release"
-      >
-        <g stroke="currentColor" fill="none">
-          <path stroke="var(--control-line)" d="M65 28h99m32 0h99" />
-          <path d={onboardBlueprint} />
-          <path stroke="var(--positive)" d="m302 27 6 6 10-11" />
-        </g>
-        <g textAnchor="middle" fontSize="12" fill="var(--secondary-foreground)">
-          <text x="50" y="65">
-            Repository
-          </text>
-          <text x="180" y="65">
-            Inspection
-          </text>
-          <text x="310" y="65">
-            Verified release
-          </text>
-        </g>
-      </svg>
-      <form className="onboard" onSubmit={submit}>
-        <label htmlFor="repo">Repository URL</label>
+    <dialog ref={dialog} aria-label="New app" className="onboardDialog">
+      <h2>New app</h2>
+      <p className="lede">
+        A free check of whether one of your apps can be made ready for AI.
+      </p>
+      <ol className="wizard">
+        {stepNames.map((name, i) => (
+          <li
+            key={name}
+            className={i + 1 < step ? 'done' : i + 1 === step ? 'now' : ''}
+            aria-current={i + 1 === step ? 'step' : undefined}
+          >
+            <b>{i + 1 < step ? <Check size={13} /> : i + 1}</b>
+            {name}
+          </li>
+        ))}
+      </ol>
+      <form className="onboard" onSubmit={lookUp}>
+        <label htmlFor="repo">App's GitHub address</label>
         <input
           id="repo"
           required
           disabled={busy}
-
           placeholder="https://github.com/kanboard/kanboard"
           value={repo}
           onChange={(e) => {
             edit(e.target.value)
-            set(null)
-            update([])
-            fail('')
+            reset()
           }}
         />
         {info && (
-          <>
-            <p>
-              {stack(info.stack) || 'Unknown stack'} ·{' '}
-              {info.license || 'Unknown license'}
-            </p>
-            <p>
-              Spend Governor · ${info.budget.remainingUsd.toFixed(4)} available
-            </p>
-          </>
+          <dl className="facts">
+            <div>
+              <dt>Language</dt>
+              <dd>{stack(info.stack) || 'Not known yet'}</dd>
+            </div>
+            <div>
+              <dt>Licence</dt>
+              <dd>{info.license || 'Not found'}</dd>
+            </div>
+            <div>
+              <dt>Remaining budget</dt>
+              <dd>${info.budget.remainingUsd.toFixed(2)}</dd>
+            </div>
+          </dl>
+        )}
+        {busy && (
+          <LoadingScreen title={info ? 'Readiness check' : 'Lookup'} />
+        )}
+        {steps.length > 0 && !done && (
+          <p aria-live="polite" className="progress">
+            Step {steps.length} of 5 ·{' '}
+            {stageNames[steps[steps.length - 1].stage] ??
+              steps[steps.length - 1].stage}
+          </p>
+        )}
+        {result && (
+          <div
+            className={'outcome ' + (converted ? 'ready' : 'waiting')}
+            role="status"
+          >
+            {converted ? (
+              <>
+                <strong>Ready. This app is already converted and tested.</strong>
+                <p>
+                  {app
+                    ? 'Open it to see what the AI may do and decide on the pilot.'
+                    : 'Its tested version is not running here yet. Start the studio again to load it.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <strong>Not converted yet.</strong>
+                <p>
+                  First, someone copies the app's code to this computer and
+                  reviews it. Converting then sends the code to Azure and costs
+                  money, so an administrator must switch on paid AI and set a
+                  spending limit.
+                </p>
+              </>
+            )}
+          </div>
         )}
         {error && <p role="alert">{error}</p>}
-        {busy && (
-          <LoadingScreen
-            title={info ? 'Checking repository' : 'Inspecting repository'}
-          />
-        )}
-        <div aria-live="polite">
-          {steps.map((s, i) => (
-            <p key={s.stage}>
-              {i + 1} / 5 ·{' '}
-              {i === 4
-                ? s.eligible
-                  ? 'Eligible'
-                  : 'Review required'
-                : s.stage}
-            </p>
-          ))}
-        </div>
         <div className="actions">
           <button
             type="button"
@@ -130,9 +174,31 @@ export default function OnboardModal({ dialog }) {
           >
             Close
           </button>
-          <button className="primary" disabled={busy}>
-            {info ? 'Run check' : 'Inspect'}
-          </button>
+          {step === 1 && (
+            <button className="primary" disabled={busy}>
+              Lookup
+            </button>
+          )}
+          {step === 3 && (
+            <button
+              type="button"
+              className="primary"
+              disabled={busy}
+              onClick={check}
+            >
+              Readiness check
+            </button>
+          )}
+          {done && app && (
+            <a className="primary" href={workspace(app) + '#Release'}>
+              {app.title} decision
+            </a>
+          )}
+          {done && !converted && (
+            <a className="primary" href="/admin">
+              Admin settings
+            </a>
+          )}
         </div>
       </form>
     </dialog>

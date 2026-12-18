@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { stage } from './generated/stage.js'
 
 export const trust = {
-  read: { name: 'Agent reads', hint: 'Answers from what is on screen' },
-  draft: { name: 'Agent drafts', hint: 'Fills a field, a person submits' },
-  manual: { name: 'People only', hint: 'No agent tool' },
+  read: { name: 'Reading', hint: 'Answers from what is on screen' },
+  draft: { name: 'Form filling', hint: 'You check it and press submit' },
+  manual: { name: 'People only', hint: 'The AI never touches it' },
 }
 const order = ['read', 'draft', 'manual']
 
@@ -90,10 +90,10 @@ export default function StageMap({ apps, focus, onPick, caption = true }) {
           aria-hidden="true"
         />
         <text className="apronLabel" x={cx} y={cy - 30} textAnchor="middle">
-          {focus || 'Your applications'}
+          {focus || 'Your apps'}
         </text>
         <text className="apronSub" x={cx} y={cy - 12} textAnchor="middle">
-          closer = agent does more
+          closer in = more AI help
         </text>
         {stage.seats.map((s, i) => {
           const dim = focus && s.app !== focus
@@ -135,7 +135,7 @@ export default function StageMap({ apps, focus, onPick, caption = true }) {
           <p className="seatFocus" aria-live="polite">
             {hover
               ? hover.app + ' · ' + hover.label + ' · ' + trust[hover.effect].name
-              : 'Each dot is one workflow. Point at a dot to name it.'}
+              : 'Each dot is one job. Point at a dot to see which.'}
           </p>
           {drifted && (
             <p className="seatFocus">

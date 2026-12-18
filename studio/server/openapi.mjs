@@ -68,7 +68,7 @@ export function openapi(origin, studio) {
       : {
           '/mode': 'Inference availability',
           '/api/charters': 'Pilot charters',
-          '/evidence.json': 'Synthetic release evidence',
+          '/evidence.json': 'Test release evidence',
         }),
   }
   for (const [path, title] of Object.entries(routes)) add(path, 'get', title)

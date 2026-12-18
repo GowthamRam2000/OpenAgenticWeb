@@ -1,3 +1,4 @@
+import { names } from './labels.js'
 import React, { useState, useEffect, useRef } from 'react'
 import { Search } from 'lucide-react'
 import { Glyph } from './Icons'
@@ -8,12 +9,14 @@ export const platform = [
   'Security',
   'Protocols',
 ]
+// Story order for one app: the decision first, then the evidence behind it.
+export { names }
 export const tabs = [
   'Release',
-  'Outcomes',
   'Workflows',
-  'Readiness',
   'Verification',
+  'Outcomes',
+  'Readiness',
   'Changes',
 ]
 export default function CommandPalette({
@@ -38,11 +41,11 @@ export default function CommandPalette({
     return () => window.removeEventListener('keydown', key)
   }, [])
   const entries = [
-    ...platform.map((p) => [p, 'Platform', () => choose(p), p]),
+    ...platform.map((p) => [names[p], 'All apps', () => choose(p), p]),
     ...apps.flatMap((a) =>
       tabs.map((t) => [
-        a.title + ' / ' + t,
-        'Applications',
+        a.title + ' / ' + names[t],
+        'Your apps',
         () =>
           a.href === location.origin + '/#'
             ? choose(t)
@@ -50,21 +53,26 @@ export default function CommandPalette({
         t,
       ]),
     ),
-    ['Replay drift check', 'Actions', replay, 'Drift'],
+    ['Page-change test', 'Actions', replay, 'Drift'],
     [
-      'Export PR ZIP',
+      'Setup kit',
       'Actions',
       () => location.assign('/api/pr-kit.zip'),
       'Changes',
     ],
-    ['Release assistant', 'Actions', ask, 'application'],
-    ['Add repository', 'Actions', onboard, 'Release'],
-  ].filter(([name, group]) =>
+    ['App questions', 'Actions', ask, 'application'],
+    ['New app', 'Actions', onboard, 'Release'],
+  ].filter(([name, group, , key]) =>
     q
       .trim()
       .toLowerCase()
       .split(/\s+/)
-      .every((term) => (group + ' ' + name).toLowerCase().includes(term)),
+      .every((term) =>
+        // Page keys stay searchable, so earlier names still find a page.
+        (group + ' ' + name + ' ' + (names[key] ? key : ''))
+          .toLowerCase()
+          .includes(term),
+      ),
   )
   function run(i) {
     if (entries[i]) {
@@ -110,7 +118,7 @@ export default function CommandPalette({
           aria-autocomplete="list"
           aria-activedescendant={entries.length ? 'cmd-' + index : undefined}
           aria-label="Search"
-          placeholder="Kanboard workflows"
+          placeholder="Kanboard tests"
           value={q}
           onChange={(e) => {
             query(e.target.value)

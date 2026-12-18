@@ -2,7 +2,7 @@
   {
     "view": "Workflows",
     "violations": [],
-    "passes": 44,
+    "passes": 46,
     "incomplete": [
       "color-contrast"
     ]
@@ -11,7 +11,9 @@
     "view": "Release",
     "violations": [],
     "passes": 43,
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "view": "Readiness",
@@ -22,7 +24,7 @@
   {
     "view": "Outcomes",
     "violations": [],
-    "passes": 41,
+    "passes": 43,
     "incomplete": [
       "color-contrast"
     ]
@@ -30,7 +32,7 @@
   {
     "view": "Preview",
     "violations": [],
-    "passes": 40,
+    "passes": 42,
     "incomplete": [
       "color-contrast"
     ]
@@ -38,7 +40,7 @@
   {
     "view": "Source",
     "violations": [],
-    "passes": 46,
+    "passes": 48,
     "incomplete": [
       "color-contrast"
     ]
@@ -55,13 +57,17 @@
     "view": "Verification",
     "violations": [],
     "passes": 37,
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "view": "Changes",
     "violations": [],
     "passes": 42,
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "view": "Confirmation",
@@ -72,7 +78,7 @@
   {
     "view": "Mobile",
     "violations": [],
-    "passes": 43,
+    "passes": 45,
     "incomplete": [
       "color-contrast"
     ]

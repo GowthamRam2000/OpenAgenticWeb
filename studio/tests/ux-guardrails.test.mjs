@@ -76,17 +76,19 @@ test('Flagship retains both WWAW controls', () => {
   assert.equal($('button[data-agent-check="send"]').length, 1)
 })
 test('Platform navigation and commands use compact labels', () => {
-  const source = readFileSync('src/CommandPalette.jsx', 'utf8')
+  const source =
+    readFileSync('src/CommandPalette.jsx', 'utf8') +
+    readFileSync('src/labels.js', 'utf8')
   for (const name of [
-    'Overview',
-    'Federation',
-    'Drift',
-    'Security',
-    'Protocols',
-    'Replay drift check',
-    'Export PR ZIP',
-    'Release assistant',
-    'Add repository',
+    'Summary',
+    'Second opinions',
+    'Page changes',
+    'Safety tests',
+    'AI connections',
+    'Page-change test',
+    'Setup kit',
+    'App questions',
+    'New app',
   ])
     assert.ok(source.includes("'" + name + "'"))
   forbid(labels, /^\s*(?:Manage|Configure|Explore|View)\s+[A-Za-z]/)

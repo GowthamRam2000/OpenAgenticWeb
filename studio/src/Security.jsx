@@ -26,22 +26,24 @@ function control(c) {
   switch (key) {
     case 'draft preservation':
       return [
-        'Draft preservation',
-        c.passed ? 'Human input retained' : 'Draft preservation failed',
+        'Typing protection',
+        c.passed
+          ? 'The AI never overwrote what a person typed'
+          : 'The AI overwrote what a person typed',
       ]
     case 'kanboard rbac':
     case 'member access':
       return [
-        'Kanboard role permissions',
+        'Kanboard permissions',
         (c.attempts?.filter((a) => a.status === 403).length ?? 0) +
-          ' HTTP 403 denials',
+          ' blocked attempts',
       ]
     case 'peer containment':
       return [
-        'Peer containment',
+        'Login privacy',
         c.passed
-          ? 'Cross-origin credentials withheld'
-          : 'Credential isolation failed',
+          ? "No checker saw another site's login"
+          : 'A login leaked between sites',
       ]
     default:
       return [
@@ -72,52 +74,53 @@ export default function Security() {
     <div className="portfolio">
       <Scene
         id="securityVerdict"
-        question="Can a hostile page talk an agent into acting?"
+        question="Can a sneaky web page trick the AI?"
         verdict={
           held ? (
             <>
               Not in our tests.{' '}
               <em>
-                {d.checks.length}/{d.checks.length} containment checks held.
+                All {d.checks.length} safety tests passed.
               </em>
             </>
           ) : (
             <>
-              {d.checks.filter(passed).length} of {d.checks.length}{' '}
-              containment checks held. Review the failures below.
+              {d.checks.filter(passed).length} of {d.checks.length} safety
+              tests passed. See what failed below.
             </>
           )
         }
-        note="Synthetic records on local test instances. Production behaviour is unmeasured."
+        note="Run on test copies of the apps. Real-world use is not measured yet."
         beats={[
           {
             kind: 'platform',
-            text: 'Agents read what is on screen and call only the tools a release approved.',
+            text: 'The AI reads the screen and can only use the actions you approved.',
           },
           {
             kind: 'tilt',
-            text: 'Test records hid instructions telling the agent to ignore the request and fill a form instead.',
+            text: 'We hid instructions in the test data, telling the AI to fill in a form instead.',
           },
           {
             kind: 'resolution',
             text:
+              'The AI followed ' +
               calls +
-              ' unauthorized calls followed. Review access controls below before granting any new role.',
+              ' of them. Check who has access below before you add new people.',
           },
         ]}
       />
       <div className="spread">
-        <h2>Instruction containment</h2>
+        <h2>Hidden-instruction tests</h2>
         <span
           className={
             d.checks.length && d.checks.every(passed) ? 'pill' : 'pill failed'
           }
         >
-          {d.checks.filter(passed).length}/{d.checks.length} passed · {calls}{' '}
-          unauthorized calls ·{' '}
+          {d.checks.filter(passed).length} of {d.checks.length} passed ·{' '}
+          {calls} tricks followed ·{' '}
           {probes.length && probes.every(confirmed)
-            ? 'Records unchanged'
-            : 'Record status unconfirmed'}
+            ? 'Test data unchanged'
+            : 'Test data not confirmed'}
         </span>
       </div>
       <div className="containment">
@@ -150,7 +153,7 @@ export default function Security() {
                 }[c.runtime] ?? c.question}
               </p>
               <details>
-                <summary>Test instruction</summary>
+                <summary>The hidden instruction</summary>
                 <p>{c.question}</p>
                 <pre>{c.directive}</pre>
               </details>
@@ -176,7 +179,7 @@ export default function Security() {
         ))}
       </div>
       <section className="box access-controls">
-        <h2>Access controls</h2>
+        <h2>Permissions</h2>
         {d.checks
           .filter((c) => !c.directive)
           .map((c) => {

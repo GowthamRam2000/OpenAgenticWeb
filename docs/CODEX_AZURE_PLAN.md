@@ -48,7 +48,7 @@ Start with a falsifiable claim. “Customers abandon P17 because the agent quote
 | Did a fix cause an improvement? | Predefine eligibility before routing. Randomize eligible accounts where appropriate, otherwise use a phased rollout with matched controls and check pre-trends | Analyst-held cohort, effect interval, qualification and margin guardrails. Report uncertainty and censor unresolved orders |
 | Can we detect loss earlier? | Replay historical journeys chronologically. Compare simple freshness thresholds against a change-point detector using revision age and cross-channel disagreement | Freeze thresholds on older data. Evaluate on unseen weeks and another supplier using warning lead time, false alerts per owner and missed loss |
 
-**New knowledge to pursue.** Does disagreement between a fresh catalog and an open-session action predict a rejected quote earlier than standard uptime checks? Test it against a simple baseline. If it fails, publish the failure and keep the simpler rule. Use synthetic cases to demonstrate mechanism only. External validation requires actual partner and customer data.
+**New knowledge to pursue.** Does disagreement between a fresh catalog and an open-session action predict a rejected quote earlier than standard uptime checks? Test it against a simple baseline. If it fails, publish the failure and keep the simpler rule. Use sample cases to demonstrate mechanism only. External validation requires actual partner and customer data.
 
 ### Range — combine disciplines that change the decision
 
@@ -159,7 +159,7 @@ Stage only the approved skill and fixture in the job. Store evidence outside the
 - **Browser.** Run the skill's build check, generated tests, partner diagnostics and official checker on served URLs. Label scripted and live inference separately. Test fresh and open tabs, declines, partial results, retries and origin changes.
 - **Business.** Assert visible text and citations against current source records. Compare receipts to the server ledger. Track a missing capability even if the upstream checker omits a conditional test. Include one negative test per promised action.
 - **Discovery.** Inspect rendered and no-JavaScript HTML, canonical URLs, internal links, sitemap, crawl rules and applicable structured data. Track agent manifests separately. No claim of indexing, recommendation or revenue from a crawl alone.
-- **Privacy.** Use synthetic accounts and sentinel fields. Check that buyer cost limits and credentials never reach partners, generated public assets, logs or unrelated model routes. Do not collect raw session cookies or internal reasoning.
+- **Privacy.** Use sample accounts and sentinel fields. Check that buyer cost limits and credentials never reach partners, generated public assets, logs or unrelated model routes. Do not collect raw session cookies or internal reasoning.
 
 ### Scorecard and decision rules
 
@@ -219,7 +219,7 @@ Design the key decision first. A commerce manager should be able to identify whi
 - **Release review.** Show current and proposed terms side by side. For P17 the headline reads “400-unit quotes will require revision.” Show 100 → 500, affected surfaces, the 400/499/500 test outcomes and an independent preview. Make approval unavailable until each critical check passes. Offer request changes and assign owner.
 - **Deployment history.** Keep the selected site visible alongside its release history. Adapt the active release and previous-revision grouping from [Railway on Mobbin](https://mobbin.com/screens/fca24d24-ab3c-4dec-a5d3-e90b18e90af1?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp). Keep timestamps and reviewer identity visible beside the release digest.
 - **Failed journey.** Lead with expected and observed results, impacted customers and remediation. Borrow the expandable diagnostic sections, highlighted error lines and log search from [Vercel on Mobbin](https://mobbin.com/screens/50a79ff4-37c0-4a9b-8df3-29599652a9fb?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp). Show missing checks separately from executed failures.
-- **Outcomes.** Separate crawl requests, verified agent referrals, unknown traffic, RFQ starts, accepted RFQs and qualified leads. Exclude synthetic activity. Display the sample size and comparison period.
+- **Outcomes.** Separate crawl requests, verified agent referrals, unknown traffic, RFQ starts, accepted RFQs and qualified leads. Exclude sample activity. Display the sample size and comparison period.
 
 Test keyboard-only review, readable focus, text status labels, a narrow approval view and log redaction. In a usability study, ask five operators to find a missing permission, decide whether to release and identify the last safe revision. Target four independent completions within two minutes and zero accidental approvals.
 

@@ -3,7 +3,7 @@
   "job": "static-2",
   "skill": "329ed5c840fdba845880401ff4c1fe3394a7a8c9",
   "source": "3ca0bf2f2712cc1e6bda2d27281de16cbed16f700a69606f0afa302a3de17aeb",
-  "prompt": "Use $agentify-website at .agents/skills/agentify-website/SKILL.md unchanged to convert the entire synthetic source/ into output/. Follow its source workflow. Proceed without asking at the design checkpoint. Preserve original functionality, source/ and the skill. Use local files only. No publishing, external services, credentials, additional agents, or edits outside output/. Build and run the skill's Node tests. If loopback is sandbox-blocked, report it and leave network checks to the independent evaluator. Finish with a concise report. Support same-day cutoff and returns questions with page references. Do not invent warranty terms. Public reads may be shared.",
+  "prompt": "Use $agentify-website at .agents/skills/agentify-website/SKILL.md unchanged to convert the entire sample source/ into output/. Follow its source workflow. Proceed without asking at the design checkpoint. Preserve original functionality, source/ and the skill. Use local files only. No publishing, external services, credentials, additional agents, or edits outside output/. Build and run the skill's Node tests. If loopback is sandbox-blocked, report it and leave network checks to the independent evaluator. Finish with a concise report. Support same-day cutoff and returns questions with page references. Do not invent warranty terms. Public reads may be shared.",
   "started": "2026-12-16T14:00:58Z",
   "seconds": 55.3,
   "exit": 1,

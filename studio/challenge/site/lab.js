@@ -276,26 +276,26 @@ export function lab(engine) {
     71,
     190,
     'Approval gate',
-    agents.length + ' agents · ' + peers.length + ' independent peers',
+    agents.length + ' helpers · ' + peers.length + ' independent checkers',
   ).onclick()
   const status = el('simulation')
   telemetry(svg, el('play'), status, status.dataset.ms, status.dataset.count)
   if (Object.keys(net.links).length > 1) {
     const button = document.createElement('button')
-    button.textContent = 'Verify peers'
+    button.textContent = 'Checker run'
     button.id = 'federate'
     button.onclick = async () => {
       button.disabled = true
       try {
         el('records').open = false
         el('records').hidden = true
-        showLoader(el('audit'), 'Verifying peers')
+        showLoader(el('audit'), 'Checker run')
         const chain = await federate(engine)
         el('consent').textContent =
           new Set(chain.map((c) => c.network)).size +
-          ' approved · ' +
+          ' sites agreed · ' +
           chain.length +
-          ' receipts'
+          ' signed answers'
         el('audit').replaceChildren()
         el('chain').textContent = JSON.stringify(chain, null, 2)
         el('records').hidden = false

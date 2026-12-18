@@ -24,7 +24,7 @@ import './command.css'
 import { slideSelection } from '../challenge/site/telemetry.js'
 import '../challenge/site/telemetry.css'
 import './stage.css'
-import CommandPalette, { platform, tabs } from './CommandPalette'
+import CommandPalette, { platform, tabs, names } from './CommandPalette'
 import OnboardModal from './OnboardModal'
 import Federation from './Federation'
 import Drift from './Drift'
@@ -87,7 +87,7 @@ function Workflows({ state }) {
   const shown = rows.filter(matches)
   const enabled = state.capabilities.filter((c) => c.effect !== 'manual')
   function verification(c) {
-    if (c.effect === 'manual') return 'Manual'
+    if (c.effect === 'manual') return 'People only'
     const proof = state.evidence?.[c.name]
     if (
       proof === false ||
@@ -103,16 +103,18 @@ function Workflows({ state }) {
       <Scene
         embedded
         id="workflowsVerdict"
-        question="How far may an agent go in each workflow?"
+        question={'What may the AI do in ' + state.title + '?'}
         verdict={
           <>
-            Agents read <em>{tier('read')}</em> and draft{' '}
-            <em className="draft">{tier('draft')}</em> of {state.capabilities.length}{' '}
-            {state.title} workflows.{' '}
+            The AI reads <em>{tier('read')}</em> and fills in{' '}
+            <em className="draft">{tier('draft')}</em> of{' '}
+            {state.capabilities.length} jobs.{' '}
             {tier('manual') > 0 && (
               <span className="quiet">
-                {tier('manual')} {tier('manual') === 1 ? 'stays' : 'stay'}{' '}
-                manual.
+                <span className="keep">
+                  {tier('manual')} {tier('manual') === 1 ? 'is' : 'are'}
+                </span>{' '}
+                people only.
               </span>
             )}
           </>
@@ -120,15 +122,15 @@ function Workflows({ state }) {
         beats={[
           {
             kind: 'platform',
-            text: 'Read tools only report what the page already shows.',
+            text: 'Reading only repeats what is already on the screen.',
           },
           {
             kind: 'tilt',
-            text: 'Draft tools fill a field and stop. A person reviews it and presses submit.',
+            text: 'Filling in stops before submit. A person checks it and presses the button.',
           },
           {
             kind: 'resolution',
-            text: 'Lower any ceiling with its policy switch. Every change is recorded in the policy audit.',
+            text: 'Switch any job off below. Every change is written to the change log.',
           },
         ]}
       />
@@ -158,14 +160,14 @@ function Workflows({ state }) {
           />
         </label>
         <button className="outline" onClick={() => audit.current.showModal()}>
-          Policy audit
+          Change log
         </button>
       </div>
-      <dialog className="drawer policy" ref={audit} aria-label="Policy audit">
+      <dialog className="drawer policy" ref={audit} aria-label="Change log">
         <button className="outline" onClick={() => audit.current.close()}>
           Close
         </button>
-        <h2>Policy audit</h2>
+        <h2>Change log</h2>
         {policy?.audit.length ? (
           policy.audit
             .slice()
@@ -188,31 +190,31 @@ function Workflows({ state }) {
       {error && <p role="alert">{error}</p>}
       <p className="workflowSummary">
         <strong>
-          {enabled.filter((c) => verification(c) === 'Verified').length}/
-          {enabled.length} verified
+          {enabled.filter((c) => verification(c) === 'Verified').length} of{' '}
+          {enabled.length} tested
         </strong>{' '}
-        · {state.capabilities.length - enabled.length} manual
+        · {state.capabilities.length - enabled.length} people only
       </p>
       <span role="status" className="sr">
-        {shown.length} workflows
+        {shown.length} jobs
       </span>
-      <table aria-label="Workflow access">
+      <table aria-label="What the AI may do">
         <thead>
           <tr>
             <th className="workflow col-text" scope="col">
-              Workflow
+              Job
             </th>
             <th className="audience col-text" scope="col">
-              User access
+              Users
             </th>
             <th className="ceiling col-badge" scope="col">
-              Ceiling
+              AI limit
             </th>
             <th className="policy-control col-action" scope="col">
-              Policy
+              Switch
             </th>
             <th className="proof col-badge" scope="col">
-              Verification
+              Test result
             </th>
           </tr>
         </thead>
@@ -267,7 +269,7 @@ function Workflows({ state }) {
                         ))}
                       </div>
                     ) : row ? (
-                      'Manual'
+                      'People only'
                     ) : (
                       '—'
                     )}
@@ -283,7 +285,7 @@ function Workflows({ state }) {
                       </span>
                     ) : (
                       <strong
-                        className={status === 'Manual' ? 'manual' : 'exception'}
+                        className={status === 'People only' ? 'manual' : 'exception'}
                       >
                         {status}
                       </strong>
@@ -327,14 +329,14 @@ function Verification({ state, blocked, run }) {
       <Scene
         embedded
         id="verificationVerdict"
-        question="Does the converted application behave like the original?"
+        question="Does the new version work like the original?"
         verdict={
           state.verified ? (
             <>
-              Yes. <em>{state.checks.length}</em> release checks passed.
+              Yes. All <em>{state.checks.length}</em> tests passed.
             </>
           ) : (
-            <>Checks have not run for this release yet.</>
+            <>The tests have not run for this version yet.</>
           )
         }
         note={
@@ -345,26 +347,26 @@ function Verification({ state, blocked, run }) {
         beats={[
           {
             kind: 'platform',
-            text: 'Original and converted pages are opened side by side and compared.',
+            text: 'We open the original app and the new one side by side and compare them.',
           },
           records > 0 && {
             kind: 'tilt',
             text:
               records +
-              (records === 1 ? ' record check uses' : ' record checks use') +
-              ' a new random record each run, so a cached answer cannot pass.',
+              (records === 1 ? ' test picks' : ' tests pick') +
+              ' a new random record every time, so a saved answer cannot fake a pass.',
           },
           {
             kind: 'resolution',
             text: state.verified
-              ? 'Run the checks again after any change to the application.'
-              : 'Run the checks before you activate this release.',
+              ? 'Run the tests again whenever the app changes.'
+              : 'Run the tests before you switch this version on.',
           },
         ]}
       />
       <div className="spread">
         <h2>
-          {state.verified ? 'Check details' : 'Pending checks'}
+          {state.verified ? 'Test details' : 'Pending tests'}
         </h2>
         <button
           className="outline"
@@ -372,7 +374,7 @@ function Verification({ state, blocked, run }) {
           onClick={() => run('verify')}
         >
           <RefreshCw size={16} />
-          Run checks
+          Test run
         </button>
       </div>
       {state.verified && (
@@ -384,8 +386,8 @@ function Verification({ state, blocked, run }) {
       <Comparison state={state} />
       {state.verified && state.journeys?.length > 0 && (
         <div className="journeys">
-          <h2>Record checks</h2>
-          <p className="muted">Times exclude model requests.</p>
+          <h2>Random-record tests</h2>
+          <p className="muted">Times leave out the AI's thinking time.</p>
           {state.journeys.map((j) => (
             <details key={j.label}>
               <summary>
@@ -409,7 +411,7 @@ function Verification({ state, blocked, run }) {
               </ol>
             </details>
           ))}
-          <h2>Release checks</h2>
+          <h2>All tests</h2>
         </div>
       )}
       {state.checks.map((c) => (
@@ -433,41 +435,45 @@ function Changes({ state, blocked, run }) {
       <Scene
         embedded
         id="changesVerdict"
-        question="What exactly changed in the source?"
+        question="What did we change in the code?"
         verdict={
           <>
-            {state.pending ? 'The proposed patch' : 'The active release'}{' '}
-            touches{' '}
+            We added{' '}
             <span className="keep">
-              <em>{files}</em> {files === 1 ? 'file' : 'files'}:
+              <em>{added}</em> lines
             </span>{' '}
-            {added} lines added, {removed} removed.
+            in {files} {files === 1 ? 'file' : 'files'}.{' '}
+            <span className="quiet">
+              {removed === 0
+                ? 'Nothing was removed.'
+                : removed + (removed === 1 ? ' line' : ' lines') + ' removed.'}
+            </span>
           </>
         }
         beats={[
           {
             kind: 'platform',
-            text: 'The original Git checkout stays unchanged. The patch applies to a copy.',
+            text: 'Your original code is never edited. The changes go onto a copy.',
           },
           {
             kind: 'tilt',
             text: state.pending
-              ? 'This candidate stays separate from the active release until you activate it.'
-              : 'Conversion took ' + state.seconds + ' s for this revision.',
+              ? 'This new version stays separate until you switch it on.'
+              : 'The AI wrote these changes in ' + state.seconds + ' s.',
           },
           {
             kind: 'resolution',
             text: state.pending
-              ? 'Read the patch, verify it, then activate or discard it.'
-              : 'Download the patch to apply it to your own checkout.',
+              ? 'Read the changes, test them, then switch on or throw away.'
+              : 'Download the changes to add them to your own copy of the app.',
           },
         ]}
       />
       <div className="spread">
-        <h2>{state.pending ? 'Proposed changes' : 'Active release'}</h2>
+        <h2>{state.pending ? 'Pending version' : 'Current version'}</h2>
         <a className="outline" href="/api/patch" download>
           <Glyph name="archive" size={16} />
-          Download patch
+          Changes file
         </a>
       </div>
       <p className="muted">
@@ -709,7 +715,7 @@ function App() {
           <Search size={16} />
           Search<kbd>⌘K</kbd>
         </button>
-        <strong>Platform</strong>
+        <strong>All apps</strong>
         {platform.map((p) => (
           <button
             key={p}
@@ -717,10 +723,10 @@ function App() {
             onClick={() => choose(p)}
           >
             <Glyph name={p} />
-            {p}
+            {names[p]}
           </button>
         ))}
-        <strong>Applications</strong>
+        <strong>Your apps</strong>
         {apps.map((a) => (
           <a
             key={a.port}
@@ -744,17 +750,16 @@ function App() {
         ))}
         <button onClick={openOnboard}>
           <Plus size={17} />
-          Add repository
+          New app
         </button>
         <span className="pill">
           {fleet
-            ? fleet.apps.length +
-              ' applications · ' +
+            ? 'AI help: ' +
               fleet.totals.activeEnabled +
-              '/' +
+              ' of ' +
               fleet.totals.activeTotal +
-              ' active'
-            : 'Portfolio unavailable'}
+              ' jobs'
+            : 'Summary unavailable'}
         </span>
         <label className="theme">
           <svg
@@ -787,8 +792,8 @@ function App() {
         <header>
           <div className="bar">
             {isApp && <Glyph name={state.title} />}
-            <span>{isApp ? state.title : 'Platform'} /</span>
-            <h1>{page}</h1>
+            <span>{isApp ? state.title : 'All apps'} /</span>
+            <h1>{names[page] ?? page}</h1>
             <div className="actions">
               {isApp && (
                 <>
@@ -797,7 +802,7 @@ function App() {
                     disabled={blocked || state.pending}
                     onClick={() => modal.current.showModal()}
                   >
-                    Review conversion
+                    New conversion
                   </button>
                   <a
                     className="primary"
@@ -805,13 +810,13 @@ function App() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {state.pending ? 'Open active preview' : 'Open preview'}
+                    {state.pending ? 'Current version preview' : 'Preview'}
                   </a>
                 </>
               )}
               {page === 'Overview' && (
                 <button className="outline" onClick={openOnboard}>
-                  Add repository
+                  New app
                 </button>
               )}
               {page === 'Drift' && (
@@ -820,7 +825,7 @@ function App() {
                   disabled={replay === 'Checking…'}
                   onClick={verifyDrift}
                 >
-                  Replay check
+                  Retest
                 </button>
               )}
               {page === 'Protocols' && (
@@ -831,7 +836,7 @@ function App() {
                   title={state.title}
                 >
                   <Glyph name="archive" size={15} />
-                  Export PR ZIP
+                  Setup kit
                 </a>
               )}
               <button className="ask" aria-haspopup="dialog" onClick={ask}>
@@ -873,7 +878,7 @@ function App() {
                         onClick={() => choose(t)}
                       >
                         <Glyph name={t} size={17} />
-                        {t}
+                        {names[t]}
                       </button>
                     ))}
                   </div>
@@ -883,7 +888,7 @@ function App() {
                       onClick={() => choose('Verification')}
                     >
                       <Check size={17} />
-                      Checks ({state.checks.length})
+                      {state.checks.length} tests passed
                     </button>
                   )}
                 </nav>
@@ -925,7 +930,7 @@ function App() {
         onboard={openOnboard}
         replay={verifyDrift}
       />
-      <OnboardModal dialog={onboard} />
+      <OnboardModal dialog={onboard} catalog={state.catalog} />
       <dialog
         className="drawer assistantDock"
         onClose={(e) => {
@@ -935,11 +940,11 @@ function App() {
           }
         }}
         ref={drawer}
-        aria-label="Release assistant"
+        aria-label="Questions"
       >
         <button
           className="close"
-          aria-label="Close release assistant"
+          aria-label="Close questions"
           onClick={() => drawer.current.close()}
         >
           <X size={21} />
@@ -961,8 +966,12 @@ function App() {
         )}
       </dialog>
       <dialog ref={modal} aria-labelledby="confirm">
-        <h2 id="confirm">Conversion</h2>
-        <p>Conversion sends source code externally. Charges apply.</p>
+        <h2 id="confirm">New conversion</h2>
+        <p>
+          The AI reads the app's code on Azure and writes a new version. This
+          costs money. The current version keeps running until you approve the
+          new one.
+        </p>
         <div className="actions">
           <button className="outline" onClick={() => modal.current.close()}>
             Cancel
@@ -974,7 +983,7 @@ function App() {
               run('convert')
             }}
           >
-            Start conversion
+            Paid conversion
           </button>
         </div>
       </dialog>

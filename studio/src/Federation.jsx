@@ -56,8 +56,8 @@ export default function Federation() {
     [...clients, ...hub, ...d.peers].find((n) => n.name === selected) || hub[0]
   const peer = d.peers.includes(node)
   const consent = d.consent.perOrigin
-    ? 'Explicit approval per origin'
-    : 'Shared approval'
+    ? 'Per-site permission'
+    : 'Shared permission'
   function draw(n, x, y, w) {
     return (
       <g
@@ -100,46 +100,47 @@ export default function Federation() {
     <div className="portfolio">
       <Scene
         id="federationVerdict"
-        question="Can independent sites check each other's work?"
+        question="Can someone else double-check the work?"
         verdict={
           <>
-            {d.peers.length} independent peers returned{' '}
-            <em>{parallel.chainLength} verified receipts.</em>
+            {d.peers.length} independent checkers sent back{' '}
+            <em>{parallel.chainLength} signed answers.</em>
           </>
         }
-        note="One local run per mode on loopback origins."
+        note="Measured once each way, on this computer."
         beats={[
           {
             kind: 'platform',
-            text: 'Each peer runs on its own origin and answers only the actions it publishes.',
+            text: 'Each checker is a separate website. It only does the jobs it lists.',
           },
           {
             kind: 'tilt',
             text:
-              'Asking in parallel took ' +
+              'Asking all of them at once took ' +
               parallel.ms +
               ' ms instead of ' +
               sequential.ms +
-              ' ms one by one, with ' +
-              parallel.leaks +
-              ' leaks.',
+              ' ms one by one. ' +
+              (parallel.leaks === 0
+                ? 'No data leaked between them.'
+                : parallel.leaks + ' leaks found.'),
           },
           {
             kind: 'resolution',
-            text: 'Play the run, then select any node to inspect it before you rely on a receipt.',
+            text: 'Use Run replay, then pick any checker for its answer.',
           },
         ]}
       />
       <section className="map">
         <div>
           <div className="spread">
-            <h2>Topology</h2>
+            <h2>Checkers</h2>
             <div className="actions">
               <small ref={status} role="status">
-                {p.ms} ms parallel
+                {p.ms} ms all at once
               </small>
               <button className="outline" ref={play}>
-                Play run
+                Run replay
               </button>
             </div>
           </div>
@@ -213,45 +214,45 @@ export default function Federation() {
           </svg>
         </div>
         <div className="inspector">
-          <h2>Node inspector</h2>
+          <h2>Selected</h2>
           <h3>{nodeLabel(node.name)}</h3>
           <p>{descriptions[node.name]}</p>
-          <small>Verification</small>
+          <small>Signed answers</small>
           <p>
             {peer
               ? node.receipts
-                ? node.receipts + ' verified receipts'
-                : 'No matching receipts'
-              : 'Local node · ' +
+                ? node.receipts + ' signed answers'
+                : 'No signed answers yet'
+              : 'Runs on this computer · ' +
                 p.chainLength +
-                ' verified peer receipts across the run'}
+                ' signed answers in this run'}
           </p>
-          <small>Origin</small>
+          <small>Web address</small>
           <p>{node.origin || d.origin}</p>
-          <small>Actions</small>
+          <small>Jobs</small>
           {node.actions.map((a) => (
             <code key={a}>{a}</code>
           ))}
-          <small>Consent</small>
+          <small>Permission</small>
           <p>
             {node.name === 'Approval gate'
-              ? 'Confirm each charter'
-              : consent + ' for peer calls'}{' '}
+              ? 'Approval per pilot'
+              : consent}{' '}
             · Private fields require opt-in
           </p>
         </div>
       </section>
       <section className="box">
         <div className="spread">
-          <h2>Peer latency</h2>
+          <h2>Speed</h2>
           <span className="pill">
-            {(s.ms / p.ms).toFixed(1)}× · {p.chainLength} verified receipts ·{' '}
+            {(s.ms / p.ms).toFixed(1)}× · {p.chainLength} signed answers ·{' '}
             {p.leaks} leaks
           </span>
         </div>
         {[s, p].map((v, i) => (
           <div className="latency" key={i}>
-            {i ? 'Parallel' : 'Sequential'}
+            {i ? 'All at once' : 'One by one'}
             <div className="track">
               <i style={{ width: (v.ms / Math.max(s.ms, p.ms)) * 100 + '%' }} />
             </div>
@@ -260,11 +261,11 @@ export default function Federation() {
         ))}
       </section>
       <section className="box peerMatrix">
-        <h2>Peer Origins &amp; Receipts Matrix</h2>
+        <h2>All checkers</h2>
         <table aria-label="Peer origins and receipts">
           <thead>
             <tr>
-              {['Peer', 'Endpoint', 'Capabilities', 'Consent', 'Receipts'].map(
+              {['Checker', 'Web address', 'Jobs', 'Permission', 'Signed answers'].map(
                 (label) => (
                   <th key={label} scope="col">
                     {label}

@@ -75,7 +75,7 @@ These are documented capabilities, not head-to-head trials. Absence from a vendo
 |---|---|---|
 | Upstream skill plus internal CI | Conversion, linking and generated tests. Our generated tests caught two intentional code changes | Can we discover a material lost path that their maintained tests miss at lower total effort? |
 | [Cloudflare](https://developers.cloudflare.com/ai-crawl-control/reference/graphql-api/) and [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/meta) | Crawler analytics and platform-specific AI channel attribution respectively | Can we explain a buyer who never reached an order across independently operated channels? |
-| [Datadog](https://docs.datadoghq.com/getting_started/synthetics/browser_test/) plus internal scripts | Browser journeys and expected-state assertions | Can we derive the right new expectations from seller policy more cheaply than maintaining scripts? |
+| Datadog plus internal scripts | Browser journeys and expected-state assertions | Can we derive the right new expectations from seller policy more cheaply than maintaining scripts? |
 | [Sana Commerce](https://www.sana-commerce.com/) | ERP-backed terms and quote workflows | If a native integration fixes the problem everywhere, recommend it and decline the subscription |
 | [Celonis](https://www.celonis.com/solutions/stories/conrad-electronics-process-mining) | Alerts and recommended actions for orders at risk | Feed independently reproduced pre-submission failures into the customer's existing process tools |
 
@@ -88,14 +88,14 @@ These are documented capabilities, not head-to-head trials. Absence from a vendo
 | Asset | How it accumulates | Proof that it compounds | How it fails |
 |---|---|---|---|
 | Verified mapping of policies to actual buying paths | Every owner-approved change links the governing record to affected journeys, exceptions and outcomes | On later unseen changes, find more owner-confirmed issues per reviewer hour than fresh Codex plus existing CI | Every mapping needs bespoke consultants forever |
-| Reusable library of difficult commercial cases | Abstract failures into synthetic cases such as tier precedence, quantity units, grandfathering and lost acknowledgements | An unseen distributor reaches verified coverage faster with the library than without it | Cases transfer poorly across ERP instances or verticals |
+| Reusable library of difficult commercial cases | Abstract failures into sample cases such as tier precedence, quantity units, grandfathering and lost acknowledgements | An unseen distributor reaches verified coverage faster with the library than without it | Cases transfer poorly across ERP instances or verticals |
 | Evidence about which remedies help | Record rejected recommendations, no-action controls, side effects and realized results within each customer | On withheld periods beat a simple “refresh everything” or “escalate everything” rule on net benefit | Too few outcomes, confounded history or repeated one-time fixes |
 | Distribution through implementers | ERP and agency partners can run an exportable acceptance suite at launch and attach ongoing monitoring | Partners independently onboard a second client and the client renews after launch | Partners prefer one-time delivery or the suite becomes a free checklist |
 | Bilateral compatibility, later | Suppliers publish permissioned test commitments. Buyers verify compatibility before a change goes live | Each additional supplier reduces integration work for existing buyers | Neither side receives value without the other, or participation is too costly |
 
 The first asset creates customer-specific operating value. The second and fourth can become company-wide advantages. The third needs credible causal evidence. The fifth is a possible network effect only after reuse is measured. Keep raw customer data isolated. Derive cross-customer cases from public rules, independently authored examples or explicitly permitted abstractions.
 
-**Open deliberately.** Publish a portable rule format, local runner and synthetic challenge suite. Charge for maintained connectors, continuous evidence, approved remediation and reconciliation across channels. Let partners contribute test cases. If buyers only value the initial scan, operate a services business or stop.
+**Open deliberately.** Publish a portable rule format, local runner and test challenge suite. Charge for maintained connectors, continuous evidence, approved remediation and reconciliation across channels. Let partners contribute test cases. If buyers only value the initial scan, operate a services business or stop.
 
 ## 6 · WebMCP as a second way into the same business
 

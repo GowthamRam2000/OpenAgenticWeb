@@ -7,7 +7,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 29.390625,
+    "minClearance": 36,
     "railLeftPx": null,
     "mainContentWidth": 1353.59375,
     "mainPaneWidth": 1440,
@@ -16,7 +16,7 @@
     "rightGap": 43.203125,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -28,7 +28,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 29.390625
+    "darkMinClearance": 36
   },
   {
     "name": "charter",
@@ -38,7 +38,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 29.390625,
+    "minClearance": 36,
     "railLeftPx": null,
     "mainContentWidth": 1353.59375,
     "mainPaneWidth": 1440,
@@ -59,7 +59,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 29.390625
+    "darkMinClearance": 36
   },
   {
     "name": "guards",
@@ -69,7 +69,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 29.390625,
+    "minClearance": 36,
     "railLeftPx": null,
     "mainContentWidth": 1353.59375,
     "mainPaneWidth": 1440,
@@ -90,7 +90,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 29.390625
+    "darkMinClearance": 36
   },
   {
     "name": "datasette-release",
@@ -157,7 +157,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 89,
+    "minClearance": 77.40625,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -177,7 +177,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 89
+    "darkMinClearance": 77.40625
   },
   {
     "name": "datasette-readiness",
@@ -361,7 +361,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 73.515625,
+    "minClearance": 74.578125,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -370,7 +370,7 @@
     "rightGap": 30.609375,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -382,7 +382,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 73.515625
+    "darkMinClearance": 74.578125
   },
   {
     "name": "drift",
@@ -652,7 +652,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 85.453125,
+    "minClearance": 77.40625,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -672,7 +672,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 85.453125
+    "darkMinClearance": 77.40625
   },
   {
     "name": "policy-audit",
@@ -681,7 +681,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 85.453125,
+    "minClearance": 77.40625,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -701,7 +701,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 85.453125
+    "darkMinClearance": 77.40625
   },
   {
     "name": "kanboard-readiness",
@@ -855,7 +855,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 107.6875,
+    "minClearance": 77.40625,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -875,7 +875,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 107.6875
+    "darkMinClearance": 77.40625
   },
   {
     "name": "retailcheck-readiness",
@@ -972,7 +972,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 32,
+    "minClearance": 35.9375,
     "railLeftPx": null,
     "mainContentWidth": 1203.1875,
     "mainPaneWidth": 1280,
@@ -981,7 +981,7 @@
     "rightGap": 38.40625,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -993,7 +993,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 32
+    "darkMinClearance": 35.9375
   },
   {
     "name": "charter",
@@ -1003,7 +1003,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 32,
+    "minClearance": 35.9375,
     "railLeftPx": null,
     "mainContentWidth": 1203.1875,
     "mainPaneWidth": 1280,
@@ -1012,7 +1012,7 @@
     "rightGap": 38.40625,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -1024,7 +1024,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 32
+    "darkMinClearance": 35.9375
   },
   {
     "name": "guards",
@@ -1034,7 +1034,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 32,
+    "minClearance": 35.9375,
     "railLeftPx": null,
     "mainContentWidth": 1203.1875,
     "mainPaneWidth": 1280,
@@ -1043,7 +1043,7 @@
     "rightGap": 38.40625,
     "sectionCount": 11,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -1055,7 +1055,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 32
+    "darkMinClearance": 35.9375
   },
   {
     "name": "datasette-release",
@@ -1122,7 +1122,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 56.390625,
+    "minClearance": 55.171875,
     "railLeftPx": 0,
     "mainContentWidth": 1014.59375,
     "mainPaneWidth": 1068,
@@ -1142,7 +1142,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 56.390625
+    "darkMinClearance": 55.171875
   },
   {
     "name": "datasette-readiness",
@@ -1326,7 +1326,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 46.515625,
+    "minClearance": 47.4375,
     "railLeftPx": 0,
     "mainContentWidth": 1014.59375,
     "mainPaneWidth": 1068,
@@ -1335,7 +1335,7 @@
     "rightGap": 26.703125,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -1347,7 +1347,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 46.515625
+    "darkMinClearance": 47.4375
   },
   {
     "name": "drift",
@@ -1820,7 +1820,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 64.703125,
+    "minClearance": 55.171875,
     "railLeftPx": 0,
     "mainContentWidth": 1014.59375,
     "mainPaneWidth": 1068,
@@ -1840,7 +1840,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 64.703125
+    "darkMinClearance": 55.171875
   },
   {
     "name": "retailcheck-readiness",
@@ -1946,7 +1946,7 @@
     "rightGap": 40.984375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -1977,7 +1977,7 @@
     "rightGap": 40.984375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -2008,7 +2008,7 @@
     "rightGap": 40.984375,
     "sectionCount": 11,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -2087,7 +2087,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 74.359375,
+    "minClearance": 67.4375,
     "railLeftPx": 0,
     "mainContentWidth": 1096.296875,
     "mainPaneWidth": 1154,
@@ -2107,7 +2107,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 74.359375
+    "darkMinClearance": 67.4375
   },
   {
     "name": "datasette-readiness",
@@ -2291,7 +2291,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 61.40625,
+    "minClearance": 62.40625,
     "railLeftPx": 0,
     "mainContentWidth": 1096.296875,
     "mainPaneWidth": 1154,
@@ -2300,7 +2300,7 @@
     "rightGap": 28.859375,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -2312,7 +2312,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 61.40625
+    "darkMinClearance": 62.40625
   },
   {
     "name": "drift",
@@ -2785,7 +2785,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 88.40625,
+    "minClearance": 67.4375,
     "railLeftPx": 0,
     "mainContentWidth": 1096.296875,
     "mainPaneWidth": 1154,
@@ -2805,7 +2805,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 88.40625
+    "darkMinClearance": 67.4375
   },
   {
     "name": "retailcheck-readiness",
@@ -2911,7 +2911,7 @@
     "rightGap": 45.375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -2942,7 +2942,7 @@
     "rightGap": 45.375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -2973,7 +2973,7 @@
     "rightGap": 45.375,
     "sectionCount": 11,
     "maxInterSectionGapPx": 16,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -3049,7 +3049,7 @@
     "name": "datasette-workflows",
     "width": 1512,
     "height": 982,
-    "verticalOccupancy": 0.9701661150712831,
+    "verticalOccupancy": 0.9265529531568228,
     "tableErrors": [],
     "columns": 40,
     "minClearance": 60.9375,
@@ -3070,7 +3070,7 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.9701661150712831,
+    "darkVerticalOccupancy": 0.9265529531568228,
     "darkAxeViolations": 0,
     "darkMinClearance": 60.9375
   },
@@ -3256,7 +3256,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 84.109375,
+    "minClearance": 85.234375,
     "railLeftPx": 0,
     "mainContentWidth": 1220.9375,
     "mainPaneWidth": 1285.203125,
@@ -3265,7 +3265,7 @@
     "rightGap": 32.140625,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -3277,7 +3277,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 84.109375
+    "darkMinClearance": 85.234375
   },
   {
     "name": "drift",
@@ -3547,7 +3547,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 102.3125,
+    "minClearance": 86.125,
     "railLeftPx": 0,
     "mainContentWidth": 1220.9375,
     "mainPaneWidth": 1285.203125,
@@ -3567,7 +3567,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 102.3125
+    "darkMinClearance": 86.125
   },
   {
     "name": "policy-audit",
@@ -3576,7 +3576,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 102.3125,
+    "minClearance": 86.125,
     "railLeftPx": 0,
     "mainContentWidth": 1220.9375,
     "mainPaneWidth": 1285.203125,
@@ -3596,7 +3596,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 102.3125
+    "darkMinClearance": 86.125
   },
   {
     "name": "kanboard-readiness",
@@ -3750,7 +3750,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 124.546875,
+    "minClearance": 86.125,
     "railLeftPx": 0,
     "mainContentWidth": 1220.9375,
     "mainPaneWidth": 1285.203125,
@@ -3770,7 +3770,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 124.546875
+    "darkMinClearance": 86.125
   },
   {
     "name": "retailcheck-readiness",
@@ -3876,7 +3876,7 @@
     "rightGap": 57.609375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 22.5,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -3907,7 +3907,7 @@
     "rightGap": 57.609375,
     "sectionCount": 10,
     "maxInterSectionGapPx": 22.5,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -3938,7 +3938,7 @@
     "rightGap": 57.609375,
     "sectionCount": 11,
     "maxInterSectionGapPx": 22.5,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -4014,10 +4014,10 @@
     "name": "datasette-workflows",
     "width": 1920,
     "height": 1080,
-    "verticalOccupancy": 0.8821325231481482,
+    "verticalOccupancy": 0.8424768518518518,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 140.9375,
+    "minClearance": 140.6875,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4035,9 +4035,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.8821325231481482,
+    "darkVerticalOccupancy": 0.8424768518518518,
     "darkAxeViolations": 0,
-    "darkMinClearance": 140.9375
+    "darkMinClearance": 140.6875
   },
   {
     "name": "datasette-readiness",
@@ -4218,10 +4218,10 @@
     "width": 1920,
     "height": 1080,
     "verticalOccupancy": 1,
-    "inspectorUtilization": 0.9388022730584292,
+    "inspectorUtilization": 0.9356519074613145,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 149.828125,
+    "minClearance": 151.296875,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4230,7 +4230,7 @@
     "rightGap": 41.703125,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -4240,9 +4240,9 @@
     "violations": [],
     "clipped": [],
     "darkVerticalOccupancy": 1,
-    "darkInspectorUtilization": 0.9388022730584292,
+    "darkInspectorUtilization": 0.9356519074613145,
     "darkAxeViolations": 0,
-    "darkMinClearance": 149.828125
+    "darkMinClearance": 151.296875
   },
   {
     "name": "drift",
@@ -4512,7 +4512,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 196.515625,
+    "minClearance": 140.6875,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4532,7 +4532,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 196.515625
+    "darkMinClearance": 140.6875
   },
   {
     "name": "policy-audit",
@@ -4541,7 +4541,7 @@
     "verticalOccupancy": 1,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 196.515625,
+    "minClearance": 140.6875,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4561,7 +4561,7 @@
     "clipped": [],
     "darkVerticalOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 196.515625
+    "darkMinClearance": 140.6875
   },
   {
     "name": "kanboard-readiness",
@@ -4712,10 +4712,10 @@
     "name": "retailcheck-workflows",
     "width": 1920,
     "height": 1080,
-    "verticalOccupancy": 0.9673177083333333,
+    "verticalOccupancy": 0.9276620370370371,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 196.515625,
+    "minClearance": 140.6875,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4733,9 +4733,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.9673177083333333,
+    "darkVerticalOccupancy": 0.9276620370370371,
     "darkAxeViolations": 0,
-    "darkMinClearance": 196.515625
+    "darkMinClearance": 140.6875
   },
   {
     "name": "retailcheck-readiness",
@@ -4841,7 +4841,7 @@
     "rightGap": 160,
     "sectionCount": 10,
     "maxInterSectionGapPx": 26.109375,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -4872,7 +4872,7 @@
     "rightGap": 160,
     "sectionCount": 10,
     "maxInterSectionGapPx": 26.109375,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -4903,7 +4903,7 @@
     "rightGap": 160,
     "sectionCount": 11,
     "maxInterSectionGapPx": 26.109375,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -4979,10 +4979,10 @@
     "name": "datasette-workflows",
     "width": 2560,
     "height": 1440,
-    "verticalOccupancy": 0.6744357638888889,
+    "verticalOccupancy": 0.6399197048611112,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 229.25,
+    "minClearance": 216.640625,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5000,9 +5000,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.6744357638888889,
+    "darkVerticalOccupancy": 0.6399197048611112,
     "darkAxeViolations": 0,
-    "darkMinClearance": 229.25
+    "darkMinClearance": 216.640625
   },
   {
     "name": "datasette-readiness",
@@ -5186,7 +5186,7 @@
     "inspectorUtilization": 0.9417008166073405,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 209.34375,
+    "minClearance": 208.4375,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5195,7 +5195,7 @@
     "rightGap": 74,
     "sectionCount": 4,
     "maxInterSectionGapPx": 20,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -5207,7 +5207,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9417008166073405,
     "darkAxeViolations": 0,
-    "darkMinClearance": 209.34375
+    "darkMinClearance": 208.4375
   },
   {
     "name": "drift",
@@ -5242,7 +5242,7 @@
     "name": "security",
     "width": 2560,
     "height": 1440,
-    "verticalOccupancy": 0.7217122395833333,
+    "verticalOccupancy": 0.7059353298611111,
     "tableErrors": [],
     "columns": 0,
     "minClearance": null,
@@ -5263,7 +5263,7 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.7217122395833333,
+    "darkVerticalOccupancy": 0.7059353298611111,
     "darkAxeViolations": 0,
     "darkMinClearance": null
   },
@@ -5474,10 +5474,10 @@
     "name": "kanboard-workflows",
     "width": 2560,
     "height": 1440,
-    "verticalOccupancy": 0.8341579861111111,
+    "verticalOccupancy": 0.7996419270833334,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 280.390625,
+    "minClearance": 216.640625,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5495,18 +5495,18 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.8341579861111111,
+    "darkVerticalOccupancy": 0.7996419270833334,
     "darkAxeViolations": 0,
-    "darkMinClearance": 280.390625
+    "darkMinClearance": 216.640625
   },
   {
     "name": "policy-audit",
     "width": 2560,
     "height": 1440,
-    "verticalOccupancy": 0.8341579861111111,
+    "verticalOccupancy": 0.7996419270833334,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 280.390625,
+    "minClearance": 216.640625,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5524,9 +5524,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.8341579861111111,
+    "darkVerticalOccupancy": 0.7996419270833334,
     "darkAxeViolations": 0,
-    "darkMinClearance": 280.390625
+    "darkMinClearance": 216.640625
   },
   {
     "name": "kanboard-readiness",
@@ -5677,10 +5677,10 @@
     "name": "retailcheck-workflows",
     "width": 2560,
     "height": 1440,
-    "verticalOccupancy": 0.7383246527777778,
+    "verticalOccupancy": 0.70380859375,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 280.390625,
+    "minClearance": 216.640625,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5698,9 +5698,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.7383246527777778,
+    "darkVerticalOccupancy": 0.70380859375,
     "darkAxeViolations": 0,
-    "darkMinClearance": 280.390625
+    "darkMinClearance": 216.640625
   },
   {
     "name": "retailcheck-readiness",
@@ -5797,7 +5797,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 36,
+    "minClearance": 34.140625,
     "railLeftPx": null,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3840,
@@ -5806,7 +5806,7 @@
     "rightGap": 384,
     "sectionCount": 10,
     "maxInterSectionGapPx": 31.671875,
-    "metricCount": 38,
+    "metricCount": 37,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -5818,7 +5818,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 36
+    "darkMinClearance": 34.140625
   },
   {
     "name": "charter",
@@ -5828,7 +5828,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 36,
+    "minClearance": 34.140625,
     "railLeftPx": null,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3840,
@@ -5849,7 +5849,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 36
+    "darkMinClearance": 34.140625
   },
   {
     "name": "guards",
@@ -5859,7 +5859,7 @@
     "railOccupancy": 1,
     "tableErrors": [],
     "columns": 140,
-    "minClearance": 36,
+    "minClearance": 34.140625,
     "railLeftPx": null,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3840,
@@ -5880,7 +5880,7 @@
     "darkVerticalOccupancy": 1,
     "darkRailOccupancy": 1,
     "darkAxeViolations": 0,
-    "darkMinClearance": 36
+    "darkMinClearance": 34.140625
   },
   {
     "name": "datasette-release",
@@ -5944,10 +5944,10 @@
     "name": "datasette-workflows",
     "width": 3840,
     "height": 2160,
-    "verticalOccupancy": 0.5124710648148149,
+    "verticalOccupancy": 0.48454861111111114,
     "tableErrors": [],
     "columns": 40,
-    "minClearance": 370.640625,
+    "minClearance": 337.421875,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -5965,9 +5965,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.5124710648148149,
+    "darkVerticalOccupancy": 0.48454861111111114,
     "darkAxeViolations": 0,
-    "darkMinClearance": 370.640625
+    "darkMinClearance": 337.421875
   },
   {
     "name": "datasette-readiness",
@@ -6151,7 +6151,7 @@
     "inspectorUtilization": 0.9366112014679511,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 306.625,
+    "minClearance": 305.3125,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -6160,7 +6160,7 @@
     "rightGap": 234,
     "sectionCount": 4,
     "maxInterSectionGapPx": 42.234375,
-    "metricCount": 7,
+    "metricCount": 6,
     "wrappedMetricCount": 0,
     "wrapped": [],
     "cutoff": false,
@@ -6172,13 +6172,13 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9366112014679511,
     "darkAxeViolations": 0,
-    "darkMinClearance": 306.625
+    "darkMinClearance": 305.3125
   },
   {
     "name": "drift",
     "width": 3840,
     "height": 2160,
-    "verticalOccupancy": 0.6425347222222222,
+    "verticalOccupancy": 0.6278645833333333,
     "tableErrors": [],
     "columns": 0,
     "minClearance": null,
@@ -6199,7 +6199,7 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.6425347222222222,
+    "darkVerticalOccupancy": 0.6278645833333333,
     "darkAxeViolations": 0,
     "darkMinClearance": null
   },
@@ -6439,10 +6439,10 @@
     "name": "kanboard-workflows",
     "width": 3840,
     "height": 2160,
-    "verticalOccupancy": 0.6370008680555556,
+    "verticalOccupancy": 0.6090784143518518,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 409.734375,
+    "minClearance": 337.421875,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -6460,18 +6460,18 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.6370008680555556,
+    "darkVerticalOccupancy": 0.6090784143518518,
     "darkAxeViolations": 0,
-    "darkMinClearance": 409.734375
+    "darkMinClearance": 337.421875
   },
   {
     "name": "policy-audit",
     "width": 3840,
     "height": 2160,
-    "verticalOccupancy": 0.6370008680555556,
+    "verticalOccupancy": 0.6090784143518518,
     "tableErrors": [],
     "columns": 65,
-    "minClearance": 409.734375,
+    "minClearance": 337.421875,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -6489,9 +6489,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.6370008680555556,
+    "darkVerticalOccupancy": 0.6090784143518518,
     "darkAxeViolations": 0,
-    "darkMinClearance": 409.734375
+    "darkMinClearance": 337.421875
   },
   {
     "name": "kanboard-readiness",
@@ -6642,10 +6642,10 @@
     "name": "retailcheck-workflows",
     "width": 3840,
     "height": 2160,
-    "verticalOccupancy": 0.5622829861111112,
+    "verticalOccupancy": 0.5343605324074074,
     "tableErrors": [],
     "columns": 50,
-    "minClearance": 409.734375,
+    "minClearance": 337.421875,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -6663,9 +6663,9 @@
     "overflow": false,
     "violations": [],
     "clipped": [],
-    "darkVerticalOccupancy": 0.5622829861111112,
+    "darkVerticalOccupancy": 0.5343605324074074,
     "darkAxeViolations": 0,
-    "darkMinClearance": 409.734375
+    "darkMinClearance": 337.421875
   },
   {
     "name": "retailcheck-readiness",

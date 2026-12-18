@@ -1,3 +1,4 @@
+import { say } from '../src/labels.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
@@ -11,7 +12,7 @@ test('Pending actions stay centered in their panels with reduced motion', async 
     const studio = 'http://127.0.0.1:' + env.OAW_CATALOG_PORT + '/'
     const flagship = 'http://127.0.0.1:' + env.PILOT_PORT + '/'
     const click = (name) =>
-      page.getByRole('button', { name, exact: true }).click()
+      page.getByRole('button', { name: say(name), exact: true }).click()
     async function check(path, action) {
       const hold = Promise.withResolvers()
       await page.route(

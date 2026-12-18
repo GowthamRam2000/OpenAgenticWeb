@@ -88,58 +88,53 @@ export default function Outcomes({ state, blocked, run }) {
       <Scene
         embedded
         id="outcomesVerdict"
-        question="Did the agent actually do the work?"
+        question="Did the AI actually get the jobs done?"
         verdict={
           preview ? (
             <>
-              <em>{a.ok}</em> of {a.calls} preview tool calls succeeded.{' '}
-              <span className="quiet">{a.declined} declined.</span>
+              <em>{a.ok}</em> of {a.calls} tries worked.{' '}
+              <span className="quiet">{a.declined} refused.</span>
             </>
           ) : (
             <>
-              The agent finished <em>{a.verified}</em> of {a.goals} synthetic
-              tasks.{' '}
-              <span className="quiet">Median {seconds(a.median)}.</span>
+              The AI finished <em>{a.verified}</em> of {a.goals} trial runs.{' '}
+              <span className="quiet">Usually in {seconds(a.median)}.</span>
             </>
           )
         }
         note={
           preview
-            ? 'Calls made by people using the preview in this period.'
-            : 'Synthetic records in a disposable copy of the application. Production results are unmeasured.'
+            ? 'Preview use by people in this period.'
+            : 'Run on a throwaway copy of the app with test data. Real-world use is not measured yet.'
         }
         beats={[
           {
             kind: 'platform',
-            text: 'Each task is checked against what the original page shows, not against what the agent says.',
+            text: 'We check each answer against the real page, not against what the AI claims.',
           },
           !preview &&
             reduction && {
               kind: 'tilt',
               text:
-                'The agent read ' +
-                bytes.structured.toLocaleString() +
-                ' bytes instead of ' +
-                bytes.raw.toLocaleString() +
-                ' of HTML, ' +
+                'The AI read ' +
                 reduction.toFixed(1) +
-                '× less.',
+                '× less than the whole web page.',
             },
           {
             kind: 'resolution',
             text: preview
-              ? 'Export the JSON if you need the call log for review.'
-              : 'Run a new trial after any change, or export the JSON for review.',
+              ? 'Download the log if you need a record of every try.'
+              : 'Run a new trial after any change, or download the results.',
           },
         ]}
       />
       <div className="spread">
         <div className="filters" role="group" aria-label="Activity source">
           <button aria-pressed={!preview} onClick={() => show(false)}>
-            Agent trials
+            Our trial runs
           </button>
           <button aria-pressed={preview} onClick={() => show(true)}>
-            Preview activity
+            Preview use
           </button>
         </div>
         <div className="outActions">
@@ -156,10 +151,10 @@ export default function Outcomes({ state, blocked, run }) {
             className="outline"
             href={path + '/download'}
             download
-            aria-label="Export JSON"
-            title="Export JSON"
+            aria-label="Results file"
+            title="Results file"
           >
-            <Glyph name="archive" size={16} /> Export JSON
+            <Glyph name="archive" size={16} /> Results file
           </a>
           {!preview && (
             <button
@@ -173,7 +168,7 @@ export default function Outcomes({ state, blocked, run }) {
               onClick={() => confirm.current.showModal()}
             >
               <Play size={14} />
-              Review trial
+              Trial details
             </button>
           )}
         </div>
@@ -186,18 +181,18 @@ export default function Outcomes({ state, blocked, run }) {
                 ['Tool calls', a.calls],
                 ['Successful calls', a.ok],
                 ['Declined calls', a.declined],
-                ['P95 duration', timing(a.p95)],
+                ['Slowest 5%', timing(a.p95)],
               ]
             : [
-                ['Verified tasks', ratio(a.verified, a.goals)],
-                ['Median duration', seconds(a.median)],
+                ['Successful trial runs', ratio(a.verified, a.goals)],
+                ['Typical time', seconds(a.median)],
                 [
-                  'Enabled workflows',
+                  'AI-assisted jobs',
                   state.pending
                     ? data.workflows.length
                     : ratio(data.workflows.length, state.capabilities.length),
                 ],
-                ['Trials', a.trials],
+                ['Trial runs', a.trials],
               ]
         }
       />
@@ -206,16 +201,16 @@ export default function Outcomes({ state, blocked, run }) {
         (bytes && scenario ? (
           <>
             <div className="spread">
-              <h2>Data reduction</h2>
+              <h2>Reading reduction</h2>
               <small>
-                {focus?.name ?? 'HTML and WebMCP catalog + response'}
+                {focus?.name ?? 'Whole page and AI reading'}
               </small>
             </div>
             <div className="volume">
               {[
-                ['Raw HTML', focus?.rawHtmlBytes ?? bytes.raw],
+                ['Whole page', focus?.rawHtmlBytes ?? bytes.raw],
                 [
-                  'WebMCP',
+                  'AI reading',
                   focus
                     ? focus.webmcpCatalogBytes + focus.webmcpResponseBytes
                     : bytes.structured,
@@ -242,13 +237,13 @@ export default function Outcomes({ state, blocked, run }) {
             </div>
             <Stats
               items={[
-                ['HTML bytes', bytes.raw.toLocaleString()],
-                ['WebMCP bytes', bytes.structured.toLocaleString()],
+                ['Whole page (bytes)', bytes.raw.toLocaleString()],
+                ['AI reading (bytes)', bytes.structured.toLocaleString()],
                 [
-                  'Compression',
+                  'Reduction',
                   (bytes.raw / bytes.structured).toFixed(1) + '×',
                 ],
-                ['Task cost', cost == null ? '—' : '$' + cost.toFixed(4)],
+                ['AI cost per job', cost == null ? '—' : '$' + cost.toFixed(4)],
               ]}
             />
             <div className="xray">
@@ -280,13 +275,13 @@ export default function Outcomes({ state, blocked, run }) {
                 )
               })}
             </div>
-            <h2>Scenario steps</h2>
+            <h2>Steps per job</h2>
             <small>
-              Synthetic data. Browser time only. Excludes review and model
-              processing.
+              Test data. Counts screen time only, not checking or AI
+              costs.
             </small>
             <details>
-              <summary>Method</summary>For one task at $65 per hour, estimated
+              <summary>Calculation</summary>For one task at $65 per hour, estimated
               time value is the browser time difference multiplied by the hourly
               rate. Estimated token reduction uses 4 bytes per token across
               enabled workflows.
@@ -294,7 +289,7 @@ export default function Outcomes({ state, blocked, run }) {
             <Stats
               items={[
                 [
-                  'Estimated time value',
+                  'Estimated staff-time saving',
                   '$' +
                     (
                       ((scenario.manualMs - scenario.agentMs) * 65) /
@@ -302,7 +297,7 @@ export default function Outcomes({ state, blocked, run }) {
                     ).toFixed(4),
                 ],
                 [
-                  'Estimated token reduction',
+                  'Estimated token saving',
                   Math.round(
                     (bytes.raw - bytes.structured) /
                       (4 * report.benchmarks.capabilities.length),
@@ -312,11 +307,11 @@ export default function Outcomes({ state, blocked, run }) {
             />
             <Stats
               items={[
-                ['Manual', scenario.manualSteps],
-                ['WebMCP', scenario.agentSteps],
+                ['Person', scenario.manualSteps],
+                ['AI', scenario.agentSteps],
                 ['Steps saved', scenario.stepsEliminated],
                 [
-                  'Records',
+                  'Test data',
                   scenario.unchangedState && report.governance.zeroMutation
                     ? 'Unchanged'
                     : 'Unconfirmed',
@@ -330,7 +325,7 @@ export default function Outcomes({ state, blocked, run }) {
       {!preview && !state.pending && (
         <details className="gap">
           <summary>
-            Manual workflows (
+            People-only jobs (
             {state.capabilities.length - data.workflows.length})
           </summary>
           <ul>
@@ -342,11 +337,11 @@ export default function Outcomes({ state, blocked, run }) {
           </ul>
         </details>
       )}
-      <h2>{preview ? 'Preview activity' : 'Workflow outcomes'}</h2>
+      <h2>{preview ? 'Preview use' : 'All jobs'}</h2>
       <p>
         {preview
-          ? 'Tool calls alone cannot confirm task completion.'
-          : 'Sample data only. Drafts remain unsubmitted.'}
+          ? 'A try that ran does not prove the job got done.'
+          : 'Test data only. Filled-in forms were never submitted.'}
       </p>
       {!a.calls && !a.goals && (
         <p role="status">
@@ -388,7 +383,7 @@ export default function Outcomes({ state, blocked, run }) {
             </div>
             <div className="col-num">
               {preview ? timing(row.p95) : seconds(row.median)}
-              <small>{preview ? 'P95 duration' : 'Median duration'}</small>
+              <small>{preview ? 'Slowest 5%' : 'Typical time'}</small>
             </div>
           </div>
         )

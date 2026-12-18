@@ -8,7 +8,7 @@ const env = {
   ...process.env,
   PILOT_PORT: '4597',
   PILOT_AZURE_RESOURCE: 'private-fixture',
-  PILOT_AZURE_KEY: 'synthetic-test-key',
+  PILOT_AZURE_KEY: 'placeholder-test-key',
   PILOT_AZURE_AUTH: 'key',
 }
 const dir = execFileSync(process.execPath, ['challenge/build.mjs'], {
@@ -22,7 +22,7 @@ const stub = `
 let count=0
 globalThis.fetch=async(url,options)=>{
  const request=JSON.parse(options.body)
- if(url!=='https://private-fixture.openai.azure.com/openai/v1/chat/completions'||options.headers['api-key']!=='synthetic-test-key'||request.model!=='gpt-6-luna')throw Error('Invalid routing')
+ if(url!=='https://private-fixture.openai.azure.com/openai/v1/chat/completions'||options.headers['api-key']!=='placeholder-test-key'||request.model!=='gpt-6-luna')throw Error('Invalid routing')
  const first=count++===0
  if(count>2&&!request.messages.some(m=>m.role==='tool'))throw Error('Missing tool response')
  const delta=count<=2?{role:'assistant',tool_calls:[{index:0,id:'call_fixture'+count,type:'function',function:first?{name:'coverage_auditor',arguments:JSON.stringify({request:'Which reads qualify?'})}:{name:'website_list_candidates',arguments:'{}'}}]}:{role:'assistant',content:'Verified fixture response'}
@@ -61,7 +61,7 @@ try {
   await page.getByLabel('Evidence search').fill('Which reads qualify?')
   await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await page.getByText('Verified fixture response').waitFor({ timeout: 5000 })
-  assert(!/synthetic-test-key|gpt-6-luna/.test(await page.content()))
+  assert(!/placeholder-test-key|gpt-6-luna/.test(await page.content()))
   const budget = await (
     await fetch(origin + '/api/admin/budget', { headers: { authorization } })
   ).json()
@@ -69,7 +69,7 @@ try {
   assert.equal(budget.totalCachedTokens, 100)
   assert.equal(budget.reservedUsd, 0)
   console.log(
-    'Managed selection, browser tool call and synthetic streaming response passed',
+    'Managed selection, browser tool call and simulated streaming response passed',
   )
 } finally {
   proc.kill()

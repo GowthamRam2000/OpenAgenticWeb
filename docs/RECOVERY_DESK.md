@@ -2,7 +2,7 @@
 
 **Build a browser-based desk that answers one question for a manufacturing planner. Can we keep Friday's production run on schedule, and what is the cheapest feasible recovery?**
 
-Proposed scope as of 16 December 2026. Assume one builder, synthetic data, three public HTTPS origins and no real orders. The workspace contains a Python 3.14 package skeleton. Start with a static JavaScript application and keep Python available for later integrations.
+Proposed scope as of 16 December 2026. Assume one builder, test data, three public HTTPS origins and no real orders. The workspace contains a Python 3.14 package skeleton. Start with a static JavaScript application and keep Python available for later integrations.
 
 ## The decision the demo must prove
 

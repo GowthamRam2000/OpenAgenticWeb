@@ -78,7 +78,7 @@ export function preview(app) {
       '## Human sign-off',
       '- [ ] Check revision and patch digest, apply conversion.patch and retain it at repository root.\n- [ ] Set OAW_PREVIEW_URL to the PR HTTPS fixture exposing ' +
         tool.name +
-        ' and OAW_MCP_URL to the audit server /mcp. Use synthetic data only.\n- [ ] Review access, draft boundaries, WWAW network and router configuration.\n- [ ] Confirm Chrome, drift and readiness checks and rehearse rollback.',
+        ' and OAW_MCP_URL to the audit server /mcp. Use test data only.\n- [ ] Review access, draft boundaries, WWAW network and router configuration.\n- [ ] Confirm Chrome, drift and readiness checks and rehearse rollback.',
     ].join('\n\n') + '\n'
   return { patchSha256: g.digest, description, workflow }
 }

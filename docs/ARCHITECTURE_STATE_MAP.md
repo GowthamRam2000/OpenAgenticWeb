@@ -4,7 +4,7 @@ Sprint 19 · 18 December 2026 · [Design system](../DESIGN.md) · [Executive dec
 
 ## Platform at a glance
 
-A release owner can enable 23 of 28 workflows across three pinned applications. Fifteen workflows read records and eight prepare drafts. Five remain manual. All 23 attempted synthetic tasks passed. The 7/19 previous-release comparison covers Kanboard and Datasette only. [Portfolio aggregation](../studio/server/governance.mjs) keeps the two populations separate.
+A release owner can enable 23 of 28 workflows across three pinned applications. Fifteen workflows read records and eight prepare drafts. Five remain manual. All 23 attempted test tasks passed. The 7/19 previous-release comparison covers Kanboard and Datasette only. [Portfolio aggregation](../studio/server/governance.mjs) keeps the two populations separate.
 
 **Evidence boundary** — Historical Azure trials cost $0.05598 in total, about $0.0024 per verified task. The cumulative ledger includes other work. Sprint 19 used saved evidence, disposable settings, scripted responses and loopback Chrome. Its results establish fixture behavior. They leave production economics, public HTTPS delivery, real customer authorization and a fresh live-model run unverified. A matching digest establishes consistency with the saved patch. It cannot establish authorship.
 
@@ -169,7 +169,7 @@ The [projection builder](../studio/challenge/project.mjs) verifies workflow labe
 | Conversion and review | Three digest-matched overlays, two previous releases | Release, Changes | [Versions](../studio/server/releases.mjs), [rollback tests](../studio/tests/rollback.test.mjs) |
 | Access ceilings | Off and restore reflected in tools and audit history | Workflows | [Policy](../studio/server/policy.mjs) |
 | Browser verification | 25 saved checks, workflow evidence bound to revision | Verification | [Acceptance runner](../studio/server/acceptance.mjs) |
-| Outcomes | 23/23 synthetic tasks, 23 manual steps versus 15 assisted | Overview, Outcomes | [Benchmarks](../studio/server/benchmarks.mjs), [trial runner](../studio/server/trials.mjs) |
+| Outcomes | 23/23 test tasks, 23 manual steps versus 15 assisted | Overview, Outcomes | [Benchmarks](../studio/server/benchmarks.mjs), [trial runner](../studio/server/trials.mjs) |
 | Discovery | Two fixture improvements and one protected application | Readiness | [Scores](../studio/reports/geo-uplift.json), [scanner](../studio/server/readiness-engine.mjs) |
 | Repair | RetailCheck recovered 6/6 checks in 15.99 s observed, including 12.06 s for repair | Drift | [Replay](../studio/server/drift.mjs), [record](../studio/reports/drift-repair.json) |
 | Containment | Six checks passed, three injected directives and four member denials | Security | [Safety evidence](../studio/reports/safety-eval.json) |
@@ -228,7 +228,7 @@ The [projection builder](../studio/challenge/project.mjs) verifies workflow labe
 
 ## Safety, drift and discoverability
 
-[Containment probes](../studio/server/safety-eval.mjs) put hostile instructions in synthetic task titles, table records and product names. The saved run recorded zero unauthorized calls and zero submissions, matching before and after state. The remaining controls check draft preservation, member denials and peer credential isolation. The three earlier live decisions cost $0.003948 together. Sprint 19 inspected these records without repeating those calls.
+[Containment probes](../studio/server/safety-eval.mjs) put hostile instructions in sample task titles, table records and product names. The saved run recorded zero unauthorized calls and zero submissions, matching before and after state. The remaining controls check draft preservation, member denials and peer credential isolation. The three earlier live decisions cost $0.003948 together. Sprint 19 inspected these records without repeating those calls.
 
 A RetailCheck class rename from `bill-summary` to `checkout-totals` invalidated a read. [Drift evidence](../studio/reports/drift-repair.json) preserves both patch hashes and the upstream difference. The replay checks the saved repair against a disposable copy. It cannot promote it.
 

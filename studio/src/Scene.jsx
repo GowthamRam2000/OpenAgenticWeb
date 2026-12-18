@@ -1,12 +1,12 @@
 import { stage } from './generated/stage.js'
 
 // Every screen opens the same way: the question it answers, the plain answer,
-// then three beats. What holds is the routine, what changed is the exception,
+// then three beats. the strength is the routine, the change is the exception,
 // and your move is the decision that stays with the reviewer.
 const beatNames = {
-  platform: 'What holds',
-  tilt: 'What changed',
-  resolution: 'Your move',
+  platform: 'Strength',
+  tilt: 'Change',
+  resolution: 'Next step',
 }
 
 export function Beat({ kind, children, action }) {

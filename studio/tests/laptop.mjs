@@ -1,3 +1,4 @@
+import { say } from '../src/labels.js'
 import { checkTheme } from './clip-theme.mjs'
 import { businessCopy } from './business-copy.mjs'
 import { unzipSync } from 'fflate'
@@ -317,7 +318,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
               (/^[$+−-]?\d[\d., /×%→$+-]*(?:ms|s|KB|MB|tokens)?(?: parallel)?$/i.test(
                 e.textContent.trim(),
               ) ||
-                /^\d+ (verified receipts|of \d+) · [\d.]+ ms$|^\d+\/\d+ passed · \$/.test(
+                /^\d+ (signed answers|of \d+) · [\d.]+ ms$|^\d+\/\d+ passed · \$/.test(
                   e.textContent.trim(),
                 )),
           )
@@ -501,10 +502,10 @@ await withWorkspace(4591, async ({ env, tmp }) => {
     async function playback() {
       await page.locator('.stage .peer').first().hover()
       await page.waitForSelector('.stage .peer.quiet')
-      await page.getByRole('button', { name: 'Play run' }).click()
+      await page.getByRole('button', { name: 'Run replay' }).click()
       await page.waitForSelector('.stage[data-phase=done]')
       await page
-        .locator('[role=status]', { hasText: '6 verified receipts' })
+        .locator('[role=status]', { hasText: '6 signed answers' })
         .waitFor()
     }
     if (width === 1440 || width === 3840) await playback()
@@ -539,12 +540,12 @@ await withWorkspace(4591, async ({ env, tmp }) => {
       const state = await (await fetch(url + '/api/state')).json()
       const prefix = app.title.toLowerCase()
       const click = (name) =>
-        page.getByRole('button', { name, exact: true }).first().click()
+        page.getByRole('button', { name: say(name), exact: true }).first().click()
       await page.goto(url + '/#Release')
       await page.waitForSelector('.version')
       await page.waitForSelector('.trialSummary dl,.trialSummary p:not([role])')
       await check(prefix + '-release', prefix !== 'datasette')
-      await page.getByRole('button', { name: /^Manual / }).click()
+      await page.getByRole('button', { name: /^People only / }).click()
       assert.equal(
         await page.locator('.coverageList li').count(),
         state.capabilities.filter((c) => c.effect === 'manual').length,
@@ -553,7 +554,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
       if (prefix === 'kanboard') {
         await click('Overview')
         await page.waitForSelector('.fleet')
-        await page.getByText(/ms parallel/).waitFor()
+        await page.getByText(/sent back \d+ signed answers/).waitFor()
         await check('overview', true)
         if (width === 1440) {
           const result = page.locator('.impact footer b')
@@ -621,9 +622,9 @@ await withWorkspace(4591, async ({ env, tmp }) => {
           const phase = page.locator('.stages button[aria-pressed=true]')
           for (const [key, label] of [
             ['ArrowRight', 'Break'],
-            ['End', 'Verified'],
-            ['Home', 'Baseline'],
-            ['ArrowLeft', 'Baseline'],
+            ['End', 'Recovery'],
+            ['Home', 'Before'],
+            ['ArrowLeft', 'Before'],
           ]) {
             await phase.press(key)
             assert.ok((await phase.textContent()).includes(label))
@@ -686,11 +687,11 @@ await withWorkspace(4591, async ({ env, tmp }) => {
           )
           assert.match(
             await page.locator('.rule').nth(1).innerText(),
-            /Peer containment/,
+            /Login privacy/,
           )
           assert.match(
             await page.locator('.rule').last().innerText(),
-            /Draft preservation/,
+            /Typing protection/,
           )
           assert.ok(
             await page.locator('.rule .failed').evaluate((el) => {
@@ -718,14 +719,14 @@ await withWorkspace(4591, async ({ env, tmp }) => {
           await check(name)
         }
         await page.keyboard.press('Meta+k')
-        await page.locator('.palette input').fill('add repository')
+        await page.locator('.palette input').fill('new app')
         assert.equal(await page.locator('.palette [role=option]').count(), 1)
         await page.keyboard.press('Escape')
         await click('Add repository')
         await page.locator('.onboard input').fill('kanboard')
         await click('Inspect')
         await click('Run check')
-        await page.getByText(/5 \/ 5 ·/).waitFor()
+        await page.locator('.onboard .outcome').waitFor()
         await check('onboard')
         await click('Close')
         await click('Overview')
@@ -754,7 +755,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
         await page.evaluate(() => scrollTo(0, 0))
         await click('Ask')
         await page.waitForSelector(
-          'dialog[aria-label="Release assistant"] input:focus',
+          'dialog[aria-label="Questions"] input:focus',
         )
         await singleRing('.assistantDock input')
         assert.equal(await page.locator('.assistantDock:modal').count(), 0)
@@ -781,7 +782,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
           await page.selectOption('#theme', 'light', { force: true })
         }
         await page
-          .getByRole('button', { name: /^Review previous release/ })
+          .getByRole('button', { name: /^Go back to the last version/ })
           .click()
         await page.waitForSelector('.drawer .proposal')
         await check('assistant-agui', true)
@@ -792,7 +793,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
         assert.equal(requests, 0)
         await click('New')
         await page
-          .getByRole('button', { name: /^Export recommended fixes/ })
+          .getByRole('button', { name: /^Download the recommended fixes/ })
           .click()
         await page.waitForSelector('.drawer .proposal')
         assert.equal(requests, 0)
@@ -800,7 +801,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
         await click('Download')
         assert.equal((await download).suggestedFilename(), 'remediation.zip')
         assert.equal(await (await download).failure(), null)
-        await click('Close release assistant')
+        await click('Close questions')
         // Inspect the approved POST without switching the active release.
         const rollback = '**/api/releases/rollback'
         await page.route(rollback, (r) => r.fulfill({ json: state }), {
@@ -827,7 +828,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
       })) {
         await page
           .locator('nav[aria-label="Application"]')
-          .getByRole('button', { name: tab, exact: true })
+          .getByRole('button', { name: say(tab), exact: true })
           .click()
         await page.waitForSelector(selector)
         const name = prefix + '-' + tab.toLowerCase()
@@ -859,7 +860,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
             await page.setViewportSize({ width: 390, height: 844 })
             assert.deepEqual(
               await page.locator('thead th:visible').allTextContents(),
-              ['Workflow', 'Ceiling', 'Policy'],
+              ['Job', 'AI limit', 'Switch'],
             )
             assert.deepEqual(
               await page
@@ -952,7 +953,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
           await page.reload()
           await page
             .getByText(
-              status === 200 ? /No agent trials/ : /Results unavailable/,
+              status === 200 ? /No trial runs in the last 30 days/ : /Results unavailable/,
             )
             .waitFor()
           assert.equal(await page.locator('.verifiedLabel').count(), 0)

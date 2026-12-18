@@ -1,6 +1,6 @@
 # Website evidence
 
-An operations lead needs a decision before approving an agent pilot. Which workflows have evidence, and which must stay with people? Pilot review compares app-specific conversion patches with synthetic task results. It lists tested reads, separates drafts and manual work, and exports a shortlist tied to each patch. A changed patch without corresponding evidence stops the build. This checks consistency, not authenticity. Review labels and release titles before sharing. Use only synthetic releases.
+An operations lead needs a decision before approving an agent pilot. Which workflows have evidence, and which must stay with people? Pilot review compares app-specific conversion patches with test task results. It lists tested reads, separates drafts and manual work, and exports a shortlist tied to each patch. A changed patch without corresponding evidence stops the build. This checks consistency, not authenticity. Review labels and release titles before sharing. Use only test releases.
 
 ## Reproduction
 

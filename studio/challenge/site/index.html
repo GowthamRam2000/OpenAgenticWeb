@@ -35,7 +35,7 @@
       name="description"
       content="Review verified tasks, payload reduction and access controls for three converted websites."
     />
-    <meta property="og:title" content="Application evidence" />
+    <meta property="og:title" content="Is AI ready for your apps?" />
     <meta
       property="og:description"
       content="Compare Kanboard, Datasette and RetailCheck trials."
@@ -53,7 +53,7 @@
         "operatingSystem": "Web"
       }
     </script>
-    <title>Application evidence · OpenAgenticWeb</title>
+    <title>Is AI ready for your apps? · OpenAgenticWeb</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -62,7 +62,7 @@
  <div id="workspace" inert>
     <template id="empty-charter"
       ><p class="empty">
-        <!-- emptyCharterSeal --><svg xmlns="http://www.w3.org/2000/svg" width="44" height="48" viewBox="0 0 44 48" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M26 41H6V4h20l10 10v7M26 4v10h10M12 18h17M12 23h11M12 28h7"/><g stroke="var(--action,currentColor)"><circle cx="32" cy="32" r="9"/><path d="M39 32L34 32M38.06 35.5L36.33 34.5M35.5 38.06L34.5 36.33M32 39L32 37M28.5 38.06L31 33.73M25.94 35.5L27.67 34.5M25 32L27 32M25.94 28.5L27.67 29.5M28.5 25.94L31 30.27M32 25L32 27M35.5 25.94L34.5 27.67M38.06 28.5L36.33 29.5M28 40l-1 6 5-2 5 2-1-6"/></g></svg><!-- /emptyCharterSeal -->No pilot charters issued yet
+        <!-- emptyCharterSeal --><svg xmlns="http://www.w3.org/2000/svg" width="44" height="48" viewBox="0 0 44 48" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M26 41H6V4h20l10 10v7M26 4v10h10M12 18h17M12 23h11M12 28h7"/><g stroke="var(--action,currentColor)"><circle cx="32" cy="32" r="9"/><path d="M39 32L34 32M38.06 35.5L36.33 34.5M35.5 38.06L34.5 36.33M32 39L32 37M28.5 38.06L31 33.73M25.94 35.5L27.67 34.5M25 32L27 32M25.94 28.5L27.67 29.5M28.5 25.94L31 30.27M32 25L32 27M35.5 25.94L34.5 27.67M38.06 28.5L36.33 29.5M28 40l-1 6 5-2 5 2-1-6"/></g></svg><!-- /emptyCharterSeal -->No pilots approved yet
       </p></template
     >
     <header>
@@ -81,10 +81,10 @@
           <circle cx="12" cy="12" r="2.4" fill="currentColor" />
           <circle cx="19" cy="5" r="2" fill="var(--positive)" /></svg
         >OpenAgenticWeb
-        <span>Synthetic trials</span>
+        <span>AI pilot evidence</span>
         <nav aria-label="Sections">
-          <a href="#topology">Topology</a><a href="#evidence">Evidence</a
-          ><a href="#protocols">Protocols</a><a href="#lab">Trust lab</a>
+          <a href="#evidence">Results</a><a href="#topology">Checkers</a
+          ><a href="#lab">Safety</a><a href="#protocols">Connections</a>
         </nav>
         <label class="theme"
           ><svg
@@ -113,8 +113,8 @@
     </header>
     <main>
       <div class="title">
-        <h1>Application evidence</h1>
-        <button id="issue">Issue charter</button
+        <h1>Is AI ready for your apps?</h1>
+        <button id="issue">Pilot approval</button
         ><button id="download">
           <svg
             viewBox="0 0 24 24"
@@ -128,98 +128,98 @@
             aria-hidden="true"
           >
             <path d="M3 4h18v5H3zM5 9v11h14V9M9 13h6" /></svg
-          >Export shortlist
+          >Shortlist
         </button>
       </div>
-      <dialog id="pilot-dialog" aria-label="Pilot charter">
-        <h2>Pilot charter</h2>
+      <dialog id="pilot-dialog" aria-label="Pilot approval">
+        <h2>Pilot approval</h2>
         <form id="charter-form">
-          <label for="application">Application</label
+          <label for="application">App</label
           ><select id="application"></select>
-          <label for="scope-select">Scope</label
+          <label for="scope-select">AI permission</label
           ><select id="scope-select">
-            <option value="read_only">Read only</option>
-            <option value="read_and_draft">Read and draft</option>
+            <option value="read_only">Reading</option>
+            <option value="read_and_draft">Reading and form filling</option>
           </select>
-          <p>Charters are permanent and public.</p>
+          <p>Approvals are permanent and anyone can see them.</p>
           <div class="controls">
             <button type="button" id="cancel">Cancel</button
-            ><button id="approve">Issue charter</button>
+            ><button id="approve">Approve</button>
           </div>
           <p role="alert" id="charter-error"></p>
         </form>
       </dialog>
       <section class="wide scene withArt" aria-labelledby="verdict">
         <div class="sceneText">
-          <span class="question">Which workflows can go into an agent pilot?</span>
+          <span class="question">Which jobs in these apps can AI help with?</span>
           <h2 id="verdict" class="verdict">
-            Agents can help with <em id="verdict-enabled">—</em> of
-            <span id="verdict-total">—</span> workflows.
+            AI can help with <em id="verdict-enabled">—</em> of
+            <span id="verdict-total">—</span> jobs.
             <span class="quiet" id="verdict-manual"></span>
           </h2>
           <p class="sceneNote">
-            Synthetic tasks on local test instances. Production results are
-            unmeasured.
+            Tried on test copies of the apps with test data. Real-world use is
+            not measured yet.
           </p>
           <ol class="beats">
           <li class="beat platform">
             <!-- beat-platform --><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 15h18M6 15V9h12v6M12 9V5"/></svg><!-- /beat-platform -->
             <div>
-              <span>What holds</span>
-              <p id="beat-holds">Loading verified tasks</p>
+              <span>Strength</span>
+              <p id="beat-holds">Loading trial runs</p>
             </div>
           </li>
           <li class="beat tilt">
             <!-- beat-tilt --><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.64 10.66L20.36 17.34M12 14v6M9 20h6M6.43 11.77v-5"/></svg><!-- /beat-tilt -->
             <div>
-              <span>What changed</span>
-              <p id="beat-changed">Four independent peers can check a release before you approve it. RUN_COUNT receipts returned in RUN_MS ms.</p>
+              <span>Change</span>
+              <p id="beat-changed">4 independent checkers can double-check the work before you approve. They sent back RUN_COUNT signed answers in RUN_MS ms.</p>
             </div>
           </li>
           <li class="beat resolution">
             <!-- beat-resolution --><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 15h18M12 15v5M9 20h6M8 9l3 3 5-6"/></svg><!-- /beat-resolution -->
             <div>
-              <span>Your move</span>
-              <p id="beat-move">Shortlist the verified reads, then issue a pilot charter.</p>
+              <span>Next step</span>
+              <p id="beat-move">A pilot with the reading-only jobs.</p>
             </div>
           </li>
           </ol>
         </div>
         <figure class="sceneArt stageMap">
-          <!-- stageMap --><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 648 334" role="img" aria-label="15 agent reads, 8 agent drafts, 5 people only"><path class="wedge" d="M224 300L46 300A274 274 0 0 1 172.08 69.36L268.17 219.19A96 96 0 0 0 224 300Z"/><text class="appName" x="0" y="151.94" text-anchor="start">Datasette</text><path class="wedge" d="M273.95 215.76L188.57 59.58A274 274 0 0 1 528.38 122.08L393.01 237.66A96 96 0 0 0 273.95 215.76Z"/><text class="appName" x="372.83" y="12.82" text-anchor="end">Kanboard</text><path class="wedge" d="M397.19 242.92L540.31 137.09A274 274 0 0 1 594 300L416 300A96 96 0 0 0 397.19 242.92Z"/><text class="appName" x="640" y="200.6" text-anchor="end">RetailCheck</text><g class="ring"><path d="M192 300A128 128 0 0 1 448 300"/></g><g class="ring"><path d="M130 300A190 190 0 0 1 510 300"/></g><g class="ring"><path d="M70 300A250 250 0 0 1 570 300"/></g><path class="apron" d="M242 300A78 78 0 0 1 398 300Z"/><text class="apronLabel" x="320" y="270" text-anchor="middle">Your applications</text><text class="apronSub" x="320" y="288" text-anchor="middle">closer = agent does more</text><circle class="seat read" style="--i:0" cx="193.56" cy="280.07" r="7.5"><title>Datasette · Database catalog review</title></circle><circle class="seat read" style="--i:1" cx="198.84" cy="258.73" r="7.5"><title>Datasette · Database table overview</title></circle><circle class="seat read" style="--i:2" cx="207.69" cy="238.6" r="7.5"><title>Datasette · Table record review</title></circle><circle class="seat read" style="--i:3" cx="219.85" cy="220.29" r="7.5"><title>Datasette · Table result summary</title></circle><circle class="seat read" style="--i:4" cx="234.97" cy="204.33" r="7.5"><title>Datasette · Record detail review</title></circle><circle class="seat draft" style="--i:5" cx="153.28" cy="208.86" r="7.5"><title>Datasette · Table filter draft</title></circle><circle class="seat manual" style="--i:6" cx="100.64" cy="180.09" r="7.5"><title>Datasette · Bulk table export</title></circle><circle class="seat read" style="--i:7" cx="277.01" cy="179.44" r="7.5"><title>Kanboard · Project overview totals</title></circle><circle class="seat read" style="--i:8" cx="298.63" cy="173.8" r="7.5"><title>Kanboard · Assignments by project</title></circle><circle class="seat read" style="--i:9" cx="320.91" cy="172" r="7.5"><title>Kanboard · Board task records</title></circle><circle class="seat read" style="--i:10" cx="343.16" cy="174.11" r="7.5"><title>Kanboard · Dashboard navigation destinations</title></circle><circle class="seat read" style="--i:11" cx="364.7" cy="180.06" r="7.5"><title>Kanboard · Task detail record</title></circle><circle class="seat read" style="--i:12" cx="384.88" cy="189.66" r="7.5"><title>Kanboard · Assigned task list</title></circle><circle class="seat read" style="--i:13" cx="403.08" cy="202.63" r="7.5"><title>Kanboard · Assigned subtask workload</title></circle><circle class="seat draft" style="--i:14" cx="264.91" cy="118.16" r="7.5"><title>Kanboard · Dashboard search draft</title></circle><circle class="seat draft" style="--i:15" cx="324.41" cy="110.05" r="7.5"><title>Kanboard · New task title draft</title></circle><circle class="seat draft" style="--i:16" cx="383.47" cy="120.92" r="7.5"><title>Kanboard · New team project name draft</title></circle><circle class="seat draft" style="--i:17" cx="436.2" cy="149.67" r="7.5"><title>Kanboard · New group name draft</title></circle><circle class="seat manual" style="--i:18" cx="365.23" cy="54.13" r="7.5"><title>Kanboard · Project membership and roles</title></circle><circle class="seat read" style="--i:19" cx="433.32" cy="240.47" r="7.5"><title>RetailCheck · Product catalog review</title></circle><circle class="seat read" style="--i:20" cx="441.57" cy="259.94" r="7.5"><title>RetailCheck · Checkout shortcut review</title></circle><circle class="seat read" style="--i:21" cx="446.5" cy="280.49" r="7.5"><title>RetailCheck · Bill totals review</title></circle><circle class="seat draft" style="--i:22" cx="486.83" cy="209.07" r="7.5"><title>RetailCheck · Product catalog search</title></circle><circle class="seat draft" style="--i:23" cx="500.45" cy="240.53" r="7.5"><title>RetailCheck · New product name preparation</title></circle><circle class="seat draft" style="--i:24" cx="508.2" cy="273.92" r="7.5"><title>RetailCheck · Checkout barcode preparation</title></circle><circle class="seat manual" style="--i:25" cx="538.6" cy="178.7" r="7.5"><title>RetailCheck · Bill issuance</title></circle><circle class="seat manual" style="--i:26" cx="557.44" cy="221.75" r="7.5"><title>RetailCheck · Catalog product removal</title></circle><circle class="seat manual" style="--i:27" cx="567.89" cy="267.56" r="7.5"><title>RetailCheck · Date-range sales review</title></circle></svg><!-- /stageMap -->
+          <!-- stageMap --><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 648 334" role="img" aria-label="15 reading, 8 form filling, 5 people only"><path class="wedge" d="M224 300L46 300A274 274 0 0 1 172.08 69.36L268.17 219.19A96 96 0 0 0 224 300Z"/><text class="appName" x="0" y="151.94" text-anchor="start">Datasette</text><path class="wedge" d="M273.95 215.76L188.57 59.58A274 274 0 0 1 528.38 122.08L393.01 237.66A96 96 0 0 0 273.95 215.76Z"/><text class="appName" x="372.83" y="12.82" text-anchor="end">Kanboard</text><path class="wedge" d="M397.19 242.92L540.31 137.09A274 274 0 0 1 594 300L416 300A96 96 0 0 0 397.19 242.92Z"/><text class="appName" x="640" y="200.6" text-anchor="end">RetailCheck</text><g class="ring"><path d="M192 300A128 128 0 0 1 448 300"/></g><g class="ring"><path d="M130 300A190 190 0 0 1 510 300"/></g><g class="ring"><path d="M70 300A250 250 0 0 1 570 300"/></g><path class="apron" d="M242 300A78 78 0 0 1 398 300Z"/><text class="apronLabel" x="320" y="270" text-anchor="middle">Your apps</text><text class="apronSub" x="320" y="288" text-anchor="middle">closer in = more AI help</text><circle class="seat read" style="--i:0" cx="193.56" cy="280.07" r="7.5"><title>Datasette · Database catalog review</title></circle><circle class="seat read" style="--i:1" cx="198.84" cy="258.73" r="7.5"><title>Datasette · Database table overview</title></circle><circle class="seat read" style="--i:2" cx="207.69" cy="238.6" r="7.5"><title>Datasette · Table record review</title></circle><circle class="seat read" style="--i:3" cx="219.85" cy="220.29" r="7.5"><title>Datasette · Table result summary</title></circle><circle class="seat read" style="--i:4" cx="234.97" cy="204.33" r="7.5"><title>Datasette · Record detail review</title></circle><circle class="seat draft" style="--i:5" cx="153.28" cy="208.86" r="7.5"><title>Datasette · Table filter draft</title></circle><circle class="seat manual" style="--i:6" cx="100.64" cy="180.09" r="7.5"><title>Datasette · Bulk table export</title></circle><circle class="seat read" style="--i:7" cx="277.01" cy="179.44" r="7.5"><title>Kanboard · Project overview totals</title></circle><circle class="seat read" style="--i:8" cx="298.63" cy="173.8" r="7.5"><title>Kanboard · Assignments by project</title></circle><circle class="seat read" style="--i:9" cx="320.91" cy="172" r="7.5"><title>Kanboard · Board task records</title></circle><circle class="seat read" style="--i:10" cx="343.16" cy="174.11" r="7.5"><title>Kanboard · Dashboard navigation destinations</title></circle><circle class="seat read" style="--i:11" cx="364.7" cy="180.06" r="7.5"><title>Kanboard · Task detail record</title></circle><circle class="seat read" style="--i:12" cx="384.88" cy="189.66" r="7.5"><title>Kanboard · Assigned task list</title></circle><circle class="seat read" style="--i:13" cx="403.08" cy="202.63" r="7.5"><title>Kanboard · Assigned subtask workload</title></circle><circle class="seat draft" style="--i:14" cx="264.91" cy="118.16" r="7.5"><title>Kanboard · Dashboard search draft</title></circle><circle class="seat draft" style="--i:15" cx="324.41" cy="110.05" r="7.5"><title>Kanboard · New task title draft</title></circle><circle class="seat draft" style="--i:16" cx="383.47" cy="120.92" r="7.5"><title>Kanboard · New team project name draft</title></circle><circle class="seat draft" style="--i:17" cx="436.2" cy="149.67" r="7.5"><title>Kanboard · New group name draft</title></circle><circle class="seat manual" style="--i:18" cx="365.23" cy="54.13" r="7.5"><title>Kanboard · Project membership and roles</title></circle><circle class="seat read" style="--i:19" cx="433.32" cy="240.47" r="7.5"><title>RetailCheck · Product catalog review</title></circle><circle class="seat read" style="--i:20" cx="441.57" cy="259.94" r="7.5"><title>RetailCheck · Checkout shortcut review</title></circle><circle class="seat read" style="--i:21" cx="446.5" cy="280.49" r="7.5"><title>RetailCheck · Bill totals review</title></circle><circle class="seat draft" style="--i:22" cx="486.83" cy="209.07" r="7.5"><title>RetailCheck · Product catalog search</title></circle><circle class="seat draft" style="--i:23" cx="500.45" cy="240.53" r="7.5"><title>RetailCheck · New product name preparation</title></circle><circle class="seat draft" style="--i:24" cx="508.2" cy="273.92" r="7.5"><title>RetailCheck · Checkout barcode preparation</title></circle><circle class="seat manual" style="--i:25" cx="538.6" cy="178.7" r="7.5"><title>RetailCheck · Bill issuance</title></circle><circle class="seat manual" style="--i:26" cx="557.44" cy="221.75" r="7.5"><title>RetailCheck · Catalog product removal</title></circle><circle class="seat manual" style="--i:27" cx="567.89" cy="267.56" r="7.5"><title>RetailCheck · Date-range sales review</title></circle></svg><!-- /stageMap -->
           <figcaption class="seatFocus">
-            Green dots: agent reads. Amber: agent drafts, a person submits.
-            Hollow: people only.
+            Each dot is one job. Green: reading. Amber: form filling, with a
+            person's submit. Hollow: people only.
           </figcaption>
         </figure>
       </section>
       <section class="wide" id="metrics">
-        <div>Workflows<strong id="coverage"></strong></div>
-        <div>Verified<strong id="verified"></strong></div>
-        <div>Data reduction<strong>PAYLOAD_CUT%</strong></div>
-        <div>Recovery time<strong>DRIFT_TIME s</strong></div>
-        <div>Site readiness<strong id="site-score">—</strong></div>
+        <div>AI-assisted jobs<strong id="coverage"></strong></div>
+        <div>Successful trial runs<strong id="verified"></strong></div>
+        <div>Reading reduction<strong>PAYLOAD_CUT%</strong></div>
+        <div>Repair time<strong>DRIFT_TIME s</strong></div>
+        <div>Page AI score<strong id="site-score">—</strong></div>
       </section>
       <section id="lab" class="wide">
         <div class="toolbar">
-          <h2 id="topology">Topology</h2>
+          <h2 id="topology">Checkers</h2>
           <small
             id="simulation"
             role="status"
             data-ms="RUN_MS"
             data-count="RUN_COUNT"
-            >RUN_MS ms parallel</small
-          ><button id="play">Play run</button
-          ><span id="consent">Per-origin consent</span
-          ><button id="reject">Test guards</button>
+            >RUN_MS ms all at once</small
+          ><button id="play">Run replay</button
+          ><span id="consent">Per-site permission</span
+          ><button id="reject">Trick test</button>
         </div>
         <div class="network">
           <div id="graph"></div>
           <div class="trust">
-            <h2>Trust lab</h2>
+            <h2>Safety</h2>
             <p id="node" aria-live="polite"></p>
             <details>
-              <summary>Network permissions</summary>
+              <summary>Advanced: visibility</summary>
               <p id="destination"></p>
               <p>Review IDs stay private unless shared.</p>
               <label for="review">Review ID</label
@@ -229,7 +229,7 @@
               /><label for="share">ID sharing</label
               ><button id="verify">Verify digest</button>
             </details>
-            <h2>Issued charters</h2>
+            <h2>Approved pilots</h2>
             <div id="receipts" aria-live="polite"></div>
           </div>
         </div>
@@ -244,19 +244,19 @@
       </section>
       <section id="evidence">
         <div class="toolbar">
-          <h2>Evidence</h2>
+          <h2>Results by app</h2>
           <button id="all" aria-pressed="true">All</button
-          ><button id="filter" aria-pressed="false">Candidates</button>
+          ><button id="filter" aria-pressed="false">Ready for pilot</button>
         </div>
-        <table class="comparison" aria-label="Release comparison">
+        <table class="comparison" aria-label="Results by app">
           <thead>
             <tr>
-              <th class="col-text">Application</th>
-              <th class="col-num">Coverage</th>
-              <th class="col-num">Verified tasks</th>
-              <th class="col-num">Data reduction</th>
-              <th class="col-badge">Readiness</th>
-              <th class="col-text">Governance</th>
+              <th class="col-text">App</th>
+              <th class="col-num">AI-assisted jobs</th>
+              <th class="col-num">Successful trial runs</th>
+              <th class="col-num">Reading reduction</th>
+              <th class="col-badge">AI search score</th>
+              <th class="col-text">Safety</th>
             </tr>
           </thead>
           <tbody id="summary"></tbody>
@@ -274,15 +274,15 @@
           aria-label="Protocol discovery"
         ></pre>
         <div class="toolbar">
-          <h2 id="workflow-heading">Workflow evidence</h2>
+          <h2 id="workflow-heading">All jobs</h2>
         </div>
         <table class="workflow-evidence" aria-labelledby="workflow-heading">
           <thead>
             <tr>
-              <th class="col-text">Workflow</th>
-              <th class="col-text">Access</th>
-              <th class="col-num">Verified tasks</th>
-              <th class="col-badge">Eligibility</th>
+              <th class="col-text">Job</th>
+              <th class="col-text">AI permission</th>
+              <th class="col-num">Successful trial runs</th>
+              <th class="col-badge">Pilot status</th>
             </tr>
           </thead>
           <tbody id="workflows"></tbody>
@@ -302,8 +302,8 @@
             <button data-agent-check="send" id="ns-send" disabled>Ask</button>
           </form>
           <details id="scenario">
-            <summary>Pilot scenario</summary>
-            <p>Synthetic data. Browser time only. Excludes review and model processing.</p><details><summary>Method</summary>Time difference × task count × hourly rate. Token estimates use four bytes per token and one average enabled workflow per task.</details><form id="estimate">
+            <summary>Example pilot</summary>
+            <p>Test data. Browser time only. Excludes review and model processing.</p><details><summary>Method</summary>Time difference × task count × hourly rate. Token estimates use four bytes per token and one average enabled workflow per task.</details><form id="estimate">
               <label for="volume">Tasks per month</label
               ><input type="number" id="volume" min="1" max="10000000" required />
               <label for="rate">Hourly rate ($)</label
@@ -325,12 +325,12 @@
             aria-label="Results"
             aria-live="polite"
           ></div>
-          <h2>Pilot candidates</h2>
+          <h2>Pilot shortlist</h2>
           <dl id="scope"></dl>
-          <p>Only consistently verified reads qualify.</p>
+          <p>Only jobs where the AI reads, and every trial run worked, can join.</p>
         </section>
         <section class="protocolSummary">
-          <h2>Open Protocols &amp; Discovery</h2>
+          <h2>AI connections</h2>
           <a href="/agent-manifest.json">WWAW <code>/agent-manifest.json</code></a>
           <a href="/mcp">MCP <code>/mcp</code></a>
           <a href="/a2a">A2A <code>/a2a</code></a>

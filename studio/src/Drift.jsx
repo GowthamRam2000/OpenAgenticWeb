@@ -63,51 +63,51 @@ export default function Drift({ replay }) {
     <div className="portfolio">
       <Scene
         id="driftVerdict"
-        question="What happens when the application changes under an agent?"
+        question="What happens when an app's page changes?"
         verdict={
           <>
-            A page change broke one read.{' '}
-            <em>Recovered in {d.mttrSeconds.toFixed(2)} s.</em>
+            A page change broke one job.{' '}
+            <em>It was fixed in {d.mttrSeconds.toFixed(2)} s.</em>
           </>
         }
         note={
           <>
-            {d.app} renamed <code>section.bill-summary</code> to{' '}
-            <code>section.checkout-totals</code>. One local run, observed
-            recovery time.
+            {d.app} renamed one part of its checkout page. Measured once, on a
+            test copy of the app.
           </>
         }
         beats={[
           {
             kind: 'platform',
             text:
+              'Before the change, ' +
               d.baselinePassed +
-              '/' +
+              ' of ' +
               tools +
-              ' agent tools passed on the original page.',
+              ' jobs worked.',
           },
           {
             kind: 'tilt',
             text:
-              'After the change, the bill summary read was declined: ' +
+              'After the change, the AI refused the broken job instead of guessing. ' +
               d.stages.broken.passed +
-              '/' +
+              ' of ' +
               toolCount(d.stages.broken) +
-              ' passed. The agent refused instead of guessing.',
+              ' still worked.',
           },
           {
             kind: 'resolution',
             text:
-              'Codex wrote the fix in ' +
+              'The AI wrote a fix in ' +
               d.repairSeconds.toFixed(2) +
-              ' s and ' +
+              ' s, and ' +
               d.repairedPassed +
-              '/' +
+              ' of ' +
               toolCount(d.stages.repaired) +
-              ' passed again. ' +
+              ' work again. ' +
               (d.unchangedState
-                ? 'Records unchanged. Replay the check before you approve.'
-                : 'Check record changes before you approve.'),
+                ? 'The test data did not change. Run the test again before you approve the fix.'
+                : 'Check the test data before you approve the fix.'),
           },
         ]}
       />
@@ -127,18 +127,20 @@ export default function Drift({ replay }) {
             setPlaying(true)
           }}
         >
-          {playing ? 'Stop replay' : reduced ? 'Next change' : 'Replay changes'}
+          {playing ? 'Stop' : reduced ? 'Next step' : 'Replay'}
         </button>
         <span role="status" className={stage === 3 ? 'pill' : ''}>
           {
             [
-              'Baseline · ' + d.baselinePassed + '/' + tools,
-              'section.bill-summary to section.checkout-totals',
-              'One selector repaired',
+              'Before · ' + d.baselinePassed + ' of ' + tools + ' work',
+              'Page change',
+              'AI fix',
               d.repairedPassed +
-                '/6 Verified · ' +
+                ' of ' +
+                tools +
+                ' work again · fixed in ' +
                 d.mttrSeconds.toFixed(2) +
-                ' s total recovery',
+                ' s',
             ][stage]
           }
         </span>
@@ -164,21 +166,21 @@ export default function Drift({ replay }) {
         }}
       >
         {[
-          ['Baseline', d.baselinePassed + '/' + tools, 'WebMCP'],
+          ['Before', d.baselinePassed + '/' + tools, 'All jobs work'],
           [
             'Break',
             d.stages.broken.passed + '/' + toolCount(d.stages.broken),
             (d.detectMs / 1000).toFixed(2) + ' s',
           ],
           [
-            'Repair',
+            'AI fix',
             d.repairSeconds.toFixed(2) + ' s',
             '$' + d.costUsd.toFixed(2),
           ],
           [
-            'Verified',
+            'Recovery',
             d.repairedPassed + '/' + toolCount(d.stages.repaired),
-            d.mttrSeconds.toFixed(2) + ' s total recovery',
+            d.mttrSeconds.toFixed(2) + ' s in all',
           ],
         ].map(([k, v, desc], index) => (
           <div key={k}>
@@ -198,8 +200,8 @@ export default function Drift({ replay }) {
       </section>
       <section className="split diffs">
         {[
-          ['Upstream change', d.upstreamDiff],
-          ['Selector repair', d.repairDiff],
+          ['App change', d.upstreamDiff],
+          ['AI fix', d.repairDiff],
         ].map(([title, diff], index) => (
           <div key={title} className={stage === index + 1 ? 'spotlight' : ''}>
             <h2>{title}</h2>
@@ -224,7 +226,7 @@ export default function Drift({ replay }) {
         ))}
       </section>
       <details className="patchReview">
-        <summary>Patch provenance</summary>
+        <summary>Technical details</summary>
         <Provenance label="Original patch" digest={d.originalPatchSha256} />
         <Provenance label="Repaired patch" digest={d.repairedPatchSha256} />
       </details>

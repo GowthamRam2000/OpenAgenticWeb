@@ -4,7 +4,7 @@
 
 ## Release and cost reconciliation
 
-[Verified releases](../studio/releases) show 23/28 workflows. The [pinned baseline](../studio/reports/baseline-checksums.json) is 7/19 across Kanboard (4/12 → 11/12) and Datasette (3/7 → 6/7). RetailCheck has 6/9 and no baseline. Real Azure synthetic tasks verified 23/23 at $0.0024 per verified task. Cumulative ledger spend was $1.342158 ($1.34 rounded). [Submission tests](../studio/tests/submission.test.mjs) read the private SQLite ledger in read-only mode, sum raw HTML and catalog-plus-response bytes (91.0% fleet reduction, Kanboard 13.4×) and add scenario steps (23 → 15). Local [AgentsReady evidence](../studio/reports/sprint5.md) records 100/100 and §6 tests 7/7.
+[Verified releases](../studio/releases) show 23/28 workflows. The [pinned baseline](../studio/reports/baseline-checksums.json) is 7/19 across Kanboard (4/12 → 11/12) and Datasette (3/7 → 6/7). RetailCheck has 6/9 and no baseline. Real Azure test tasks verified 23/23 at $0.0024 per verified task. Cumulative ledger spend was $1.342158 ($1.34 rounded). [Submission tests](../studio/tests/submission.test.mjs) read the private SQLite ledger in read-only mode, sum raw HTML and catalog-plus-response bytes (91.0% fleet reduction, Kanboard 13.4×) and add scenario steps (23 → 15). Local [AgentsReady evidence](../studio/reports/sprint5.md) records 100/100 and §6 tests 7/7.
 
 ## Phase 2 evidence
 

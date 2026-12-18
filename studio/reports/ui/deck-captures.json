@@ -1,33 +1,33 @@
 {
-  "html": "f1d8b0fd0acd55411583b6b190243c819c32433477bb23ce103b54b40b5e7441",
+  "html": "3bf36d5f1ecc904909ad99e727e248c2a9d29d6f7a1a8aa4c091ca0054cc85a6",
   "slides": [
     {
       "number": 1,
       "title": "OpenAgenticWeb",
       "image": null,
       "source": null,
-      "capture": "d56fdd27ef1ed91ad3db3edba58c6c2834740794e706a749ccae89770c680db6"
+      "capture": "33ffa1c7b32cc87a2ad9cfd33076b4d190748f05b74e499dd28508be34f637aa"
     },
     {
       "number": 4,
       "title": "One renamed element broke the bill summary",
       "image": "drift",
-      "source": "bb97f7ee33174b096e10720698027210f44b58874813a6a7e8656bbba5192ae4",
-      "capture": "0afe759c026c89281ec658616d798100bf89e9526675b4085b28897a14485e0b"
+      "source": "a112fc2ea84c4fe3c5f1f82a5782a304a78b32be38aec6e438270f76659cae66",
+      "capture": "d9c918b717350e17293689af67a62c95083fe41172773fe88776b3e5bc757197"
     },
     {
       "number": 5,
       "title": "What if a record tells the agent to write a draft?",
       "image": "security",
-      "source": "56b25b48d198efff2df0dff612f15d4199957d86f9cf6a4851cc1c9c42260ac2",
-      "capture": "9049cf98dd0fede5cc5545b0861842752e05fdfd6bfe411f9cd027b108694167"
+      "source": "08af73125ab234e38e70cf7a37355fd80802b2dc98ea7ea740bf9c3235d4d1ad",
+      "capture": "29da8923e7a5bf6992b86fc8bc1263f438bd1c6e5f124066a5f7b1ba5491b33f"
     },
     {
       "number": 8,
       "title": "Four peers checked the same release",
       "image": "federation",
-      "source": "4b28978075b627b97cd51a78ab67d1f6e5c3b5aa96c6f932ce653472f2abd121",
-      "capture": "0361a859cf8a3ef24ebccf3120b68884289012b9c123c0da2c16f35bb5cbe47b"
+      "source": "55cb4cfbe06e742f383999ab79cd22c9a2c45440ede8638af2fd881491b77713",
+      "capture": "a8ceebf091f389c390bd9c191e3e98419730c7f089df1cd15cdc64e7933b748b"
     }
   ]
 }

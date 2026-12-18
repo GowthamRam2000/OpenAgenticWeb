@@ -1,6 +1,6 @@
 # Overnight build, 16–17 December 2026
 
-The user authorized eight hours, ending at 05:52 IST on Dec 17. Heartbeat 2fdef921-7ad1-4f00-b44c-b7789d0ecbc5 should pause by then. The cumulative extra billable ceiling is USD 10. Additional provider spend since authorization is USD 0. No reliable price or billing limit is configured. Use local code, real browsers and isolated synthetic fixtures. Do not incur new provider costs unless every call is subject to an enforceable aggregate bound using verified rates. Do not infer costs from token counts. Avoid production writes and external publishing.
+The user authorized eight hours, ending at 05:52 IST on Dec 17. Heartbeat 2fdef921-7ad1-4f00-b44c-b7789d0ecbc5 should pause by then. The cumulative extra billable ceiling is USD 10. Additional provider spend since authorization is USD 0. No reliable price or billing limit is configured. Use local code, real browsers and isolated test fixtures. Do not incur new provider costs unless every call is subject to an enforceable aggregate bound using verified rates. Do not infer costs from token counts. Avoid production writes and external publishing.
 
 ## State at handoff
 

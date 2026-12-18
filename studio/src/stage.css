@@ -497,3 +497,97 @@ td.col-num {
 .embeddedScene .beats > .beat {
   margin-block: 0;
 }
+
+/* Add-an-app dialog: numbered steps, plain facts, and a clear ending. */
+.onboardDialog {
+  width: min(520px, 92vw);
+}
+.onboardDialog .lede {
+  color: var(--secondary-foreground);
+  margin: 4px 0 14px;
+}
+.wizard {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  counter-reset: none;
+}
+.wizard li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8667rem;
+  color: var(--muted-foreground);
+  padding: 8px 0 0;
+  border-top: 3px solid var(--line);
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.wizard li b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.75rem;
+}
+.wizard li.now {
+  color: var(--ink);
+  font-weight: 600;
+  border-top-color: var(--spot);
+}
+.wizard li.now b {
+  border-color: var(--spot);
+  color: var(--spot-ink);
+}
+.wizard li.done {
+  color: var(--success);
+  border-top-color: var(--positive);
+}
+.wizard li.done b {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--surface);
+}
+.onboard .facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.onboard .facts dt {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.onboard .facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.onboard .progress {
+  margin-top: 12px;
+  color: var(--secondary-foreground);
+}
+.onboard .outcome {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--control-r);
+  border-left: 3px solid var(--positive);
+  background: var(--success-fill);
+}
+.onboard .outcome.waiting {
+  border-left-color: var(--spot);
+  background: var(--spot-tint);
+}
+.onboard .outcome p {
+  margin: 4px 0 0;
+  color: var(--secondary-foreground);
+}
+.onboard .actions {
+  margin-top: 16px;
+}

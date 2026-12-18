@@ -8,7 +8,7 @@ const dir = mkdtempSync(tmpdir() + '/admin-')
 process.env.OAW_ADMIN_SETTINGS = dir + '/settings'
 process.env.OAW_BUDGET_DB = dir + '/budget'
 delete process.env.OAW_BUDGET_CAP_USD
-process.env.PILOT_AZURE_KEY = 'synthetic-secret-key'
+process.env.PILOT_AZURE_KEY = 'placeholder-secret-key'
 const { initAdmin, handleAdmin, passwordPath, getSettings } =
   await import('../server/admin.mjs')
 const { reserve, settle } = await import('../server/budget.mjs')
@@ -43,7 +43,7 @@ async function api(route, patch, status = 200, from = origin) {
     password,
     authorization,
     process.env.PILOT_AZURE_KEY,
-    'synthetic-bearer',
+    'placeholder-bearer',
   ])
     assert(!text.includes(secret))
   return route.startsWith('/api/') ? JSON.parse(text) : text
@@ -72,7 +72,7 @@ test('Settings persist, reject invalid changes and keep live inference off by de
     { activeDeployment: 'invalid' },
     { deployments: ['invalid'] },
     { liveInferenceEnabled: 'yes' },
-    { key: 'synthetic-secret-key' },
+    { key: 'placeholder-secret-key' },
   ])
     await api(settings, patch, 400)
   await api(settings, { budgetCapUsd: 2 }, 403, 'https://example.invalid')
@@ -89,7 +89,7 @@ test('Live ledger returns counts and costs without private metadata', async () =
     deployment: 'oaw-sol',
     estimatedInputTokens: 1000000,
     maxOutputTokens: 0,
-    meta: { token: 'synthetic-bearer' },
+    meta: { token: 'placeholder-bearer' },
   })
   assert.equal((await api(budget)).reservedUsd, 3)
   settle(id, { inputTokens: 1000000, outputTokens: 0 })

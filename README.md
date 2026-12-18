@@ -22,34 +22,50 @@ Agents only ever read or draft. People keep every submit, delete and permission 
 
 ## How the interface tells the story
 
-Every screen is built like a short scene, borrowing from Keith Johnstone's *Impro*:
+Every screen is built like a short scene, borrowing from Keith Johnstone's *Impro*. The words are plain enough for someone who has never heard of an AI agent:
 
-1. **The question.** A small eyebrow names what the screen answers, e.g. *Which workflows can go into an agent pilot?*
-2. **The answer.** One plain sentence, e.g. *Agents can help with 23 of 28 workflows. 5 stay with people.*
+1. **The question.** A small eyebrow names what the screen answers, e.g. *Which jobs in your apps can AI help with?*
+2. **The answer.** One plain sentence, e.g. *AI can help with 23 of 28 jobs. 5 stay with people.*
 3. **Three beats.**
-   - **What holds** is the platform: the routine that stayed true.
-   - **What changed** is the tilt: the one thing that moved.
-   - **Your move** is the resolution: the decision left to the reviewer.
+   - **Strength** is the platform: the routine that stayed true.
+   - **Change** is the tilt: the one thing that moved.
+   - **Next step** is the resolution: the decision left to you.
 
-The reviewer always holds the high status. Agents offer, and people approve.
+You always hold the high status. The AI offers, and people approve.
 
-The **seating chart** shows the whole fleet at a glance:
-- Each dot is one workflow.
-- Each wedge is one application.
-- The rings are trust levels: closer to the centre means the agent does more.
+Pages and buttons are named with nouns; each page answers one question:
+
+| Page | Question it answers |
+| --- | --- |
+| Summary | Which jobs in your apps can AI help with? |
+| Second opinions | Can someone else double-check the work? |
+| Page changes | What happens when an app's page changes? |
+| Safety tests | Can a sneaky web page trick the AI? |
+| AI connections | How do I plug in my own AI tools? |
+| Decision (per app) | Can this app join the AI pilot? |
+| AI permissions | What may the AI do in this app? |
+| Tests | Does the new version work like the original? |
+| Trial runs | Did the AI actually get the jobs done? |
+| AI search score | Can AI find and understand this app? |
+| Code changes | What did we change in the code? |
+
+The **seating chart** shows every app at a glance:
+- Each dot is one job.
+- Each wedge is one app.
+- The rings show how much the AI may do: closer in means more AI help.
 
 | Mark | Meaning | Colour |
 | --- | --- | --- |
-| Filled dot, inner ring | **Agent reads** what is already on screen | Green |
-| Filled dot, middle ring | **Agent drafts** a field; a person submits | Amber |
-| Hollow dashed dot, outer ring | **People only**; no agent tool | Grey |
+| Filled dot, inner ring | **Reading**: answers from what is already on screen | Green |
+| Filled dot, middle ring | **Form filling**: a person checks it and presses submit | Amber |
+| Hollow dashed dot, outer ring | **People only**: no AI involvement | Grey |
 
 Green and amber mean the same thing on every chip, bar and number in the product. See [DESIGN.md](DESIGN.md) for the palette, control scale and story rules.
 
 | Release review | Flagship evidence |
 | --- | --- |
 | ![Release screen](studio/reports/ui/kanboard-release-dark.png) | ![Flagship site](studio/reports/ui/flagship-dark.png) |
-| **Drift recovery** | **Federation** |
+| **Page changes** | **Second opinions** |
 | ![Drift recovery](studio/reports/ui/drift-dark.png) | ![Federation](studio/reports/ui/federation-dark.png) |
 
 Short motion clips of the Studio, the Flagship run and the review assistant are in [studio/reports/clips](studio/reports/clips).
@@ -62,13 +78,13 @@ Short motion clips of the Studio, the Flagship run and the review assistant are 
 | [Kanboard](studio/releases/kanboard/state.json) (PHP) | 4/12 → 11/12 |
 | [Datasette](studio/releases/datasette-f6311732-3001/state.json) (Python) | 3/7 → 6/7 |
 | [RetailCheck](studio/releases/retail-checkout-system-9f3ab916-4203/state.json) (Node.js) | 6/9 with no baseline |
-| Real Azure trials | 23/23 synthetic tasks verified at $0.0024 per verified task |
+| Real Azure trials | 23/23 test tasks verified at $0.0024 per verified task |
 | Fleet payload | 91.0% fewer bytes comparing raw HTML with WebMCP catalogs plus responses. Kanboard ratio 13.4×. |
 | Combined scenario steps | 23 → 15 from manual to agent execution |
 | Cumulative Azure ledger | $1.342158 ($1.34 rounded) across runs, including work outside these trials |
 | Local flagship | AgentsReady 100/100 · §6 tests 7/7 · Stage 1 conformance [scripted PASS](studio/reports/final-conformance-scripted.txt) and [live PASS](studio/reports/final-conformance-live.txt) |
 
-The checks use synthetic records. Workflow coverage counts reads and drafts. Trial success counts only attempted tasks. Production savings are unmeasured. The live conformance result used a governed router on loopback. **S2 remains open** until the site is published over public HTTPS and revalidated.
+The checks use test records. Workflow coverage counts reads and drafts. Trial success counts only attempted tasks. Production savings are unmeasured. The live conformance result used a governed router on loopback. **S2 remains open** until the site is published over public HTTPS and revalidated.
 
 Five open protocols connect the review process:
 - **MCP** exposes tools.
@@ -111,7 +127,7 @@ cd studio && npm ci && npm run build && npm start
 
 Open <http://127.0.0.1:4512/>. Press <kbd>⌘K</kbd> to jump between screens, and use **Ask** to open the review assistant.
 
-> **New conversion** and live inference send source context to Azure and **incur charges**. Everything else runs locally on synthetic data.
+> **New conversion** and live inference send source context to Azure and **incur charges**. Everything else runs locally on test data.
 
 The disposable Kanboard preview uses its upstream initial admin account, `admin` / `admin`. Use local test data only.
 
@@ -136,7 +152,7 @@ cd studio && npm ci && mkdir -p runs && npm run build
 )
 ```
 
-Open <http://127.0.0.1:4514/>. Select **Candidates**, press **Play run** to watch the peers verify, then inspect the **Trust lab** before approving.
+Open <http://127.0.0.1:4514/>. Select **Ready for pilot**, then **Run replay** for the independent checkers, **Trick test** for the safety check, and **Pilot approval** for the decision.
 
 ## Tests
 

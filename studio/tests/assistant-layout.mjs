@@ -1,3 +1,4 @@
+import { say } from '../src/labels.js'
 import { withWorkspace } from './workspace.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -16,9 +17,9 @@ await withWorkspace(4791, async ({ env }) => {
     await page.locator('.version').first().waitFor()
     await page.locator('.ask').click()
     await page.locator('.reviewRows').waitFor()
-    await page.getByText('No previous release').waitFor()
+    await page.getByText('No earlier version').waitFor()
     for (const view of ['Workflows', 'Outcomes', 'Changes', 'Release']) {
-      await page.locator('nav button', { hasText: view }).click()
+      await page.locator('nav button', { hasText: say(view) }).click()
       await page.waitForTimeout(300)
       const metrics = await page.evaluate(() => {
         const pane = document.querySelector('.desk')
@@ -35,7 +36,7 @@ await withWorkspace(4791, async ({ env }) => {
     await question.fill('Manual boundaries')
     await question.press('Enter')
     await page
-      .locator('.conversation article p', { hasText: 'Manual workflows' })
+      .locator('.conversation article p', { hasText: 'Jobs only people do' })
       .waitFor()
     await page.getByRole('button', { name: 'New', exact: true }).click()
     await page.locator('.reviewRows').waitFor()

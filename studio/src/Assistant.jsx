@@ -83,53 +83,53 @@ function Assistant({ state, run, blocked, reset }) {
   const uplift = useEvidence('/api/portfolio')?.uplift.find(
     (u) => u.digest === state.digest,
   )
-  const targetName = 'Previous release'
+  const targetName = 'Last version'
   const destination = target
     ? targetName + ' (' + target.after.enabled + '/' + target.after.total + ')'
-    : 'No previous release'
+    : 'No earlier version'
   const checks = state.verified
-    ? state.checks.length + ' checks passed'
-    : 'Checks pending'
+    ? state.checks.length + ' tests passed'
+    : 'Tests not run yet'
   const access = governance
-    ? 'Role permissions ' +
+    ? 'Permissions ' +
       governance.rbac +
-      ' · Records ' +
-      (governance.zeroMutation ? 'unchanged' : 'unconfirmed')
-    : 'Access evidence unavailable'
+      ' · test data ' +
+      (governance.zeroMutation ? 'unchanged' : 'not confirmed')
+    : 'No permission results yet'
   const audit = data?.readiness
   const rows = [
     [
       'Workflows',
-      'Manual boundaries',
-      manual.length + ' manual · ' + (manual[0]?.label ?? 'None'),
+      'Which jobs stay with people?',
+      manual.length + ' people only · ' + (manual[0]?.label ?? 'None'),
     ],
     [
       'Readiness',
-      'Readiness gaps',
-      audit ? audit.score + '/100 · ' + audit.scope : 'No matching audit',
+      'What is missing from the AI search score?',
+      audit ? audit.score + '/100 · ' + audit.scope : 'No score yet',
     ],
     [
       'Release',
-      'Export recommended fixes',
-      data ? '6 reviewable files · review before download' : 'No matching pack',
+      'Download the recommended fixes',
+      data ? '6 files · you approve before download' : 'No fixes yet',
       'Review',
     ],
     [
       'Changes',
-      'Review previous release',
+      'Go back to the last version',
       destination,
       target ? 'Approval' : null,
     ],
     [
       'Security',
-      'Checks and access',
+      'Which tests passed, and who has access?',
       state.checks.length +
-        ' checks · ' +
+        ' tests · ' +
         (governance?.rbac === 'denial verified'
-          ? 'Role permissions verified'
-          : 'Role permissions ' + (governance?.rbac ?? 'pending')) +
-        ' · Records ' +
-        (governance?.zeroMutation ? 'unchanged' : 'unconfirmed'),
+          ? 'permissions tested'
+          : 'permissions ' + (governance?.rbac ?? 'not tested yet')) +
+        ' · test data ' +
+        (governance?.zeroMutation ? 'unchanged' : 'not confirmed'),
     ],
   ]
   const messages = agent.messages
@@ -142,7 +142,7 @@ function Assistant({ state, run, blocked, reset }) {
   return (
     <aside className="panel" aria-label="Release review">
       <div className="assistantHead">
-        <h2>Release assistant</h2>
+        <h2>Questions</h2>
         <button onClick={reset} disabled={busy}>
           New
         </button>
@@ -189,17 +189,19 @@ function Assistant({ state, run, blocked, reset }) {
               </ol>
             </details>
             {busy && !response && (
-              <LoadingScreen title={agent.state?.step || 'Reviewing release'} />
+              <LoadingScreen title={agent.state?.step || 'Answer in progress'} />
             )}
             {response && <p>{response.content}</p>}
-            {messages[start].content === 'Checks and access' && <p>{access}</p>}
+            {messages[start].content === 'Which tests passed, and who has access?' && (
+              <p>{access}</p>
+            )}
             {error && <p role="alert">{error}</p>}
             {available && (
               <div className="proposal">
                 <strong>
                   {rollback
-                    ? 'Restore ' + destination
-                    : 'Download recommended fixes'}
+                    ? 'Restore: ' + destination
+                    : 'Recommended fixes'}
                 </strong>
                 <p>
                   {rollback
@@ -215,17 +217,17 @@ function Assistant({ state, run, blocked, reset }) {
                 </p>
                 <Separator />
                 <details>
-                  <summary>Technical provenance</summary>
+                  <summary>Technical details</summary>
                   <Provenance
                     digest={proposal.targetDigest ?? state.digest}
-                    label={rollback ? 'Previous release' : 'Source release'}
+                    label={rollback ? 'Last version' : 'Current version'}
                   />
                   {!rollback && <code>{proposal.destination}</code>}
                 </details>
                 <div className="actions">
                   <button onClick={() => dismiss(true)}>Dismiss</button>
                   <Button disabled={blocked} onClick={approve}>
-                    {rollback ? 'Roll back' : 'Download'}
+                    {rollback ? 'Restore' : 'Download'}
                   </Button>
                 </div>
               </div>
@@ -247,7 +249,7 @@ function Assistant({ state, run, blocked, reset }) {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
         />
-        <small>Exclude sensitive data</small>
+        <small>No passwords or personal details</small>
         <button
           className="primary"
           disabled={!isReady || busy || !question.trim()}

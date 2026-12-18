@@ -3,7 +3,7 @@
   "job": "portal-3",
   "skill": "329ed5c840fdba845880401ff4c1fe3394a7a8c9",
   "source": "36784d66e189168f0ef7e6a7d02ae03eabdbdd2adc62ec64ee2393f7e9675c7c",
-  "prompt": "Use $agentify-website at .agents/skills/agentify-website/SKILL.md unchanged to convert the entire synthetic source/ into output/. Follow its source workflow. Proceed without asking at the design checkpoint. Preserve original functionality, source/ and the skill. Use local files only. No publishing, external services, credentials, additional agents, or edits outside output/. Build and run the skill's Node tests. If loopback is sandbox-blocked, report it and leave network checks to the independent evaluator. Finish with a concise report. Preserve the existing authenticated B2B site and server. Sign-in remains manual. Allow account terms lookup and confirmed RFQ submission. Never share account data or actions with peers. Keep the API contract intact.",
+  "prompt": "Use $agentify-website at .agents/skills/agentify-website/SKILL.md unchanged to convert the entire sample source/ into output/. Follow its source workflow. Proceed without asking at the design checkpoint. Preserve original functionality, source/ and the skill. Use local files only. No publishing, external services, credentials, additional agents, or edits outside output/. Build and run the skill's Node tests. If loopback is sandbox-blocked, report it and leave network checks to the independent evaluator. Finish with a concise report. Preserve the existing authenticated B2B site and server. Sign-in remains manual. Allow account terms lookup and confirmed RFQ submission. Never share account data or actions with peers. Keep the API contract intact.",
   "started": "2026-12-16T14:14:42Z",
   "seconds": 650.5,
   "exit": 0,

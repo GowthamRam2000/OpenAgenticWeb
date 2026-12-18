@@ -109,7 +109,7 @@ function Report({ data, uplift }) {
           <div key={key}>
             <dt>
               {preview && 'Projected '}
-              {key === 'universal' ? 'Universal' : 'Protocol'}
+              {key === 'universal' ? 'Basics' : 'AI standards'}
             </dt>
             <dd>
               {s.earned} / {s.max}
@@ -118,13 +118,13 @@ function Report({ data, uplift }) {
           </div>
         ))}
         <div>
-          <dt>{preview ? 'Projected band' : 'Band'}</dt>
+          <dt>{preview ? 'Projected rating' : 'Rating'}</dt>
           <dd>{audit.band}</dd>
         </div>
       </dl>
       {protectedScope && (
         <p className="scope">
-          <strong>Protected scope</strong> · {r.earned}/{r.possible} applicable
+          <strong>Private app</strong> · {r.earned}/{r.possible} of the points that apply
           points. Private records excluded.
         </p>
       )}
@@ -132,7 +132,7 @@ function Report({ data, uplift }) {
         <h2>Recommended fixes</h2>
         <div className="actions">
           <button className="primary" onClick={downloadCore}>
-            Export ZIP
+            Fixes ZIP
           </button>
         </div>
       </div>
@@ -153,7 +153,7 @@ function Report({ data, uplift }) {
         </pre>
       </div>
       <details>
-        <summary>{preview ? 'Projected audit checks' : 'Audit checks'}</summary>
+        <summary>{preview ? 'Projected checks' : 'All checks'}</summary>
         {audit.checks.map((c) => (
           <div className="spread auditRow" key={c.id}>
             <span>{c.id.replaceAll('_', ' ')}</span>
@@ -215,7 +215,7 @@ export default function Discoverability({ state }) {
         <Scene
           embedded
           id="readinessVerdict"
-          question="How easily can an agent find and understand this site?"
+          question="Can AI find and understand this app?"
           verdict={
             <>
               {scan ? 'This site' : state.title} scores <em className={r.score < 60 ? 'short' : undefined}>{r.score}</em>
@@ -223,43 +223,43 @@ export default function Discoverability({ state }) {
               {lift && (
                 <span className="quiet">
                   {lift.after?.score == null
-                    ? 'It stays private, so no public fixes are proposed.'
-                    : lift.after.score + ' projected after the listed fixes.'}
+                    ? 'It is private, so there is nothing to fix in public.'
+                    : lift.after.score + ' after the fixes below.'}
                 </span>
               )}
             </>
           }
-          note="The score measures discoverability. Search ranking is not tested."
+          note="The score is how easily AI can find and read the app. It is not a Google ranking."
           beats={[
             r.sections && {
               kind: 'platform',
               text:
-                'Universal checks ' +
+                'Basics: ' +
                 r.sections.universal.earned +
-                '/' +
+                ' of ' +
                 r.sections.universal.possible +
-                ' · protocol checks ' +
+                ' points. AI standards: ' +
                 r.sections.protocol.earned +
-                '/' +
+                ' of ' +
                 r.sections.protocol.possible +
-                '.',
+                ' points.',
             },
             missing > 0 && {
               kind: 'tilt',
               text:
                 missing +
-                (missing === 1 ? ' check is' : ' checks are') +
-                ' missing points. Each one is listed below with advice.',
+                (missing === 1 ? ' thing is' : ' things are') +
+                ' missing. Each one is listed below with how to fix it.',
             },
             {
               kind: 'resolution',
-              text: 'Hand the fixes to the site owner, or audit any public HTTPS address below.',
+              text: 'Send the fixes to whoever runs the site, or test any other website below.',
             },
           ]}
         />
       )}
       <div className="spread audit">
-        <label htmlFor="url">URL audit</label>
+        <label htmlFor="url">Website address</label>
         <form onSubmit={audit}>
           <input
             id="url"
@@ -269,7 +269,7 @@ export default function Discoverability({ state }) {
             placeholder="https://example.com"
           />
           <button className="primary" disabled={busy}>
-            {busy ? 'Auditing…' : 'Run audit'}
+            {busy ? 'Scoring…' : 'Score'}
           </button>
         </form>
       </div>
@@ -295,7 +295,7 @@ export default function Discoverability({ state }) {
       )}
       {!scan && state.discovery && state.verified && (
         <button className="plainAction" onClick={brief}>
-          Download brief
+          Summary file
         </button>
       )}
     </div>

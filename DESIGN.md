@@ -37,9 +37,13 @@ The [open-code primitives](studio/src/components/ui) use semantic CSS variables.
 
 ## Story structure
 
-Every screen opens with a Scene, borrowed from Keith Johnstone's *Impro*: the question the screen answers, the obvious answer in one sentence, then three beats. **What holds** is the platform (the routine that is working). **What changed** is the tilt (the one exception or difference). **Your move** is the decision, and it always belongs to the reviewer: agents offer, people approve. Keep every synthetic, estimated and unmeasured qualifier in the beat text, and compute every number from evidence.
+Every screen opens with a Scene, borrowed from Keith Johnstone's *Impro*: the question the screen answers, the obvious answer in one sentence, then three beats. **Strength** is the platform (the routine that is working). **Change** is the tilt (the one exception or difference). **Next step** is the decision, and it always belongs to the reviewer: the AI offers, people approve. Keep every test, estimated and unmeasured qualifier in the beat text, and compute every number from evidence.
 
-The C++ `--stage` mode turns the release inventories into a seating chart. Your applications sit at the centre. Rings are levels of trust: green filled seats mean the agent reads, amber means the agent drafts and a person submits, hollow dashed means people only. Wedges are applications. The same three colours mark access in coverage bars. Studio renders the generated geometry with live tokens; the flagship inlines it as static SVG.
+## Words
+
+Write for someone who has never heard of an AI agent. Say "AI", "app", "job", "test" and "version", never "agent", "workflow", "release", "verification", "drift", "federation" or "containment" in visible copy. Prefer nouns to descriptive verbs in labels: pages, headings, columns and buttons are nouns ("Preview", "Paid conversion", "Restore", "Readiness check", "Setup kit"). Questions and verdicts stay full sentences, because they carry the story. Spell out "X of Y" in sentences; keep "X/Y" for dense tables. Each step in a flow has its own button, and every flow ends with one obvious next move. Page keys in URLs and code stay stable: `src/labels.js` maps them to visible names, and scripted walkthroughs resolve controls through `say()`.
+
+The C++ `--stage` mode turns the release inventories into a seating chart. Your apps sit at the centre. Rings are levels of trust: green filled seats mean reading, amber means form filling with a person's submit, hollow dashed means people only. Wedges are applications. The same three colours mark access in coverage bars. Studio renders the generated geometry with live tokens; the flagship inlines it as static SVG.
 
 The palette uses warm neutrals (hue 60–85): rehearsal paper in light, blackbox stage in dark. `--spot` and `--spot-ink` mark the reviewer's move and the screen question. The Scene carries one soft spotlight gradient, the only atmospheric element.
 

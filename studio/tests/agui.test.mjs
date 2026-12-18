@@ -116,7 +116,7 @@ test('AG-UI streams matched evidence steps, tool calls and text chunks', async (
     of('TEXT_MESSAGE_CONTENT')
       .map((e) => e.delta)
       .join(''),
-    /workflows enabled/,
+    /AI can help with \d+ of \d+ jobs/,
   )
   assert.equal(events.at(-2).type, 'TEXT_MESSAGE_END')
 })

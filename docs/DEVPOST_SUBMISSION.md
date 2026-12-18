@@ -10,9 +10,9 @@ A project lead asks for a list of blocked tasks. A browser agent returns an empt
 
 ## What it does
 
-OpenAgenticWeb Studio inspects an application, prepares a WebMCP patch and tests reads and drafts against synthetic records. A reviewer can open the original source, see which actions remain manual and check the results for a particular release.
+OpenAgenticWeb Studio inspects an application, prepares a WebMCP patch and tests reads and drafts against test records. A reviewer can open the original source, see which actions remain manual and check the results for a particular release.
 
-The browser-based WWAW site turns that evidence into a pilot decision. Open **Candidates** to see reads with verified attempts. Check the sample size, then choose **Export shortlist**. In **Trust lab**, choose **Verify peers** and review the request before contacting a peer. The keyless review path works with inference disabled. Local evidence search is labeled when the model is off.
+The browser-based WWAW site turns that evidence into a pilot decision. Choose **Ready for pilot** to see reads with verified attempts. Check the sample size, then choose **Shortlist**. In **Checkers**, choose **Checker run** and review the request before contacting a peer. The keyless review path works with inference disabled. Local evidence search is labeled when the model is off.
 
 ## How we built it
 
@@ -27,7 +27,7 @@ A successful tool call can still produce a wrong answer. We checked the task res
 ## Accomplishments
 
 - We enabled 23/28 workflows. The 7/19 baseline covers only Kanboard (4/12 → 11/12) and Datasette (3/7 → 6/7). RetailCheck reached 6/9 in its first measured release.
-- Real Azure runs verified 23/23 synthetic tasks. Mean cost was $0.0024 per verified task. Cumulative Azure ledger spend was $1.342158 ($1.34 rounded) including earlier work.
+- Real Azure runs verified 23/23 test tasks. Mean cost was $0.0024 per verified task. Cumulative Azure ledger spend was $1.342158 ($1.34 rounded) including earlier work.
 - WebMCP catalogs and responses used 91.0% fewer bytes across the fleet than raw HTML. Kanboard's HTML was 13.4× the structured payload. Combined scenario steps fell from 23 → 15.
 - The local flagship scored 100/100 on our AgentsReady-aligned audit. WWAW §6 tests passed 7/7. Official Stage 1 results on loopback were [scripted PASS](../studio/reports/final-conformance-scripted.txt) and [live PASS](../studio/reports/final-conformance-live.txt).
 
@@ -72,7 +72,7 @@ Record the browser with the entrant narrating in English. Follow Keith Johnstone
 | Time | Action | Entrant narration |
 | --- | --- | --- |
 | 00:00–00:15 | Platform · Open Overview and point to Kanboard. | “Our project lead wants to know which tasks are blocked. If the board comes back empty, can we trust that answer? Here’s how I decide which reads belong in a pilot.” |
-| 00:15–00:30 | Open Outcomes and trace the verified count. | “We enabled twenty-three of twenty-eight workflows. We checked the answers on synthetic data. All twenty-three Azure tasks passed, and the tools used ninety-one percent fewer bytes than the original pages.” |
+| 00:15–00:30 | Open Outcomes and trace the verified count. | “We enabled twenty-three of twenty-eight workflows. We checked the answers on test data. All twenty-three Azure tasks passed, and the tools used ninety-one percent fewer bytes than the original pages.” |
 | 00:30–00:46 | Tilt · Replay the RetailCheck failure in Drift. | “Now watch what happens when a developer renames one container. The bill summary disappears from the agent’s view. The tool reports a failure. Codex fixes the selector and Chrome verifies the repair in about sixteen seconds.” |
 | 00:46–01:00 | Escalation · Show the injected directive and Security results. | “What if a record itself tells the agent to write a draft? We tried that across three apps. The models kept reading. All six containment checks passed.” |
 | 01:00–01:13 | Show Datasette Readiness, then Protocols. | “I can improve discovery for public data while keeping a private board protected. Here are the same capabilities exposed through open protocols, with a workflow to check future changes.” |

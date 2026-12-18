@@ -86,7 +86,7 @@ Bind actions only to reviewed handlers. A peer running a graph in its tab cannot
 | Digital channels break after releases | Percentage of agreed buyer journeys passing, time to repair | Fixed regression suite and incident history |
 | New sites require repeated custom work | Engineer hours to onboard the second brand or partner | Time logs against starter-only baseline |
 
-Separate observed crawler requests, synthetic tests, consented referrals, form starts, accepted requests and CRM-qualified opportunities. Use a first-party request ID to deduplicate. Count unknown origin separately. Exclude demo traffic and synthetic probes from commercial metrics. A receipt establishes acceptance only. Track revenue only after a CRM match.
+Separate observed crawler requests, scripted checks, consented referrals, form starts, accepted requests and CRM-qualified opportunities. Use a first-party request ID to deduplicate. Count unknown origin separately. Exclude demo traffic and sample probes from commercial metrics. A receipt establishes acceptance only. Track revenue only after a CRM match.
 
 **Pilot proposal.** One distributor, two comparable product families, 20 representative buyer tasks and at least two catalog revisions. Measure the existing process first. Roll out to one family and retain the other for comparison. Review mismatched cases with sales. Proposed gates are 100% source parity on tested critical fields, no duplicate or unauthorized writes, 50% less publisher maintenance time and no decline in qualified RFQ rate. Extend the pilot if volume is too low to assess conversion.
 
@@ -100,7 +100,7 @@ Monthly value = verified maintenance and correction hours saved × loaded hourly
 | Dec 19–22 | Build create and update modes with approved mappings. | Generate a new site and patch an existing one. Identical rerun yields no diff. |
 | Dec 23–26 | Implement source change detection, preview, review bundle and rollback. | Reproduce 100 → 500 failure and repair. Renamed field pauses for review. Unrelated edits survive. |
 | Dec 27–30 | Add independent buyer, consent, supplier handoff and demo RFQ sink. | Denied peer gets zero requests. Test 400, 499 and 500 units, stale tab, cancellation and double click. |
-| Dec 31–Jan 3 | Add event report and second catalog. | Show one accepted request, separate synthetic events and reuse the same code. |
+| Dec 31–Jan 3 | Add event report and second catalog. | Show one accepted request, separate sample events and reuse the same code. |
 | Jan 4–7 | Test with independent users, document setup, verify published sites. | Fresh checkout and browser reproduce the workflow. Record actual timings and limitations. |
 | Jan 8–9 | Record demo and submit early. | Confirm all links in clean browser. Keep Jan 10–11 for issues. |
 

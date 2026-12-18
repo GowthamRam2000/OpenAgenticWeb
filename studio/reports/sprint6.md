@@ -1,6 +1,6 @@
 # Sprint 6 verification
 
-Portfolio shows 23/28 enabled workflows against a 7/19 baseline, 23/23 verified synthetic tasks, 91.0% payload reduction and $0.0024 per verified task. RetailCheck has no baseline. Protected readiness scores use applicable points.
+Portfolio shows 23/28 enabled workflows against a 7/19 baseline, 23/23 verified test tasks, 91.0% payload reduction and $0.0024 per verified task. RetailCheck has no baseline. Protected readiness scores use applicable points.
 
 The assistant streams six evidence inspections and chunked answers. Export and rollback require approval. Browser tests dismissed both rollback prompts, downloaded the approved ZIP and intercepted an approved rollback POST to check its digests. Rollback tests used disposable release copies.
 

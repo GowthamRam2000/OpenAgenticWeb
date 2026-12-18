@@ -11,7 +11,7 @@
 | RetailCheck | 6/9 | 8 | None |
 | Total | 23/28 | 25 | 7/19 across two apps |
 
-The [release collection](../releases) records 23/23 verified synthetic Azure tasks. The trials cost $0.055980, or $0.0024 per verified task rounded. The combined scenarios went from 23 manual steps to 15 agent steps. Across measured workflows, WebMCP catalogs plus responses used 91.0% fewer bytes than raw HTML. Kanboard’s HTML was 13.4× the structured payload. These measurements exclude production labor savings.
+The [release collection](../releases) records 23/23 verified Azure test tasks. The trials cost $0.055980, or $0.0024 per verified task rounded. The combined scenarios went from 23 manual steps to 15 agent steps. Across measured workflows, WebMCP catalogs plus responses used 91.0% fewer bytes than raw HTML. Kanboard’s HTML was 13.4× the structured payload. These measurements exclude production labor savings.
 
 ## Phase 2 · additional evidence
 

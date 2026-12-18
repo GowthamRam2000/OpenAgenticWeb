@@ -44,7 +44,7 @@ put(
 put(
   'llms-full.txt',
   readFileSync(out + '/llms.txt', 'utf8') +
-    '\nSynthetic trial evidence\n' +
+    '\nTest trial evidence\n' +
     JSON.stringify(data, null, 2),
 )
 // Score only published build artifacts. The HTTP interop test independently checks delivery.

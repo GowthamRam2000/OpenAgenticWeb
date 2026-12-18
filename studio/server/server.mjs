@@ -169,42 +169,43 @@ async function answer(question, evidence, proposal) {
   const { title, capabilities, checks } = manifest
   if (proposal)
     return proposal.action === 'rollback'
-      ? 'Approval replaces the active ' +
+      ? 'If you approve, ' +
           title +
-          ' release with the verified revision below.'
-      : 'Approval downloads the ' +
+          ' goes back to the tested version below.'
+      : 'If you approve, the recommended fixes for ' +
           title +
-          ' remediation files. Nothing will be published.'
-  if (/roll\s*back|restore|review previous release/i.test(question))
-    return 'No verified rollback target is available for ' + title + '.'
+          ' download to your computer. Nothing is published.'
+  if (/roll\s*back|restore|go back|last version|review previous release/i.test(question))
+    return 'There is no earlier tested version of ' + title + ' to go back to.'
   if (/export|download/i.test(question))
-    return 'No matching remediation pack is available.'
+    return 'There are no recommended fixes to download yet.'
   if (/portfolio|fleet|all apps/i.test(question))
     return (
+      'AI can help with ' +
       fleet.activeEnabled +
       ' of ' +
       fleet.activeTotal +
-      ' workflows enabled across ' +
+      ' jobs across ' +
       fleet.apps +
-      ' applications. ' +
+      ' apps. ' +
       fleet.verified +
       ' of ' +
       fleet.attempted +
-      ' tasks verified.'
+      ' trial runs worked.'
     )
-  if (/manual|person|approval/i.test(question))
+  if (/manual|person|people|approval/i.test(question))
     return (
-      'Manual workflows: ' +
+      'Jobs only people do: ' +
       (capabilities
         .filter((c) => c.effect === 'manual')
         .map((c) => c.label)
         .join(', ') || 'None') +
       '.' +
       (capabilities.some((c) => c.effect === 'draft')
-        ? ' Drafts require human submission.'
+        ? ' When the AI fills in a form, a person still presses submit.'
         : '')
     )
-  if (/readiness|audit|gap/i.test(question))
+  if (/readiness|audit|gap|score|missing/i.test(question))
     return readiness
       ? readiness.score +
           '/100 · ' +
@@ -213,22 +214,23 @@ async function answer(question, evidence, proposal) {
           readiness.summary +
           ' ' +
           (readiness.scope === 'protected'
-            ? 'Keep private records protected.'
+            ? 'It is private, so keep it that way.'
             : readiness.gaps.join(', '))
-      : 'No readiness audit for this revision.'
+      : 'This version has no AI search score yet.'
   if (/efficien|payload|benchmark|steps/i.test(question))
     return efficiency
-      ? efficiency.raw +
-          ' HTML bytes versus ' +
+      ? 'The AI reads ' +
           efficiency.structured +
-          ' WebMCP bytes. ' +
-          efficiency.manualSteps +
-          ' manual steps versus ' +
+          ' bytes instead of the whole ' +
+          efficiency.raw +
+          '-byte page, and takes ' +
           efficiency.agentSteps +
-          ' structured steps.'
-      : 'No benchmark for this revision.'
-  if (/checks|verification/i.test(question))
-    return checks.length + ' checks passed. ' + checks.join('. ') + '.'
+          ' steps where a person takes ' +
+          efficiency.manualSteps +
+          '.'
+      : 'This version has no speed test yet.'
+  if (/checks|tests|verification/i.test(question))
+    return checks.length + ' tests passed. ' + checks.join('. ') + '.'
   if (/workflow|access/i.test(question))
     return (
       capabilities
@@ -243,13 +245,13 @@ async function answer(question, evidence, proposal) {
       ? trials.verified +
         ' of ' +
         trials.attempted +
-        ' tasks verified.' +
+        ' trial runs worked.' +
         (trials.costPerVerifiedTaskUsd == null
           ? ''
-          : ' $' +
+          : ' The AI cost $' +
             trials.costPerVerifiedTaskUsd.toFixed(4) +
-            ' per verified task.')
-      : 'No verified trial report.')
+            ' per job that worked.')
+      : 'No trial runs yet.')
   if (/task|trial|cost/i.test(question) || !getSettings().liveInferenceEnabled)
     return summary
   if (liveRequest) return summary
@@ -370,7 +372,7 @@ async function agent(body, res) {
       .sort((a, b) => Date.parse(b.verified) - Date.parse(a.verified))[0]
     let proposal = null
     if (
-      /roll\s*back|restore|review previous release/i.test(question) &&
+      /roll\s*back|restore|go back|last version|review previous release/i.test(question) &&
       target &&
       !candidate
     )

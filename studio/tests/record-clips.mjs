@@ -1,3 +1,4 @@
+import { say } from '../src/labels.js'
 import { checkTheme, firstPaint } from './clip-theme.mjs'
 import { chromium } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
@@ -42,7 +43,7 @@ await withWorkspace(4691, async ({ env, tmp }) => {
     const hold = (ms) => page.waitForTimeout(ms)
     const click = (name) =>
       page
-        .getByRole('button', { name, exact: typeof name === 'string' })
+        .getByRole('button', { name: say(name), exact: typeof name === 'string' })
         .click()
     await hold(650)
     await play(page, click, hold)
@@ -121,13 +122,13 @@ await withWorkspace(4691, async ({ env, tmp }) => {
         await click('Ask')
         await p.waitForSelector('.reviewRows')
         await hold(1550)
-        await click(/^Review previous release/)
+        await click(/^Go back to the last version/)
         await p.waitForSelector('.assistantDock .proposal')
         await hold(750)
         await p.locator('.trace summary').click()
         await hold(1700)
         await p.locator('.rail a', { hasText: 'Datasette' }).click()
-        await p.locator('nav button', { hasText: 'Readiness' }).click()
+        await p.locator('nav button', { hasText: say('Readiness') }).click()
         await p.waitForSelector('[aria-label="34 of 100"]')
         await hold(1150)
         await click('Projected')

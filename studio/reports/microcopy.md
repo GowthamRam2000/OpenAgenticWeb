@@ -54,7 +54,7 @@
 | Trials check answers against sample records and confirm that drafts stay unsubmitted. | Sample data only. Drafts remain unsubmitted. |
 | No calls recorded. Open the preview with a WebMCP agent. | No tool calls recorded. |
 | Median time | Median duration |
-| Trials use a fresh browser and synthetic data. Task time includes model requests and tool execution, excluding setup and sign-in. Browser duration covers tool execution only. Read results may include the same record across workflows and runs. No savings or revenue are inferred. | Task duration excludes setup and sign-in. Records may repeat. |
+| Trials use a fresh browser and test data. Task time includes model requests and tool execution, excluding setup and sign-in. Browser duration covers tool execution only. Read results may include the same record across workflows and runs. No savings or revenue are inferred. | Task duration excludes setup and sign-in. Records may repeat. |
 | Events store workflow, time, release, status and counts. Inputs, responses and credentials are excluded from the ledger. The export includes both activity sources. | Exports exclude inputs, responses and credentials. |
 | Start an agent trial? | Agent trial |
 | Azure GPT-6.2 Sol will receive task descriptions and sample results for {state.title}. Inference charges apply. The trial runs in a separate preview. | Azure processes tasks and sample results. Charges apply. |

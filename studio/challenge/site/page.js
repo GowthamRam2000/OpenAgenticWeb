@@ -46,15 +46,15 @@ el('verified').textContent = sum('verified') + '/' + sum('goals')
     rows.length - enabled + ' stay with people.'
   el('beat-holds').textContent =
     sum('verified') +
-    '/' +
+    ' of ' +
     sum('goals') +
-    ' synthetic agent tasks verified across ' +
+    ' trial runs worked across ' +
     apps.length +
-    ' applications.'
+    ' apps.'
   el('beat-move').textContent =
-    'Shortlist the ' +
+    'A pilot with the ' +
     reads +
-    ' consistently verified reads, then issue a pilot charter.'
+    ' reading-only jobs, through Pilot approval.'
 }
 for (const a of apps) add(el('application'), 'option', a.title)
 async function receipts() {
@@ -131,18 +131,18 @@ function render(list) {
       add(
         tr,
         'td',
-        { manual: 'Manual', read: 'Read only', draft: 'Draft' }[w.effect],
+        { manual: 'People only', read: 'Reading', draft: 'Form filling' }[w.effect],
       )
       add(tr, 'td', w.goals ? w.verified + '/' + w.goals : '—')
       const status = eligible(w)
-        ? 'Eligible'
+        ? 'Included'
         : w.effect === 'manual'
-          ? 'Excluded'
+          ? 'Excluded: people only'
           : w.effect === 'draft'
-            ? 'Excluded'
+            ? 'Excluded: form filling'
             : w.goals
-              ? 'Failed'
-              : 'Untested'
+              ? 'Excluded: failed run'
+              : 'Untried'
       add(tr, 'td', status).classList.toggle('eligible', eligible(w))
     }
   }
@@ -190,7 +190,7 @@ function filter(on) {
       add(row, 'td', ''),
       'span',
       a.readiness.scope === 'protected'
-        ? 'Protected ' + a.readiness.score
+        ? a.readiness.score + ' · private'
         : a.uplift == null
           ? a.readiness.score + ' current'
           : a.readiness.score + ' current · ' + a.uplift + ' projected',
@@ -202,9 +202,9 @@ function filter(on) {
         a.governance.rbac.every(
           (check) => typeof check === 'string' && /denied/i.test(check),
         )
-        ? 'Role permissions verified'
+        ? 'Permissions tested'
         : a.governance?.unchanged === true
-          ? 'Records unchanged'
+          ? 'Test data unchanged'
           : 'Not tested',
     )
   }
@@ -220,7 +220,7 @@ document.querySelector('#download').onclick = () => {
       [
         JSON.stringify(
           {
-            scope: 'Synthetic reads only',
+            scope: 'Test reads only',
             releases: shortlist.map((s, i) => ({
               ...s,
               digest: apps[i].digest,

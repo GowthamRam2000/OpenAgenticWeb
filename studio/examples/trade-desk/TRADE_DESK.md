@@ -2,7 +2,7 @@
 
 [Open locally](http://127.0.0.1:4510/) · [Desktop](workspace.png) · [Mobile](mobile.png) · [Verified patch](trade-desk.patch) · [Run record](verification.json)
 
-This release supports one authorized source revision of the existing [synthetic portal](../../../benchmark/fixtures/portal). Its sign-in creates a local test session. Its request counter is in memory. No real account, order, supplier or external repository is connected. Keep both servers on loopback.
+This release supports one authorized source revision of the existing [sample portal](../../../benchmark/fixtures/portal). Its sign-in creates a local test session. Its request counter is in memory. No real account, order, supplier or external repository is connected. Keep both servers on loopback.
 
 ## Run
 
@@ -20,7 +20,7 @@ Run `npm test` from a second terminal in this directory with the workspace runni
 
 - Open a capability for source evidence. Open Checks to repeat the independent browser suite. The revised minimum test changes the terms response in the test browser only.
 - Open Changes to inspect or download a unified diff. To check without changing the original, run `git -C ../../../benchmark/fixtures/portal apply --check ../../../studio/trade-desk.patch`. The application button opens the active revision. Its loopback port changes after restart or activation.
-- Run conversion sends the approved synthetic source to Azure for a new Codex job. It requires an authenticated Azure CLI session with access to oaw-sol. Costs apply. Approval selects a verified candidate locally by revision and digest. Pending review is in memory. Losing the server loses pending review. Active selections persist under runs/current. No push, deployment or production authorization is implemented.
+- Run conversion sends the approved test source to Azure for a new Codex job. It requires an authenticated Azure CLI session with access to oaw-sol. Costs apply. Approval selects a verified candidate locally by revision and digest. Pending review is in memory. Losing the server loses pending review. Active selections persist under runs/current. No push, deployment or production authorization is implemented.
 - The CopilotKit 1.93.0 provider manages a self-hosted AG-UI 1.0.5 HTTP agent. Quick actions use local evidence. Other questions send the current question and limited revision evidence to Azure. Keep sensitive data out. The server requests Entra credentials, sets store to false and has no tools for Copilot to write files or approve changes. The browser receives AG-UI run, state and message events. Conversation history is local to the current view. The backend answers each question independently.
 - The original application logic remains in trade.js and server.mjs. The conversion also replaces the HTML shell and adds a confirmation step. It does not change the original source directory. A production pilot should offer an integration-only patch and preserve existing branding.
 

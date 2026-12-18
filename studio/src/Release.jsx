@@ -117,14 +117,14 @@ export default function Release({ state: s, choose, run, blocked }) {
     <div className="releasePage">
       <Scene
         id="releaseVerdict"
-        question={'Can ' + s.title + ' go into the pilot?'}
+        question={'Can ' + s.title + ' join the AI pilot?'}
         verdict={
           <>
-            Agents can help with{' '}
+            AI can help with{' '}
             <span className="keep">
               <em>{enabled}</em> of {s.capabilities.length}
             </span>{' '}
-            {s.title} workflows.{' '}
+            {s.title} jobs.{' '}
             {manual > 0 && (
               <span className="quiet">
                 <span className="keep">
@@ -140,36 +140,39 @@ export default function Release({ state: s, choose, run, blocked }) {
             ? a.verified +
               ' of ' +
               a.goals +
-              ' synthetic agent tasks verified in the last 30 days.'
-            : 'Synthetic agent tasks are loading.'
+              ' trial runs worked in the last 30 days.'
+            : 'Loading trial runs.'
         }
         beats={[
           {
             kind: 'platform',
             text:
-              s.checks.length +
-              ' browser checks passed against the original application.',
+              s.verified
+                ? 'All ' +
+                  s.checks.length +
+                  ' tests passed. We compared it with the original app.'
+                : 'The tests have not run for this version yet.',
           },
           {
             kind: 'tilt',
             text: s.pending
-              ? 'A new conversion is waiting for review. The active release is unchanged.'
+              ? 'A new version is waiting for you. The current one keeps running.'
               : g?.baseline
                 ? 'Up from ' +
                   g.baseline.enabled +
-                  '/' +
+                  ' of ' +
                   g.baseline.total +
-                  ' in the previous release.'
-                : 'First release. There is no previous version to compare.',
+                  ' jobs in the last version.'
+                : 'This is the first version, so there is nothing to compare yet.',
           },
           {
             kind: 'resolution',
             text: s.pending
-              ? 'Inspect the patch, test it, then activate or discard it.'
-              : 'Try a read in the preview, then download the source from the release panel.',
+              ? 'Look at the code changes, test them, then switch on or throw away.'
+              : 'Try the preview. If you are happy, it is ready for the pilot.',
             action: s.pending ? (
               <button className="outline" onClick={() => choose('Changes')}>
-                Review changes
+                Code changes
               </button>
             ) : (
               <a
@@ -178,7 +181,7 @@ export default function Release({ state: s, choose, run, blocked }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Open preview
+                Preview
               </a>
             ),
           },
@@ -187,21 +190,21 @@ export default function Release({ state: s, choose, run, blocked }) {
       />
       <div className="coverage">
         <div className="coverageHead">
-          <h2>Workflow coverage</h2>
+          <h2>AI-assisted jobs</h2>
           <button className="plainAction" onClick={() => choose('Workflows')}>
-            Workflows
+            All jobs
           </button>
         </div>
         <div className="fraction">
           <b>{enabled}</b>
-          <span>of {s.capabilities.length} workflows enabled</span>
+          <span>of {s.capabilities.length} jobs</span>
         </div>
         {!s.pending && g && (
           <p className="delta">
             {g.baseline
-              ? 'Previous ' + g.baseline.enabled + '/' + g.baseline.total
-              : 'No baseline'}{' '}
-            · Active {g.active.enabled}/{g.active.total}
+              ? 'Last version ' + g.baseline.enabled + ' of ' + g.baseline.total
+              : 'First version'}{' '}
+            · Now {g.active.enabled} of {g.active.total}
           </p>
         )}
         <div className="coverageBar" aria-hidden="true">
@@ -232,19 +235,19 @@ export default function Release({ state: s, choose, run, blocked }) {
         <div className="coverageHead">
           <h3>
             {selected === 'manual'
-              ? 'Manual workflows'
+              ? 'People-only jobs'
               : selected === 'read'
-                ? 'Read-only workflows'
+                ? 'Reading jobs'
                 : selected === 'draft'
-                  ? 'Drafts'
-                  : 'Enabled workflows'}
+                  ? 'Form-filling jobs'
+                  : 'Jobs by AI permission'}
           </h3>
           {!s.pending &&
             results &&
             selected !== 'manual' &&
             rows.length > 0 && (
               <strong>
-                {verified}/{rows.length} verified
+                {verified} of {rows.length} tested
               </strong>
             )}
           {selected && (
@@ -260,7 +263,7 @@ export default function Release({ state: s, choose, run, blocked }) {
             <div key={effect}>
               {!selected && (
                 <h4 className="workflowGroup">
-                  {effect === 'read' ? 'Read-only' : groups[effect]} (
+                  {groups[effect]} (
                   {members.length})
                 </h4>
               )}
@@ -303,16 +306,16 @@ export default function Release({ state: s, choose, run, blocked }) {
       <aside className="summarySide">
         <div className="trialSummary">
           <div className="coverageHead">
-            <h2>{s.pending ? 'Proposed release' : 'Agent trials'}</h2>
+            <h2>{s.pending ? 'New version' : 'Trial runs'}</h2>
             <button
               className="plainAction"
               onClick={() => choose(s.pending ? 'Changes' : 'Outcomes')}
             >
-              {s.pending ? 'Changes' : 'Outcomes'}
+              {s.pending ? 'Code changes' : 'Trial runs'}
             </button>
           </div>
           {s.pending ? (
-            <p>Activation requires verification.</p>
+            <p>Run the tests before you switch it on.</p>
           ) : results === null ? (
             <p role="alert">Results unavailable.</p>
           ) : !a ? (
@@ -323,39 +326,39 @@ export default function Release({ state: s, choose, run, blocked }) {
                 <b>
                   {a.verified} <span>/ {a.goals}</span>
                 </b>
-                tasks verified
+                successful trial runs
               </div>
-              <p>Sample data · Last 30 days</p>
+              <p>Test data · last 30 days</p>
               <dl>
                 <div>
-                  <dt>Median duration</dt>
+                  <dt>Typical time</dt>
                   <dd>{(a.median / 1000).toFixed(1)} s</dd>
                 </div>
                 <div>
-                  <dt>Tool calls</dt>
+                  <dt>AI actions</dt>
                   <dd>{a.calls}</dd>
                 </div>
               </dl>
             </>
           ) : (
-            <p>No agent trials in the last 30 days.</p>
+            <p>No trial runs in the last 30 days.</p>
           )}
         </div>
         <div className="releaseSummary">
-          <h3>{s.pending ? 'Candidate checks' : 'Active release'}</h3>
+          <h3>{s.pending ? 'Tests for the new version' : 'Current version'}</h3>
           {!s.pending && (
             <div className="spread">
-              Current release · {enabled}/{s.capabilities.length} · Active
+              AI help: {enabled} of {s.capabilities.length} jobs
             </div>
           )}
           <button onClick={() => choose('Verification')}>
-            Checks{' '}
+            Tests{' '}
             <strong>
               {s.verified ? s.checks.length + ' passed' : 'Pending'}
             </strong>
           </button>
           <button onClick={() => choose('Readiness')}>
-            Readiness{' '}
+            AI search score{' '}
             <strong>
               {!s.verified || !issues
                 ? 'Pending'
@@ -371,22 +374,22 @@ export default function Release({ state: s, choose, run, blocked }) {
           {s.verified && (
             <a className="outline" href="/api/bundle" download>
               <Glyph name="archive" size={18} />
-              Download source ZIP
+              Source code ZIP
             </a>
           )}
         </div>
         {!s.pending && g && (
           <>
             <div className="releaseSummary">
-              <h3>Governance</h3>
+              <h3>Permissions</h3>
               <dl>
                 {[
                   [
-                    'Role permissions',
+                    'Permissions',
                     g.rbac.charAt(0).toUpperCase() + g.rbac.slice(1),
                   ],
-                  ['Denial tests', g.negativeCheckCount],
-                  ['Records', g.zeroMutation ? 'Unchanged' : 'Unconfirmed'],
+                  ['Blocked-attempt tests', g.negativeCheckCount],
+                  ['Test data', g.zeroMutation ? 'Unchanged' : 'Not confirmed'],
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
@@ -396,23 +399,23 @@ export default function Release({ state: s, choose, run, blocked }) {
               </dl>
             </div>
             <div className="releaseSummary">
-              <h3>Release history</h3>
+              <h3>Versions</h3>
               {s.history.map((v) => (
                 <div className="version" key={v.digest}>
                   <span>
-                    {v.active ? 'Current release' : 'Previous release'}
+                    {v.active ? 'Current version' : 'Last version'}
                   </span>
                   <span>
                     {v.after.enabled}/{v.after.total}
                   </span>
                   {v.active ? (
-                    <strong>Active</strong>
+                    <strong>In use</strong>
                   ) : (
                     <button
                       disabled={blocked}
                       onClick={() => setTarget(v.digest)}
                     >
-                      Roll back
+                      Restore
                     </button>
                   )}
                 </div>
@@ -429,7 +432,7 @@ export default function Release({ state: s, choose, run, blocked }) {
                     version.
                   </p>
                   <details>
-                    <summary>Technical provenance</summary>
+                    <summary>Technical details</summary>
                     <Provenance digest={target} label="Previous release" />
                   </details>
                   <div className="actions">
@@ -454,11 +457,11 @@ export default function Release({ state: s, choose, run, blocked }) {
       </aside>
       <div className="releaseDocs overview">
         <details>
-          <summary>Technical provenance</summary>
+          <summary>Technical details</summary>
           <ReleaseProofs state={s} />
         </details>
         <details>
-          <summary>Conversion metrics</summary>
+          <summary>Conversion numbers</summary>
           <p>
             {s.seconds} s · {m.total_tokens?.toLocaleString()} tokens ·{' '}
             {m.requests} requests · {m.throttles} throttled ·{' '}
@@ -474,7 +477,7 @@ export default function Release({ state: s, choose, run, blocked }) {
           )}
         </details>
         <details>
-          <summary>Release files</summary>
+          <summary>Version files</summary>
           <p>
             <code>studio/{s.folder}/</code> · ZIP excludes session data.
           </p>
