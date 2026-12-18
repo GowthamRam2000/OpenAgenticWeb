@@ -1,0 +1,154 @@
+{
+ "description": "Unseen public web applications for the open-intake funnel (PLAN_10X bet 1). None was converted, discovered or prepared before this set was fixed.",
+ "selected": "2026-12-18",
+ "criteria": [
+  "public GitHub repository with a browser UI served by the project itself",
+  "10 Python, 10 Node by root manifest",
+  "excludes Datasette, RetailCheck and Kanboard (seen)",
+  "mix of expected fits and known-hard cases (monorepos, build steps, external databases) so the funnel is not curated toward success",
+  "revision is the remote HEAD from git ls-remote on the selection date"
+ ],
+ "humanMinutes": "null until someone times the human work per app",
+ "repos": [
+  {
+   "name": "sqlite-web",
+   "language": "python",
+   "repository": "https://github.com/coleifer/sqlite-web",
+   "revision": "7ef482f929b89088fe992e04958547b9fbedf198",
+   "humanMinutes": null
+  },
+  {
+   "name": "pypiserver",
+   "language": "python",
+   "repository": "https://github.com/pypiserver/pypiserver",
+   "revision": "066bc8b39ae9dd8890302f10e5e0c62b07489419",
+   "humanMinutes": null
+  },
+  {
+   "name": "radicale",
+   "language": "python",
+   "repository": "https://github.com/Kozea/Radicale",
+   "revision": "feaf73609c6d20a8ad3d13feac8c8620715dcf9b",
+   "humanMinutes": null
+  },
+  {
+   "name": "changedetection.io",
+   "language": "python",
+   "repository": "https://github.com/dgtlmoon/changedetection.io",
+   "revision": "4a5348e49f3925e132975c36b3dff98fea469124",
+   "humanMinutes": null
+  },
+  {
+   "name": "isso",
+   "language": "python",
+   "repository": "https://github.com/isso-comments/isso",
+   "revision": "d902f2f703a75fb2f6398fd8efdb708ac3ad506e",
+   "humanMinutes": null
+  },
+  {
+   "name": "calibre-web",
+   "language": "python",
+   "repository": "https://github.com/janeczku/calibre-web",
+   "revision": "c9b2e581bca0dc0825241fdfc46221fd941d9d35",
+   "humanMinutes": null
+  },
+  {
+   "name": "fava",
+   "language": "python",
+   "repository": "https://github.com/beancount/fava",
+   "revision": "80e87ed98eb4e0491a061c9f35fc936a4fc0c55f",
+   "humanMinutes": null
+  },
+  {
+   "name": "grip",
+   "language": "python",
+   "repository": "https://github.com/joeyespo/grip",
+   "revision": "a3f0ab5c8942ac15cf68f790b80c0a43b3a4c71e",
+   "humanMinutes": null
+  },
+  {
+   "name": "glances",
+   "language": "python",
+   "repository": "https://github.com/nicolargo/glances",
+   "revision": "5559a2dc052d57322ff4235ef95a4f7df87c53b5",
+   "humanMinutes": null
+  },
+  {
+   "name": "flaskbb",
+   "language": "python",
+   "repository": "https://github.com/flaskbb/flaskbb",
+   "revision": "e7b220e0a17e66a31a5bc2b88029483c9dabc882",
+   "humanMinutes": null
+  },
+  {
+   "name": "uptime-kuma",
+   "language": "node",
+   "repository": "https://github.com/louislam/uptime-kuma",
+   "revision": "40e3957cdcfda5ae4e32750d8f723bfa664123d3",
+   "humanMinutes": null
+  },
+  {
+   "name": "json-server",
+   "language": "node",
+   "repository": "https://github.com/typicode/json-server",
+   "revision": "7c75c9f8b7ddcb96049149f2c96547330d550538",
+   "humanMinutes": null
+  },
+  {
+   "name": "thelounge",
+   "language": "node",
+   "repository": "https://github.com/thelounge/thelounge",
+   "revision": "70db8bcb6faf98e9c2a09018e26c28ae3eaa0b09",
+   "humanMinutes": null
+  },
+  {
+   "name": "node-red",
+   "language": "node",
+   "repository": "https://github.com/node-red/node-red",
+   "revision": "c3fffa24f4c6be676c9d810c768b4b0ad87c2a3f",
+   "humanMinutes": null
+  },
+  {
+   "name": "cronicle",
+   "language": "node",
+   "repository": "https://github.com/jhuckaby/Cronicle",
+   "revision": "58594f350f695e82b4ef43f1879367540025db71",
+   "humanMinutes": null
+  },
+  {
+   "name": "etherpad-lite",
+   "language": "node",
+   "repository": "https://github.com/ether/etherpad-lite",
+   "revision": "7bf9f6ddaea5e05d3a10029e542cb679f9b0b6e4",
+   "humanMinutes": null
+  },
+  {
+   "name": "tiddlywiki5",
+   "language": "node",
+   "repository": "https://github.com/TiddlyWiki/TiddlyWiki5",
+   "revision": "20da31ff553671637ae1e2a2d2b52b85cb3790b8",
+   "humanMinutes": null
+  },
+  {
+   "name": "verdaccio",
+   "language": "node",
+   "repository": "https://github.com/verdaccio/verdaccio",
+   "revision": "bad4f6a6ac2e6e090221dc953d1adc60279535a3",
+   "humanMinutes": null
+  },
+  {
+   "name": "ghost",
+   "language": "node",
+   "repository": "https://github.com/TryGhost/Ghost",
+   "revision": "23997ce5b9d8daf2dc439e57432678b11ef7ffbf",
+   "humanMinutes": null
+  },
+  {
+   "name": "docsify-cli",
+   "language": "node",
+   "repository": "https://github.com/docsifyjs/docsify-cli",
+   "revision": "2ad4dcaa28299b242da1e9b2261544e93440281e",
+   "humanMinutes": null
+  }
+ ]
+}

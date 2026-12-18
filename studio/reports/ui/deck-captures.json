@@ -6,7 +6,7 @@
       "title": "OpenAgenticWeb",
       "image": null,
       "source": null,
-      "capture": "33ffa1c7b32cc87a2ad9cfd33076b4d190748f05b74e499dd28508be34f637aa"
+      "capture": "d56fdd27ef1ed91ad3db3edba58c6c2834740794e706a749ccae89770c680db6"
     },
     {
       "number": 4,
@@ -26,8 +26,8 @@
       "number": 8,
       "title": "Four peers checked the same release",
       "image": "federation",
-      "source": "55cb4cfbe06e742f383999ab79cd22c9a2c45440ede8638af2fd881491b77713",
-      "capture": "a8ceebf091f389c390bd9c191e3e98419730c7f089df1cd15cdc64e7933b748b"
+      "source": "43b29622ec48a896cb37d7e98690a0c07922c6c3eba7f326978589c938ab06ad",
+      "capture": "5968f987dd05726598e7a3df66d787693165a05e7d86f446509336ac2b93ca9e"
     }
   ]
 }

@@ -14,6 +14,7 @@ Agents only ever read or draft. People keep every submit, delete and permission 
 
 - [How the interface tells the story](#how-the-interface-tells-the-story)
 - [What the releases demonstrate](#what-the-releases-demonstrate)
+- [New capabilities](#new-capabilities)
 - [Quick start](#quick-start)
 - [Tests](#tests)
 - [Generated artwork (C++20)](#generated-artwork-c20)
@@ -103,6 +104,16 @@ Five open protocols connect the review process:
 | [Federation](studio/reports/federation-bench.json) | 4 independent cross-origin peers returned six verified receipts in 73.6 ms in parallel versus 147.3 ms sequentially, one local run per mode. |
 | [Live conformance check](studio/reports/final-conformance-live.txt) | PASS P2 page.model with HTTP 200, PASS P4 page.asks on charter refusal and PASS P5 page.partner on refused contact. |
 
+## New capabilities
+
+Built for [the 10x plan](docs/PLAN_10X.md); see its Build status for measured results.
+
+- **AI job server lane.** Each Studio port serves the release's approved read and draft jobs over MCP (`/lane/mcp`) and OpenAPI (`/lane/jobs/<job>`) in a headless page that carries the caller's own app session. A job opens only the screens the release recorded it on. Call logs are hash-chained and readable only by a signed-in session.
+- **Signed evidence.** Peers sign their receipts with Ed25519 and publish keys at `/.well-known/oaw-keys.json`; the hub signs pilot approvals. **Run replay** on the Flagship verifies the peer receipt chain in the browser and says "signed answers" only when every signature checks. `GET /api/assurance` and `/api/assurance.zip` check and export the evidence pack; `node tools/verify-assurance.mjs` rechecks it offline.
+- **Per-job spending limits.** `/api/onboard/start` opens a budget job for an unseen public GitHub repo and runs `conversion/intake.py` in a sealed container, reporting progress at `/api/onboard/status/<id>`. It still needs admin approval, live inference switched on and a spending limit; defaults stay at an $8 cap under a $10 seal with live inference off.
+- **Upstream change replay and guard.** `/api/drift/history` reports replayed upstream commits; `studio/guard` checks pull requests in the intake sandbox and refuses (`neutral`, `sandbox-required`) when no sandbox is available.
+- **Intake funnel.** `/api/intake/funnel` reports the 20-repo unseen set.
+
 ## Quick start
 
 ### Requirements
@@ -160,10 +171,12 @@ Run these from `studio`.
 
 | Command | What it covers |
 | --- | --- |
-| `node --test tests/*.test.mjs` | Unit, evidence, guardrail, protocol, federation and interop suites (96 tests). Stop local servers first, because the interop suite needs ports 4514–4515. |
+| `node --test tests/*.test.mjs` | Unit, evidence, guardrail, protocol, federation, interop, job lane, signing, budget and guard suites (175 tests together with the bridge suite). Stop local servers first, because the interop suite needs ports 4514–4515. |
 | `npm run test:laptop` | Real-browser layout checks at 1280, 1366, 1440, 1512, 1920, 2560 and 3840 px in light and dark: axe accessibility, clipping, overflow and alignment. Needs the four peers on 4515–4518. Regenerates `reports/ui/*.png` and `reports/layout-metrics.json`. |
 | `node tests/record-clips.mjs` | Re-records the motion clips (needs ffmpeg). |
 | `node --test ../packages/wwaw-webmcp-bridge/tests/bridge.test.mjs` | The MIT WebMCP bridge. |
+| `npm test` | Job lane, signing, assurance, job budgets, intake start, guard and setup-kit suites, the Python intake and pacing tests, then the per-app browser walkthroughs. |
+| `npm run test:python` | Python intake, sandbox, pacing and budget tests only. |
 
 ## Generated artwork (C++20)
 

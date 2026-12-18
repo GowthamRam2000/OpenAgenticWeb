@@ -27,7 +27,9 @@ export async function bearer() {
 
 // Text requests only. Allow one token per serialized byte plus framing.
 // Successful responses without usage retain the full estimated charge.
-export async function metered(source, request, send) {
+// jobId binds the reservation to an open budget job, so the job's own ceiling
+// applies as well as the total cap.
+export async function metered(source, request, send, jobId = null) {
   const body = JSON.stringify(request)
   const estimated = Buffer.byteLength(body) + 1024
   const max = request.max_output_tokens ?? request.max_completion_tokens
@@ -36,6 +38,7 @@ export async function metered(source, request, send) {
     deployment: request.model,
     estimatedInputTokens: estimated,
     maxOutputTokens: max,
+    jobId,
   })
   let usage
   try {
@@ -64,7 +67,7 @@ export async function metered(source, request, send) {
       }
   return { usage: counts, costUsd: settle(id, counts) }
 }
-export async function responses(source, payload, authorization) {
+export async function responses(source, payload, authorization, jobId = null) {
   const { resource, activeDeployment, reasoningEffort } = liveSettings()
   const request = {
     ...payload,
@@ -73,29 +76,34 @@ export async function responses(source, payload, authorization) {
     reasoning: { effort: reasoningEffort },
   }
   let result
-  const bill = await metered(source, request, async (body) => {
-    const response = await fetch(
-      'https://' + resource + '.openai.azure.com/openai/v1/responses',
-      {
-        method: 'POST',
-        redirect: 'error',
-        signal: AbortSignal.timeout(75000),
-        headers: {
-          Authorization: authorization ?? (await bearer()),
-          'Content-Type': 'application/json',
+  const bill = await metered(
+    source,
+    request,
+    async (body) => {
+      const response = await fetch(
+        'https://' + resource + '.openai.azure.com/openai/v1/responses',
+        {
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(75000),
+          headers: {
+            Authorization: authorization ?? (await bearer()),
+            'Content-Type': 'application/json',
+          },
+          body,
         },
-        body,
-      },
-    )
-    if (!response.ok)
-      throw Object.assign(Error('Azure request failed'), {
-        status: response.status,
-        retryAfter: Number(response.headers.get('retry-after')),
-      })
-    result = await response.json()
-    if (result.error || result.status === 'failed')
-      throw Error('Azure request failed')
-    return result.usage
-  })
+      )
+      if (!response.ok)
+        throw Object.assign(Error('Azure request failed'), {
+          status: response.status,
+          retryAfter: Number(response.headers.get('retry-after')),
+        })
+      result = await response.json()
+      if (result.error || result.status === 'failed')
+        throw Error('Azure request failed')
+      return result.usage
+    },
+    jobId,
+  )
   return { output: result.output, ...bill }
 }

@@ -318,7 +318,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
               (/^[$+−-]?\d[\d., /×%→$+-]*(?:ms|s|KB|MB|tokens)?(?: parallel)?$/i.test(
                 e.textContent.trim(),
               ) ||
-                /^\d+ (signed answers|of \d+) · [\d.]+ ms$|^\d+\/\d+ passed · \$/.test(
+                /^\d+ ((checked|signed) answers|of \d+) · [\d.]+ ms$|^\d+\/\d+ passed · \$/.test(
                   e.textContent.trim(),
                 )),
           )
@@ -504,9 +504,19 @@ await withWorkspace(4591, async ({ env, tmp }) => {
       await page.waitForSelector('.stage .peer.quiet')
       await page.getByRole('button', { name: 'Run replay' }).click()
       await page.waitForSelector('.stage[data-phase=done]')
-      await page
-        .locator('[role=status]', { hasText: '6 signed answers' })
-        .waitFor()
+      // Studio replays saved, hash-chained answers, which stay "checked".
+      if (!(await page.locator('#simulation').count()))
+        return await page
+          .locator('[role=status]', { hasText: '6 checked answers' })
+          .waitFor()
+      // The Flagship says "signed" only when live peer receipts verified;
+      // without reachable peers the saved six answers stay "checked".
+      const status = page.locator('#simulation[data-signatures]')
+      await status.waitFor()
+      const text = await status.textContent()
+      if ((await status.getAttribute('data-signatures')) === 'unverified')
+        assert.match(text, /^6 checked answers · /)
+      else assert.match(text, /^4 signed answers · [\d.]+ ms$/)
     }
     if (width === 1440 || width === 3840) await playback()
     await page.click('#issue')
@@ -554,7 +564,7 @@ await withWorkspace(4591, async ({ env, tmp }) => {
       if (prefix === 'kanboard') {
         await click('Overview')
         await page.waitForSelector('.fleet')
-        await page.getByText(/sent back \d+ signed answers/).waitFor()
+        await page.getByText(/sent back \d+ checked answers/).waitFor()
         await check('overview', true)
         if (width === 1440) {
           const result = page.locator('.impact footer b')

@@ -1,10 +1,11 @@
 import { LoadingScreen } from './LoadingScreen'
-import React, { useState } from 'react'
-import { Check } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { Check, X } from 'lucide-react'
 import { stack, workspace } from './Portfolio'
 
 // Three steps, each with its own button, and an ending that says what happens
-// next. Nothing here sends code anywhere or spends money.
+// next. Only Paid conversion spends money: the server refuses it until the
+// owner switches on paid AI, and it stops at the limit typed here.
 const stepNames = ['Address', 'Lookup', 'Readiness check']
 const stageNames = {
   'Validate repository': 'Address check',
@@ -13,13 +14,69 @@ const stageNames = {
   'Evaluate existing release or recipe plan': 'Tested-version search',
   'Ready for approved conversion': 'Result',
 }
+// The conversion's own stages, in order, as nouns.
+const conversionStages = [
+  ['clone', 'Copy'],
+  ['discover', 'Setup'],
+  ['install', 'Install'],
+  ['launch', 'Start'],
+  ['checks', 'Tests'],
+]
+const stopped = [
+  [
+    /^live-refused:not-enabled$/,
+    'Paid conversion is not switched on yet, so nothing was spent.',
+  ],
+  [
+    /^live-refused:/,
+    'The spending limit did not reach the converter, so nothing was spent.',
+  ],
+  [
+    /^(clone-failed|invalid-url|invalid-rev)$/,
+    'The code could not be copied from GitHub.',
+  ],
+  [/^too-large$/, 'The app is too large to copy.'],
+  [
+    /^discover-over-limit$/,
+    'The spending limit ran out before setup finished.',
+  ],
+  [/^discover-/, 'The AI could not work out how to set up this app.'],
+  [/^lost$/, "The studio restarted, so this conversion's progress is lost."],
+  [
+    /^(revision|source)-mismatch$/,
+    'The copied code changed during setup, so the conversion stopped.',
+  ],
+  [/^unsupported-runtime$/, "This app's language is not supported yet."],
+  [/^install-/, "The app's packages could not be installed."],
+  [/^sandbox-error$/, 'The sealed test space failed, not the app. Try again.'],
+  [/^launch-failed$/, 'The app did not start.'],
+  [/^checks-/, 'The app started but did not pass its tests.'],
+]
+function verdict(status) {
+  if (status.state === 'running')
+    return 'Converting. This can take up to an hour; the dialog can be closed.'
+  if (status.state === 'completed')
+    return 'Converted. The app installed, started and passed its tests in a sealed copy.'
+  const reason = status.result?.reason ?? ''
+  return (
+    stopped.find(([test]) => test.test(reason))?.[1] ??
+    'The conversion stopped before it finished.'
+  )
+}
+const refusals = {
+  402: 'That limit is more than the budget has left.',
+  403: "Paid conversion needs the owner's budget approval in Admin settings first.",
+  409: 'Another conversion is running. Try again when it ends.',
+}
 
 export default function OnboardModal({ dialog, catalog = [] }) {
   const [repo, edit] = useState(''),
     [info, set] = useState(),
     [steps, update] = useState([]),
     [busy, wait] = useState(false),
-    [error, fail] = useState('')
+    [error, fail] = useState(''),
+    [limit, setLimit] = useState(''),
+    [conversion, track] = useState(null)
   const done = steps.length === 5
   const result = done ? steps[4] : null
   // The highlighted step is always the next thing to do.
@@ -29,10 +86,67 @@ export default function OnboardModal({ dialog, catalog = [] }) {
   const app = converted
     ? catalog.find((c) => c.revision === result.revision)
     : null
+  const remaining = info?.budget?.remainingUsd ?? 0
+  const converting = conversion?.state === 'running'
   function reset() {
     set(null)
     update([])
     fail('')
+    track(null)
+  }
+  // Poll while the dialog is open and the conversion is running.
+  useEffect(() => {
+    if (!conversion || conversion.state !== 'running') return
+    const id = conversion.intakeId
+    const timer = setInterval(async () => {
+      if (!dialog.current?.open) return
+      try {
+        const r = await fetch('/api/onboard/status/' + id)
+        // Status lives in server memory; a restart forgets it.
+        const next =
+          r.status === 404
+            ? { state: 'failed', result: { ok: false, reason: 'lost' } }
+            : r.ok
+              ? await r.json()
+              : null
+        if (!next) return
+        track((now) => (now?.intakeId === id ? { ...now, ...next } : now))
+      } catch {
+        // A missed poll is retried on the next tick.
+      }
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [conversion?.intakeId, conversion?.state])
+  async function convert(e) {
+    e.preventDefault()
+    wait(true)
+    fail('')
+    try {
+      const r = await fetch('/api/onboard/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          repo: repo.trim(),
+          approved: true,
+          maxUsd: Number(limit),
+        }),
+      })
+      const body = await r.json().catch(() => ({}))
+      if (!r.ok || !body.started) {
+        fail(refusals[r.status] ?? 'The conversion could not start. Try again.')
+        return
+      }
+      track({
+        intakeId: body.intakeId,
+        state: 'running',
+        stages: [],
+        spentUsd: 0,
+      })
+    } catch {
+      fail('The conversion could not start. Try again.')
+    } finally {
+      wait(false)
+    }
   }
   async function lookUp(e) {
     e.preventDefault()
@@ -104,7 +218,7 @@ export default function OnboardModal({ dialog, catalog = [] }) {
         <input
           id="repo"
           required
-          disabled={busy}
+          disabled={busy || converting}
           placeholder="https://github.com/kanboard/kanboard"
           value={repo}
           onChange={(e) => {
@@ -156,13 +270,70 @@ export default function OnboardModal({ dialog, catalog = [] }) {
               <>
                 <strong>Not converted yet.</strong>
                 <p>
-                  First, someone copies the app's code to this computer and
-                  reviews it. Converting then sends the code to Azure and costs
-                  money, so an administrator must switch on paid AI and set a
-                  spending limit.
+                  Converting sends the code to Azure and costs money, so the
+                  paid conversion needs the owner's budget approval.
                 </p>
+                <p>Budget remaining: ${remaining.toFixed(2)}</p>
               </>
             )}
+          </div>
+        )}
+        {done && !converted && !result.local && !conversion && (
+          <div className="spend">
+            <label htmlFor="limit">Spending limit in dollars</label>
+            <input
+              id="limit"
+              type="number"
+              inputMode="decimal"
+              min="0.01"
+              step="0.01"
+              max={remaining}
+              disabled={busy || remaining <= 0}
+              value={limit}
+              onChange={(e) => setLimit(e.target.value)}
+            />
+          </div>
+        )}
+        {conversion && (
+          <div
+            className={
+              'outcome ' +
+              (conversion.state === 'completed'
+                ? 'ready'
+                : conversion.state === 'failed'
+                  ? 'stopped'
+                  : 'waiting')
+            }
+            role="status"
+          >
+            <ol className="conversion" aria-label="Conversion stages">
+              {conversionStages.map(([key, name], i) => {
+                const seen = conversion.stages.find((s) => s.stage === key)
+                const now =
+                  !seen && converting && i === conversion.stages.length
+                const state = seen?.status ?? (now ? 'now' : 'waiting')
+                return (
+                  <li
+                    key={key}
+                    className={state}
+                    aria-current={now ? 'step' : undefined}
+                  >
+                    <b>
+                      {state === 'passed' ? (
+                        <Check size={13} />
+                      ) : state === 'failed' ? (
+                        <X size={13} />
+                      ) : (
+                        i + 1
+                      )}
+                    </b>
+                    {name}
+                  </li>
+                )
+              })}
+            </ol>
+            <strong>{verdict(conversion)}</strong>
+            <p>Cost so far: ${(conversion.spentUsd ?? 0).toFixed(4)}</p>
           </div>
         )}
         {error && <p role="alert">{error}</p>}
@@ -194,8 +365,20 @@ export default function OnboardModal({ dialog, catalog = [] }) {
               {app.title} decision
             </a>
           )}
-          {done && !converted && (
-            <a className="primary" href="/admin">
+          {done && !converted && !result.local && !conversion && (
+            <button
+              type="button"
+              className="primary"
+              disabled={
+                busy || !(Number(limit) > 0 && Number(limit) <= remaining)
+              }
+              onClick={convert}
+            >
+              Paid conversion
+            </button>
+          )}
+          {done && !converted && (result.local || !conversion) && (
+            <a className={result.local ? 'primary' : 'outline'} href="/admin">
               Admin settings
             </a>
           )}

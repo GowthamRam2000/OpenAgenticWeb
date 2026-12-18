@@ -361,7 +361,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 74.578125,
+    "minClearance": 72.3125,
     "railLeftPx": 0,
     "mainContentWidth": 1162.796875,
     "mainPaneWidth": 1224,
@@ -382,7 +382,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 74.578125
+    "darkMinClearance": 72.3125
   },
   {
     "name": "drift",
@@ -1326,7 +1326,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 47.4375,
+    "minClearance": 45.46875,
     "railLeftPx": 0,
     "mainContentWidth": 1014.59375,
     "mainPaneWidth": 1068,
@@ -1347,7 +1347,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 47.4375
+    "darkMinClearance": 45.46875
   },
   {
     "name": "drift",
@@ -2291,7 +2291,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 62.40625,
+    "minClearance": 60.265625,
     "railLeftPx": 0,
     "mainContentWidth": 1096.296875,
     "mainPaneWidth": 1154,
@@ -2312,7 +2312,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 62.40625
+    "darkMinClearance": 60.265625
   },
   {
     "name": "drift",
@@ -3256,7 +3256,7 @@
     "inspectorUtilization": 0.9426423499930391,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 85.234375,
+    "minClearance": 82.84375,
     "railLeftPx": 0,
     "mainContentWidth": 1220.9375,
     "mainPaneWidth": 1285.203125,
@@ -3277,7 +3277,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9426423499930391,
     "darkAxeViolations": 0,
-    "darkMinClearance": 85.234375
+    "darkMinClearance": 82.84375
   },
   {
     "name": "drift",
@@ -4221,7 +4221,7 @@
     "inspectorUtilization": 0.9356519074613145,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 151.296875,
+    "minClearance": 148.15625,
     "railLeftPx": 0,
     "mainContentWidth": 1584.59375,
     "mainPaneWidth": 1668,
@@ -4242,7 +4242,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9356519074613145,
     "darkAxeViolations": 0,
-    "darkMinClearance": 151.296875
+    "darkMinClearance": 148.15625
   },
   {
     "name": "drift",
@@ -5186,7 +5186,7 @@
     "inspectorUtilization": 0.9417008166073405,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 208.4375,
+    "minClearance": 203.515625,
     "railLeftPx": 0,
     "mainContentWidth": 2160,
     "mainPaneWidth": 2308,
@@ -5207,7 +5207,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9417008166073405,
     "darkAxeViolations": 0,
-    "darkMinClearance": 208.4375
+    "darkMinClearance": 203.515625
   },
   {
     "name": "drift",
@@ -6151,7 +6151,7 @@
     "inspectorUtilization": 0.9366112014679511,
     "tableErrors": [],
     "columns": 25,
-    "minClearance": 305.3125,
+    "minClearance": 298.21875,
     "railLeftPx": 0,
     "mainContentWidth": 3072,
     "mainPaneWidth": 3540,
@@ -6172,7 +6172,7 @@
     "darkVerticalOccupancy": 1,
     "darkInspectorUtilization": 0.9366112014679511,
     "darkAxeViolations": 0,
-    "darkMinClearance": 305.3125
+    "darkMinClearance": 298.21875
   },
   {
     "name": "drift",

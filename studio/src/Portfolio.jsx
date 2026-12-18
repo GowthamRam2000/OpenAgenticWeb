@@ -341,7 +341,7 @@ export default function Portfolio({ catalog, data, choose }) {
                 network.peers.length +
                   ' independent checkers sent back ' +
                   network.benchmark.parallel.chainLength +
-                  ' signed answers',
+                  ' checked answers',
             ],
             [
               'Drift',

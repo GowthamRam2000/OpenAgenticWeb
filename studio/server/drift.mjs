@@ -3,15 +3,29 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import {
   copyFileSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from 'node:fs'
 import { resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { chromium } from 'playwright-core'
 import { activeDir } from './governance.mjs'
 import { verify } from './acceptance.mjs'
-import { assemble, profile, snapshot, read, hash, json } from './project.mjs'
+import {
+  assemble,
+  profile,
+  snapshot,
+  launch,
+  read,
+  hash,
+  json,
+} from './project.mjs'
+import { prepare } from './runtime.mjs'
+import { visit } from './recipe-checks.mjs'
+import { signIn } from './session.mjs'
 import { getSummary } from './budget.mjs'
 
 const report = 'reports/drift-repair.json'
@@ -25,12 +39,25 @@ function diff(name, before, after) {
   assert.equal(result.status, 1)
   return result.stdout
 }
-function patch(cwd, input) {
-  execFileSync('git', ['apply', '--no-index', '-'], {
-    cwd,
-    input,
-    env: { ...process.env, GIT_CEILING_DIRECTORIES: resolve(cwd, '..') },
-  })
+function patch(cwd, input, reverse = false, check = false) {
+  execFileSync(
+    'git',
+    [
+      'apply',
+      '--no-index',
+      ...(reverse ? ['-R'] : []),
+      ...(check ? ['--check'] : []),
+      '-',
+    ],
+    {
+      cwd,
+      input,
+      stdio: ['pipe', 'pipe', 'pipe'],
+      maxBuffer: 64 * 1024 * 1024,
+      timeout: 120000,
+      env: { ...process.env, GIT_CEILING_DIRECTORIES: resolve(cwd, '..') },
+    },
+  )
 }
 function repair(work, dir, upstreamDiff, broken) {
   snapshot(work + '/source')
@@ -209,5 +236,222 @@ export async function runDrift(live = false) {
       rmSync(path, { recursive: true, force: true })
   }
 }
-if (import.meta.main)
-  console.log(JSON.stringify(await runDrift(process.argv[2] === '--repair')))
+
+// Measurement only: apply one upstream change to the pinned release and rerun the
+// release checks and a plain test. Nothing here repairs, calls a model or spends.
+const generated = ['python', 'node'].includes(profile.runtime)
+const firstLine = (e) =>
+  String(e?.message ?? e)
+    .split('\n')[0]
+    .slice(0, 240)
+let runs = 0
+const scratch = (dir) => dir + '/probe-' + ++runs
+
+export function releaseCopy() {
+  const release = activeDir(profile)
+  const active = json(release + '/state.json')
+  assert(active.verified && active.revision === profile.revision)
+  assert.equal(hash(read(release + '/conversion.patch')), active.digest)
+  const dir = mkdtempSync('runs/drift-')
+  for (const file of readdirSync(release))
+    if (file !== 'converted.zip' && statSync(release + '/' + file).isFile())
+      copyFileSync(release + '/' + file, dir + '/' + file)
+  return { release, dir, active }
+}
+
+// 'clean' when the change applies to the pinned source without fuzz; 'conflict'
+// when it does not; 'timeout' when git apply runs past its two-minute cap.
+export function applyCheck(diff, reverse = false) {
+  const folder = mkdtempSync('runs/drift-apply-')
+  rmSync(folder, { recursive: true })
+  try {
+    snapshot(folder)
+    patch(folder, diff, reverse, true)
+    return 'clean'
+  } catch (e) {
+    return e.code === 'ETIMEDOUT' || e.signal === 'SIGTERM'
+      ? 'timeout'
+      : 'conflict'
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
+}
+export const mutation =
+  (diff, reverse = false) =>
+  (path) =>
+    patch(path, diff, reverse)
+export const applies = (diff, reverse = false) =>
+  applyCheck(diff, reverse) === 'clean'
+
+function classify(message, capabilities) {
+  if (/^(Launch failed|Application startup failed)/.test(message))
+    return 'app did not start'
+  if (/git apply|Patch was not applied/.test(message))
+    return 'release patch conflict'
+  return capabilities.some((c) => toolIn(message, c))
+    ? 'tool failure'
+    : 'unclassified'
+}
+const toolIn = (message, c) =>
+  new RegExp('(^|[^a-z0-9_])' + c.name + '([^a-z0-9_]|$)').test(message) ||
+  message.startsWith(c.label + ' ')
+
+// Release jobs: the full acceptance check with tool denials recorded, not asserted.
+export async function toolCheck(dir, state, mutate) {
+  const folder = scratch(dir)
+  const denials = {}
+  const started = performance.now()
+  try {
+    const result = await verify(dir, state, {
+      folder,
+      denials,
+      mutate,
+      start() {},
+    })
+    return {
+      ok: !Object.keys(denials).length,
+      passed: Object.keys(result.evidence).length,
+      broken: Object.keys(denials).sort(),
+      denials,
+      ms: performance.now() - started,
+    }
+  } catch (e) {
+    const error = firstLine(e)
+    const enabled = state.capabilities.filter((c) => c.effect !== 'manual')
+    return {
+      ok: false,
+      // Kanboard's acceptance stops at the first failed tool, so only that one is named.
+      broken: [
+        ...new Set([
+          ...Object.keys(denials),
+          ...enabled.filter((c) => toolIn(error, c)).map((c) => c.name),
+        ]),
+      ].sort(),
+      denials,
+      error,
+      failure: Object.keys(denials).length
+        ? 'tool failure'
+        : classify(error, enabled),
+      ms: performance.now() - started,
+    }
+  } finally {
+    for (const path of [folder, folder + '-original'])
+      rmSync(path, { recursive: true, force: true })
+  }
+}
+
+const fill = (value, record) =>
+  value.replace(/\{titles\.(\d+)\}/g, (_, i) => record.titles[Number(i)])
+
+// The substitute test: what a plain generated end-to-end test catches on the
+// unconverted application. It loads each recorded screen, waits for the recorded
+// ready selector, and checks the recorded text and fields, with no WebMCP.
+export async function plainCheck(dir, mutate) {
+  const folder = scratch(dir)
+  const failures = []
+  const started = performance.now()
+  let app, browser
+  try {
+    snapshot(folder)
+    mutate(folder)
+    let record
+    try {
+      if (generated) app = await prepare(folder, dir)
+      else {
+        app = await launch(folder)
+        const { seed } = await import('../' + profile.acceptance)
+        record = seed(folder, true)
+      }
+    } catch (e) {
+      failures.push('launch: ' + firstLine(e))
+      return { ok: false, failures, ms: performance.now() - started }
+    }
+    browser = await chromium.launch({ channel: 'chrome' })
+    const page = await (await browser.newContext()).newPage()
+    page.setDefaultTimeout(6000)
+    const origin = new URL(app.url).origin
+    await page.route('**/*', (r) =>
+      new URL(r.request().url()).origin === origin ? r.continue() : r.abort(),
+    )
+    page.on('pageerror', (e) => failures.push('page error: ' + firstLine(e)))
+    page.on('response', (r) => {
+      if (r.request().isNavigationRequest() && r.status() >= 400)
+        failures.push('HTTP ' + r.status() + ' ' + new URL(r.url()).pathname)
+    })
+    const step = async (name, run) => {
+      try {
+        await run()
+      } catch (e) {
+        failures.push(name + ': ' + firstLine(e))
+      }
+    }
+    const shows = async (expected) => {
+      const text = await page.locator('body').innerText()
+      assert(text.includes(expected), 'missing text ' + expected)
+    }
+    if (generated)
+      for (const check of app.recipe.checks)
+        await step(check.name, async () => {
+          await visit(page, app, check)
+          // A draft check's text is the value to type, not something on screen.
+          if (check.field) assert(await page.locator(check.field).isVisible())
+          else await shows(check.contains.replaceAll('{token}', app.token))
+        })
+    else {
+      const { exerciseManual } = await import('../' + profile.acceptance)
+      await step('sign in and board', async () => {
+        await signIn(page, app.url)
+        await exerciseManual(page, record)
+      })
+      if (!failures.length)
+        for (const s of profile.scenario)
+          await step(s.name ?? s.click ?? s.clickText ?? 'back', async () => {
+            if (s.click) await page.locator(s.click).first().click()
+            if (s.clickText)
+              await page
+                .getByText(fill(s.clickText, record), { exact: true })
+                .first()
+                .click()
+            if (s.back) await page.goBack()
+            if (s.ready) await page.locator(s.ready).first().waitFor()
+            for (const text of s.read ?? []) await shows(fill(text, record))
+            if (s.field) assert(await page.locator(s.field).isVisible())
+          })
+    }
+    return { ok: !failures.length, failures, ms: performance.now() - started }
+  } finally {
+    await browser?.close()
+    app?.child.kill()
+    rmSync(folder, { recursive: true, force: true })
+  }
+}
+
+// One upstream change against the pinned release: does it apply, do release jobs
+// still pass, and would a plain test have noticed?
+export async function replayChange(diff, { reverse = false, copy } = {}) {
+  const own = !copy
+  const { dir, active } = copy ?? releaseCopy()
+  try {
+    const apply = applyCheck(diff, reverse)
+    if (apply !== 'clean') return { applied: false, apply }
+    const mutate = mutation(diff, reverse)
+    const tools = await toolCheck(dir, active, mutate)
+    const plain = await plainCheck(dir, mutate)
+    return { applied: true, tools, plain }
+  } finally {
+    if (own) rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+if (import.meta.main) {
+  const [mode, file, flag] = process.argv.slice(2)
+  if (mode === '--replay')
+    console.log(
+      JSON.stringify(
+        await replayChange(readFileSync(file, 'utf8'), {
+          reverse: flag === '--reverse',
+        }),
+      ),
+    )
+  else console.log(JSON.stringify(await runDrift(mode === '--repair')))
+}

@@ -1,6 +1,8 @@
 import { safety, federation } from './portfolio-store.mjs'
 import { protocols } from './protocols.mjs'
-import { onboard } from './onboard-api.mjs'
+import { onboard, onboardStatus } from './onboard-api.mjs'
+import { jobLane } from './job-lane.mjs'
+import { assuranceRequest } from './assurance.mjs'
 import { runProfile, retail } from './profile-worker.mjs'
 import { policy } from './policy.mjs'
 import { getReadiness, scanReadiness } from './readiness-api.mjs'
@@ -410,6 +412,8 @@ async function agent(body, res) {
 }
 initAdmin()
 const protocolRequest = protocols(origin, profile)
+const lane = jobLane(origin, () => ({ state: current, dir, app: portal.url }))
+lane.ready().catch(() => {})
 const app = http.createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Frame-Options', 'DENY')
@@ -424,6 +428,7 @@ const app = http.createServer(async (req, res) => {
   }
   try {
     if (req.headers.host !== host) return send(403, {})
+    if (await lane(req, res)) return
     if (await handleAdmin(req, res, origin)) return
     if (await protocolRequest(req, res)) return
     const path = req.url === '/?loading=1' ? '/' : req.url
@@ -464,6 +469,18 @@ const app = http.createServer(async (req, res) => {
       }
       if (path === '/api/drift')
         return send(200, json('reports/drift-repair.json'))
+      if (path === '/api/drift/history')
+        return send(200, json('reports/drift-history.json'))
+      if (path === '/api/intake/funnel')
+        return send(200, json('reports/intake-funnel.json'))
+      const status = /^\/api\/onboard\/status\/([^/?#]+)$/.exec(path)
+      if (status) return onboardStatus(status[1], send)
+      if (
+        await assuranceRequest(path, res, send, profile.release, {
+          digest: current.digest,
+        })
+      )
+        return
       if (path === '/api/readiness/uplift')
         return send(200, json('reports/geo-uplift.json'))
       if (path === '/api/security/safety' || path === '/api/security/redteam')

@@ -102,11 +102,22 @@ const readers = new Map([
   ]),
 ])
 const mimeType = 'application/json'
+export const protocolVersion = '2025-03-26'
+// Shared by the evidence tools and the job lane so both return one shape.
+export function toolResult(data, receipt = {}, isError = false) {
+  const text = JSON.stringify(data)
+  return {
+    content: [{ type: 'text', text }],
+    structuredContent: data,
+    isError,
+    _meta: { receipt: { sha256: sha256(text), ...receipt } },
+  }
+}
 export async function mcp(method, params) {
   switch (method) {
     case 'initialize':
       return {
-        protocolVersion: '2025-03-26',
+        protocolVersion,
         serverInfo: { name: 'openagenticweb', version: '1.0.0' },
         capabilities: { tools: {}, resources: {} },
       }
@@ -116,17 +127,12 @@ export async function mcp(method, params) {
       return { tools }
     case 'tools/call': {
       try {
-        const data = await execute(
-          params.name,
-          params.arguments === undefined ? {} : params.arguments,
+        return toolResult(
+          await execute(
+            params.name,
+            params.arguments === undefined ? {} : params.arguments,
+          ),
         )
-        const text = JSON.stringify(data)
-        return {
-          content: [{ type: 'text', text }],
-          structuredContent: data,
-          isError: false,
-          _meta: { receipt: { sha256: sha256(text) } },
-        }
       } catch (e) {
         if (e instanceof RpcError) throw e
         return {

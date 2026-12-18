@@ -1,7 +1,7 @@
 import { consumeAgentBudget } from './runtime/runner.js'
 import { AgentNetwork, validateNetwork } from './runtime/kernel.js'
 import { browserMockCompletion } from './runtime/llm.js'
-import { telemetry, nodeLabel } from './telemetry.js'
+import { telemetry, nodeLabel, verifyReceipts } from './telemetry.js'
 const el = (id) => document.getElementById(id)
 async function permitted(engine, network, peerOrigin) {
   return (
@@ -279,7 +279,33 @@ export function lab(engine) {
     agents.length + ' helpers · ' + peers.length + ' independent checkers',
   ).onclick()
   const status = el('simulation')
-  telemetry(svg, el('play'), status, status.dataset.ms, status.dataset.count)
+  // Receipts and keys are public; only allow-listed peer origins are asked,
+  // and nothing from the visitor is sent.
+  const signed = peers
+    .map(([name, link]) => [name, new URL(link).origin])
+    .filter(([, origin]) => engine.top.manifest.allowed_peers.includes(origin))
+  async function signatures() {
+    try {
+      return await verifyReceipts(signed)
+    } catch (error) {
+      if (error.name !== 'NotSupportedError') throw error
+      const r = await fetch('/api/receipt-chain', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+      })
+      if (!r.ok) throw Error('Hub answered ' + r.status)
+      const result = await r.json()
+      return { ...result, path: 'hub', verified: result.verified === true }
+    }
+  }
+  telemetry(
+    svg,
+    el('play'),
+    status,
+    status.dataset.ms,
+    status.dataset.count,
+    signatures,
+  )
   if (Object.keys(net.links).length > 1) {
     const button = document.createElement('button')
     button.textContent = 'Checker run'
@@ -295,7 +321,7 @@ export function lab(engine) {
           new Set(chain.map((c) => c.network)).size +
           ' sites agreed · ' +
           chain.length +
-          ' signed answers'
+          ' checked answers'
         el('audit').replaceChildren()
         el('chain').textContent = JSON.stringify(chain, null, 2)
         el('records').hidden = false

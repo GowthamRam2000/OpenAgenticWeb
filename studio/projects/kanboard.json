@@ -48,5 +48,47 @@
       "name": "draft_task_title",
       "field": "#modal-content #form-title"
     }
-  ]
+  ],
+  "screens": {
+    "Dashboard": [
+      "/",
+      "/dashboard",
+      "/dashboard/{id}",
+      "/?controller=DashboardController&action=show",
+      "/?controller=DashboardController&action=show&user_id={id}"
+    ],
+    "My tasks": [
+      "/dashboard/{id}/tasks",
+      "/?controller=DashboardController&action=tasks",
+      "/?controller=DashboardController&action=tasks&user_id={id}"
+    ],
+    "My subtasks": [
+      "/dashboard/{id}/subtasks",
+      "/?controller=DashboardController&action=subtasks",
+      "/?controller=DashboardController&action=subtasks&user_id={id}"
+    ],
+    "New project": [
+      "/?controller=ProjectCreationController&action=create"
+    ],
+    "New group": [
+      "/?controller=GroupCreationController&action=show",
+      "/?controller=GroupListController&action=index"
+    ],
+    "Board": [
+      "/board/{id}",
+      "/b/{id}",
+      "/?controller=BoardViewController&action=show&project_id={id}"
+    ],
+    "Task detail": [
+      "/task/{id}",
+      "/t/{id}",
+      "/?controller=TaskViewController&action=show&task_id={id}"
+    ],
+    "New task": [
+      "/board/{id}",
+      "/b/{id}",
+      "/?controller=BoardViewController&action=show&project_id={id}",
+      "/?controller=TaskCreationController&action=show&project_id={id}"
+    ]
+  }
 }

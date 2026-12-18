@@ -1,0 +1,10 @@
+{
+  "name": "hostile-fixture",
+  "version": "0.0.1",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "preinstall": "node probe.js install",
+    "start": "node server.js"
+  }
+}

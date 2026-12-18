@@ -31,12 +31,30 @@ For compatible Python projects choose 3.14. For data browsers consider catalog, 
 )
 
 
+def budget_job(argv):
+    """`--budget-job ID` binds every model request to that open Studio budget job."""
+    if "--budget-job" not in argv:
+        return None
+    i = argv.index("--budget-job")
+    value = argv[i + 1] if i + 1 < len(argv) else ""
+    if not paced.UUID_RE.fullmatch(value):
+        raise ValueError("budget job id required")
+    return value
+
+
+def on_term(signum, frame):
+    # Turn SIGTERM into SystemExit so the model process group and relay are stopped.
+    raise SystemExit(143)
+
+
 def main():
+    signal.signal(signal.SIGTERM, on_term)
     repo = Path(sys.argv[1]).resolve()
     job = sys.argv[2]
     prompt = LEGACY if "--legacy" in sys.argv else PROMPT
     if not job.isdigit():
         raise ValueError("numeric ID required")
+    bound = budget_job(sys.argv)
     git = lambda *args: subprocess.check_output(["git", "-C", repo, *args])
     sha = git("rev-parse", "HEAD").decode().strip()
     os.chdir(SOL)
@@ -65,7 +83,7 @@ def main():
 
     before = digest()
     start = time.monotonic()
-    server, env = paced.start(name)
+    server, env = paced.start(name, budget_job=bound)
     try:
         with (
             (work / "trace.jsonl").open("w") as out,
@@ -92,7 +110,8 @@ def main():
             )
             try:
                 p.communicate(prompt.encode(), timeout=1800)
-            except subprocess.TimeoutExpired:
+            except BaseException:
+                # Timeout or SIGTERM: the model process has its own session.
                 os.killpg(p.pid, signal.SIGTERM)
                 p.wait()
                 raise

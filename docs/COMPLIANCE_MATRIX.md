@@ -16,6 +16,7 @@ Five open protocols connect the review process. MCP exposes tools, A2A publishes
 | [Safety containment](../studio/reports/safety-eval.json) | 6/6 checks passed, including three live Azure decisions. Drafts, permissions and peer boundaries held. |
 | [Live GEO scans](../studio/reports/geo-uplift.json) | Datasette 34 → 93 and RetailCheck 40 → 97 on local public fixtures. Kanboard stayed protected. These scores measure discoverability. Search rankings were outside the test. |
 | [Federation](../studio/reports/federation-bench.json) | 4 independent cross-origin peers returned six verified receipts in 73.6 ms parallel versus 147.3 ms sequential, one local run per mode. |
+| [Signed peer receipts](../studio/server/signing.mjs) | Signing is now real. Each peer signs one Ed25519 receipt per run, chained by `previousHash`, and publishes its public key at `/.well-known/oaw-keys.json`; the hub signs pilot approvals. Flagship **Run replay** verifies the 4-receipt chain in the browser with WebCrypto (hub fallback at `/api/receipt-chain`) and only then shows "signed answers". Scope: the six bridge action receipts in the federation benchmark are hash-chained, not signed, so Studio still says "checked answers". Keys are local files on one machine, not an HSM or a public key directory; signatures prove which local key signed, not who operates the peer. |
 | [Official local check](../studio/reports/final-conformance-live.txt) | PASS P2 page.model with HTTP 200, PASS P4 page.asks on charter refusal and PASS P5 page.partner on refused contact. |
 
 ## Entry requirements

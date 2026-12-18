@@ -17,3 +17,14 @@ CREATE VIEW IF NOT EXISTS recent AS
  SELECT id,source,deployment,createdAt,state,reserved/1e8 AS reservedUsd,
  cost/1e8 AS costUsd,inputTokens,cachedInputTokens,outputTokens
  FROM reservations ORDER BY createdAt DESC,rowid DESC LIMIT 30;
+-- Per-job spending ceilings. Job requests are ordinary reservations linked here,
+-- so runtimes that predate jobs still count them toward the total.
+CREATE TABLE IF NOT EXISTS jobs (
+ id TEXT PRIMARY KEY, source TEXT NOT NULL, createdAt INTEGER NOT NULL,
+ expiresAt INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'open',
+ ceiling INTEGER NOT NULL, status TEXT, meta TEXT
+) STRICT;
+CREATE TABLE IF NOT EXISTS job_reservations (
+ reservation TEXT PRIMARY KEY, job TEXT NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS job_reservations_by_job ON job_reservations(job);

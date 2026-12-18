@@ -9,6 +9,7 @@
     "build": "vite build",
     "start": "node server/catalog.mjs",
     "test": "node tests/test-all.mjs",
+    "test:python": "python3 -m unittest discover -s conversion/tests && cd ../benchmark/sol && python3 -m unittest test_paced test_budget",
     "verify": "node tests/verify-all.mjs",
     "test:measurement": "node tests/test-all.mjs --measurement",
     "test:laptop": "node tests/laptop.mjs",

@@ -1,0 +1,24 @@
+{
+  "action": "opened",
+  "number": 7,
+  "pull_request": {
+    "number": 7,
+    "state": "open",
+    "title": "Rename dashboard overview markup",
+    "head": {
+      "ref": "dashboard-markup",
+      "sha": "1111111111111111111111111111111111111111",
+      "repo": { "full_name": "kanboard/kanboard" }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+      "repo": {
+        "full_name": "kanboard/kanboard",
+        "clone_url": "https://github.com/kanboard/kanboard.git"
+      }
+    }
+  },
+  "repository": { "full_name": "kanboard/kanboard" },
+  "installation": { "id": 1234 }
+}

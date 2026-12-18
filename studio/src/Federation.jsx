@@ -104,7 +104,7 @@ export default function Federation() {
         verdict={
           <>
             {d.peers.length} independent checkers sent back{' '}
-            <em>{parallel.chainLength} signed answers.</em>
+            <em>{parallel.chainLength} checked answers.</em>
           </>
         }
         note="Measured once each way, on this computer."
@@ -217,15 +217,15 @@ export default function Federation() {
           <h2>Selected</h2>
           <h3>{nodeLabel(node.name)}</h3>
           <p>{descriptions[node.name]}</p>
-          <small>Signed answers</small>
+          <small>Checked answers</small>
           <p>
             {peer
               ? node.receipts
-                ? node.receipts + ' signed answers'
-                : 'No signed answers yet'
+                ? node.receipts + ' checked answers'
+                : 'No checked answers yet'
               : 'Runs on this computer · ' +
                 p.chainLength +
-                ' signed answers in this run'}
+                ' checked answers in this run'}
           </p>
           <small>Web address</small>
           <p>{node.origin || d.origin}</p>
@@ -246,7 +246,7 @@ export default function Federation() {
         <div className="spread">
           <h2>Speed</h2>
           <span className="pill">
-            {(s.ms / p.ms).toFixed(1)}× · {p.chainLength} signed answers ·{' '}
+            {(s.ms / p.ms).toFixed(1)}× · {p.chainLength} checked answers ·{' '}
             {p.leaks} leaks
           </span>
         </div>
@@ -265,7 +265,7 @@ export default function Federation() {
         <table aria-label="Peer origins and receipts">
           <thead>
             <tr>
-              {['Checker', 'Web address', 'Jobs', 'Permission', 'Signed answers'].map(
+              {['Checker', 'Web address', 'Jobs', 'Permission', 'Checked answers'].map(
                 (label) => (
                   <th key={label} scope="col">
                     {label}

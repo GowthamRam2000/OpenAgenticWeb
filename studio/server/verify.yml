@@ -11,15 +11,20 @@ jobs:
       MCP: ${{ vars.OAW_MCP_URL }}
       TOOL: __TOOL__
       INPUT: __INPUT__
+      PATCH_SHA256: '__DIGEST__'
+      REPAIR: __REPAIR__
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Check verified patch
+        id: patch
         run: echo '__DIGEST__  conversion.patch' | sha256sum -c -
       - name: Install Chrome driver
+        id: driver
         run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts playwright-core@1.66.0
       - name: Chrome WebMCP and fail-closed DOM drift
+        id: chrome
         working-directory: ${{ runner.temp }}
         run: |
           node --input-type=module <<'JS'
@@ -51,6 +56,7 @@ jobs:
           } finally { await browser.close() }
           JS
       - name: AgentsReady public audit
+        id: audit
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
@@ -64,3 +70,37 @@ jobs:
           console.log(report.summary)
           assert.ok(report.scope === 'protected' ? report.protection.guarded : report.band === 'Agent-ready')
           JS
+      - name: Attach failing job and proposed repair
+        id: report
+        if: failure()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, writeFileSync } from 'node:fs'
+          const names = {patch:'Check verified patch',driver:'Install Chrome driver',chrome:'Chrome WebMCP and fail-closed DOM drift',audit:'AgentsReady public audit'}
+          const steps = JSON.parse(process.env.STEPS || '{}')
+          const failed = Object.keys(names).filter(id => steps[id]?.outcome === 'failure')
+          const repair = JSON.parse(process.env.REPAIR)
+          const run = [process.env.GITHUB_SERVER_URL, process.env.GITHUB_REPOSITORY, 'actions/runs', process.env.GITHUB_RUN_ID].join('/')
+          const report = {job: process.env.GITHUB_JOB, failedSteps: failed.map(id => names[id]), tool: process.env.TOOL, patchSha256: process.env.PATCH_SHA256, run, repair}
+          writeFileSync('oaw-drift-failure.json', JSON.stringify(report, null, 2) + '\n')
+          const lines = [
+            '## OpenAgenticWeb verify failed',
+            'Failing job: `' + report.job + '` · ' + (report.failedSteps.join(', ') || 'a step before the checks'),
+            'Checked tool: `' + report.tool + '` · patch SHA-256 `' + report.patchSha256 + '`',
+            '### Proposed repair (' + repair.status + ', ' + repair.approval + ')',
+            repair.summary,
+            '- ' + repair.steps.join('\n- '),
+            'Run: ' + run,
+          ]
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n\n') + '\n')
+          console.log('::error title=OpenAgenticWeb verify failed::' + (report.failedSteps.join(', ') || report.job) + '. Repair needs approval; see the job summary.')
+          JS
+      - name: Upload failure report
+        if: failure() && steps.report.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openagenticweb-drift-failure
+          path: oaw-drift-failure.json
+          retention-days: 14

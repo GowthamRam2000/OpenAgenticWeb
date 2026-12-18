@@ -1,6 +1,12 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
 import { releases } from './project.mjs'
+import {
+  canonical,
+  publicKey,
+  signer,
+  verifySignature,
+} from '../server/signing.mjs'
 const hash = (value) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex')
 export function charters(site, origin, input) {
@@ -12,12 +18,18 @@ export function charters(site, origin, input) {
         .split('\n')
         .map((line) => JSON.parse(line))
     : []
+  // The signature covers keyId and previousHash, so reordering or rewriting
+  // the chain needs the hub's private key, not just recomputed digests.
+  const hub = rows.length ? publicKey('hub') : null
   let previousHash = null
   for (const { receiptHash, ...record } of rows) {
+    const { signature, ...signed } = record
     if (
       hash(record) !== receiptHash ||
       record.previousHash !== previousHash ||
-      record.origin !== origin
+      record.origin !== origin ||
+      record.keyId !== hub?.kid ||
+      !verifySignature(canonical(signed), signature, hub)
     )
       throw Error('Invalid ledger')
     previousHash = receiptHash
@@ -67,6 +79,9 @@ export function charters(site, origin, input) {
     timestamp: new Date().toISOString(),
     previousHash,
   }
+  const key = signer('hub')
+  record.keyId = key.keyId
+  record.signature = key.sign(canonical(record))
   const receiptHash = hash(record)
   appendFileSync(file, JSON.stringify({ ...record, receiptHash }) + '\n', {
     mode: 0o600,
@@ -78,5 +93,7 @@ export function charters(site, origin, input) {
     charterId: record.charterId,
     digest,
     receiptHash,
+    keyId: record.keyId,
+    signature: record.signature,
   }
 }

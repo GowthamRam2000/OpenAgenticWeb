@@ -63,6 +63,14 @@ else:
                 ],
             )
 env = {k: os.environ[k] for k in ("PATH", "LANG", "HOME", "TMPDIR") if k in os.environ}
+if os.environ.get("OAW_SANDBOX") == "1":
+    # Inside the intake container: keep the registry proxy and the baked toolchain settings.
+    env.update(
+        (k, v)
+        for k, v in os.environ.items()
+        if k.lower() in ("https_proxy", "http_proxy")
+        or k.startswith(("npm_config_", "UV_"))
+    )
 if node:
     deps = plan.get("dependencies", [])
     if any(not re.fullmatch(r"[a-z0-9_-]+@[0-9]+[.][0-9]+[.][0-9]+", v) for v in deps):
@@ -81,7 +89,7 @@ if node:
             check=True,
         )
     sys.exit()
-env["UV_CACHE_DIR"] = str(Path("runs/uv-cache").resolve())
+env.setdefault("UV_CACHE_DIR", str(Path("runs/uv-cache").resolve()))
 
 
 def uv(*args):

@@ -588,6 +588,62 @@ td.col-num {
   margin: 4px 0 0;
   color: var(--secondary-foreground);
 }
+.onboard .outcome.stopped {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.onboard .spend {
+  margin-top: 14px;
+}
+.onboard .spend input {
+  max-width: 12ch;
+}
+/* Paid conversion: five stages in a row, styled like the wizard. */
+.onboard .conversion {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.onboard .conversion li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  padding: 6px 0 0;
+  border-top: 3px solid var(--line);
+}
+.onboard .conversion li b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.7rem;
+}
+.onboard .conversion li.now {
+  color: var(--ink);
+  font-weight: 600;
+  border-top-color: var(--spot);
+}
+.onboard .conversion li.passed {
+  color: var(--success);
+  border-top-color: var(--positive);
+}
+.onboard .conversion li.passed b {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--surface);
+}
+.onboard .conversion li.failed {
+  color: var(--danger);
+  border-top-color: var(--danger);
+}
 .onboard .actions {
   margin-top: 16px;
 }

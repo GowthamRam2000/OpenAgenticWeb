@@ -1,0 +1,42 @@
+{
+  "schema": "oaw.controls/v1",
+  "owner": "Sample risk office (replace with your own list)",
+  "framework": "Illustrative AI change controls, not a certified mapping",
+  "controls": [
+    {
+      "id": "CHG-01",
+      "title": "Every production change is uniquely identified",
+      "evidence": ["release.digest", "release.patch"]
+    },
+    {
+      "id": "CHG-02",
+      "title": "Changes are tested before release",
+      "evidence": ["tests.results"]
+    },
+    {
+      "id": "CHG-03",
+      "title": "A tested rollback path exists",
+      "evidence": ["rollback.proof"]
+    },
+    {
+      "id": "SEC-01",
+      "title": "Agent actions resist prompt injection and stay within granted effects",
+      "evidence": ["safety.results"]
+    },
+    {
+      "id": "IAM-01",
+      "title": "Permission changes are logged and tamper-evident",
+      "evidence": ["policy.changelog"]
+    },
+    {
+      "id": "IND-01",
+      "title": "Release evidence is confirmed by independent parties",
+      "evidence": ["peer.receipts", "keys.public"]
+    },
+    {
+      "id": "GOV-01",
+      "title": "Pilot scope is approved and recorded",
+      "evidence": ["pilot.charters"]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { getSummary, settingsPath } from './budget.mjs'
+import { getSummary, seal, settingsPath } from './budget.mjs'
 
 export const passwordPath = join(dirname(settingsPath), '.admin')
 const defaults = {
@@ -59,7 +59,7 @@ function validate(value) {
     typeof liveInferenceEnabled !== 'boolean' ||
     !Number.isFinite(budgetCapUsd) ||
     budgetCapUsd <= 0 ||
-    budgetCapUsd > 10
+    budgetCapUsd > seal()
   )
     throw Error('Invalid settings')
   return {

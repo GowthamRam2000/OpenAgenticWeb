@@ -1,0 +1,346 @@
+{
+  "at": "2026-12-18T11:05:43.730Z",
+  "limitPerApp": 200,
+  "methodology": {
+    "model": "None. No repair is attempted and no model is called; spend is read from the budget ledger before and after each application.",
+    "window": "Per application, up to the limit of non-merge commits that touch the replay paths. Forward: commits on the upstream default branch not contained in the pinned revision, oldest first from the merge base. Reverse (only when forward commits run out): ancestors of the pinned revision, newest first, reverse-applied. Root imports are skipped.",
+    "replay": "Each commit's diff, restricted to the replay paths, is applied on its own (not cumulatively) with git apply onto a fresh archive of the pinned revision. Commits whose diff does not apply cleanly are counted as not applicable and are not run.",
+    "releaseCheck": "The release's own acceptance check (server/acceptance.mjs verify) runs on the mutated pinned copy with the release patch applied, in Chrome with WebMCP. Tool denials are recorded. A thrown check is attributed to a tool only when the error names it; Kanboard stops at its first failing tool, so later tools on the same change go unnamed. Every failing check is rerun once and marked confirmed when it fails the same way.",
+    "plainTest": "Substitute test, the strongest plain end-to-end test derivable from the release's recorded scenario without WebMCP: on the mutated, unconverted application it loads each recorded screen, waits for the recorded ready selector, checks the recorded visible text and draft fields, and fails on page errors or HTTP errors. For Kanboard it signs in, opens the seeded board and replays the profile scenario.",
+    "limits": [
+      "Template and style diffs are applied onto a pinned copy, not onto the matching upstream backend. A change that needs new backend context can crash the page; that is reported as an unclassified failure or app start failure, not a tool break.",
+      "Commits are replayed one at a time, so breaks that only emerge from several changes together are not seen, and commits that build on earlier unapplied commits do not apply.",
+      "Reverse replay measures whether undoing a past change breaks the tools, a proxy for churn of the same size, not observed future drift.",
+      "Selectors and checks are the release's own; a stricter or looser tool set would break at a different rate.",
+      "Datasette forward commits come from the 1.0 line on main while the pin is on the 0.65.x branch, so many do not apply.",
+      "RetailCheck has no upstream UI history beyond its initial import, so it contributes no replayed commits."
+    ]
+  },
+  "totals": {
+    "uiCommitsSelected": 400,
+    "commitsReplayed": 86,
+    "notApplicable": 314,
+    "toolBreaks": 2,
+    "toolOnlyBreaks": 1,
+    "breaksWithContentLoss": 1,
+    "plainCaughtToolBreaks": 1,
+    "toolBreaksPer100Replayed": 2.33,
+    "toolOnlyBreaksPer100Replayed": 1.16,
+    "killLine": "Bet 3 kill: fewer than 1 break per 100 UI commits. Rates here use replayed commits (applied and run) as the denominator; selected commits that did not apply are unknown, not break-free. The verdict depends on that denominator and on whether breaks with content loss count, so it is not settled by this replay."
+  },
+  "apps": [
+    {
+      "repo": "kanboard/kanboard",
+      "revision": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+      "branch": "main",
+      "branchHead": "dbc881504143378d456d6731b7e1de38ef56608e",
+      "mergeBase": "e518e43787de3a9f82b9341f35660dc12b86b22f",
+      "paths": [
+        "app/Template/",
+        "app/Template/board/task_private.php",
+        "app/Template/dashboard/overview.php",
+        "app/Template/dashboard/sidebar.php",
+        "app/Template/dashboard/subtasks.php",
+        "app/Template/dashboard/tasks.php",
+        "app/Template/group_creation/show.php",
+        "app/Template/project_creation/create.php",
+        "app/Template/task/show.php",
+        "app/Template/task_creation/show.php",
+        "assets/css/"
+      ],
+      "available": {
+        "forward": 2,
+        "reverse": 1259,
+        "skippedRootImports": [
+          "9383a15af699ede77142d040b65118e15754a2ca"
+        ]
+      },
+      "uiCommitsAvailable": 1261,
+      "uiCommitsSelected": 200,
+      "commitsReplayed": 49,
+      "forward": 2,
+      "reverse": 198,
+      "applied": 49,
+      "notApplicable": 151,
+      "applyTimeouts": 0,
+      "outcomes": {
+        "clean": 48,
+        "tool break": 0,
+        "unclassified failure": 1,
+        "app did not start": 0,
+        "plain test only": 0,
+        "not applicable": 151
+      },
+      "toolBreaks": 0,
+      "toolBreaksConfirmed": 0,
+      "toolOnlyBreaks": 0,
+      "breaksWithContentLoss": 0,
+      "toolBreaksPer100Replayed": 0,
+      "toolOnlyBreaksPer100Replayed": 0,
+      "brokenTools": {},
+      "plainTest": {
+        "caughtToolBreaks": 0,
+        "missedToolBreaks": 0,
+        "matrix": {
+          "releaseFailedPlainFailed": 1,
+          "releaseFailedPlainPassed": 0,
+          "releasePassedPlainFailed": 0,
+          "releasePassedPlainPassed": 48
+        }
+      },
+      "failures": [
+        {
+          "sha": "74d0b1205eabc93226e9f0f5756fe4e8d82dff42",
+          "date": "2026-12-15T20:46:16-08:00",
+          "subject": "fix(board): apply project role restrictions to column reordering",
+          "direction": "forward",
+          "files": [
+            "app/Template/board/table_column.php"
+          ],
+          "outcome": "unclassified failure",
+          "brokenTools": [],
+          "denials": {},
+          "error": "cdpSession.send: Protocol error (WebMCP.invokeTool): Tool not found",
+          "confirmed": true,
+          "plainCaught": true,
+          "plainFailures": [
+            "HTTP 500 /",
+            "sign in and board: The expression evaluated to a falsy value:"
+          ]
+        }
+      ],
+      "plainOnly": [],
+      "baseline": {
+        "releasePassed": 11,
+        "plainPassed": true
+      },
+      "spend": {
+        "beforeUsd": 1.342158,
+        "afterUsd": 1.342158
+      }
+    },
+    {
+      "repo": "simonw/datasette",
+      "revision": "f631173233e81f74fd8cce9136765fb24bf7fa4b",
+      "branch": "main",
+      "branchHead": "1b5acfa5a98d67649432aedd8207d874181484af",
+      "mergeBase": "9f54f00a50a4d950cfd69a0ff3526ae82c858826",
+      "paths": [
+        "datasette/static/app.css",
+        "datasette/templates/",
+        "datasette/templates/_table.html",
+        "datasette/templates/database.html",
+        "datasette/templates/index.html",
+        "datasette/templates/row.html",
+        "datasette/templates/table.html"
+      ],
+      "available": {
+        "forward": 367,
+        "reverse": 268,
+        "skippedRootImports": []
+      },
+      "uiCommitsAvailable": 635,
+      "uiCommitsSelected": 200,
+      "commitsReplayed": 37,
+      "forward": 200,
+      "reverse": 0,
+      "applied": 37,
+      "notApplicable": 163,
+      "applyTimeouts": 0,
+      "outcomes": {
+        "clean": 32,
+        "tool break": 2,
+        "unclassified failure": 1,
+        "app did not start": 0,
+        "plain test only": 2,
+        "not applicable": 163
+      },
+      "toolBreaks": 2,
+      "toolBreaksConfirmed": 2,
+      "toolOnlyBreaks": 1,
+      "breaksWithContentLoss": 1,
+      "toolBreaksPer100Replayed": 5.41,
+      "toolOnlyBreaksPer100Replayed": 2.7,
+      "brokenTools": {
+        "read_result_summary": 1,
+        "read_database_overview": 1
+      },
+      "plainTest": {
+        "caughtToolBreaks": 1,
+        "missedToolBreaks": 1,
+        "matrix": {
+          "releaseFailedPlainFailed": 2,
+          "releaseFailedPlainPassed": 1,
+          "releasePassedPlainFailed": 2,
+          "releasePassedPlainPassed": 32
+        }
+      },
+      "failures": [
+        {
+          "sha": "5bbe2bcc50490480e82c20c07033eb8e8c1b9bda",
+          "date": "2022-12-31T12:52:57-08:00",
+          "subject": "Rename filtered_table_rows_count to count, refs #782",
+          "direction": "forward",
+          "files": [
+            "datasette/templates/table.html"
+          ],
+          "outcome": "tool break",
+          "brokenTools": [
+            "read_result_summary"
+          ],
+          "denials": {
+            "read_result_summary": {
+              "ok": false,
+              "reason": "No visible result summary."
+            }
+          },
+          "error": null,
+          "confirmed": true,
+          "plainCaught": true,
+          "plainFailures": [
+            "read_result_summary: missing text 3 rows"
+          ]
+        },
+        {
+          "sha": "dc1d15247647c350ac73ad520229467180b8433c",
+          "date": "2024-08-21T14:58:29-07:00",
+          "subject": "Stop counting at 10,000 rows when listing tables, refs #2398",
+          "direction": "forward",
+          "files": [
+            "datasette/templates/database.html"
+          ],
+          "outcome": "unclassified failure",
+          "brokenTools": [],
+          "denials": {},
+          "error": "locator.waitFor: Timeout 6000ms exceeded.",
+          "confirmed": true,
+          "plainCaught": true,
+          "plainFailures": [
+            "HTTP 500 /branch_directory",
+            "read_database_overview: locator.waitFor: Timeout 6000ms exceeded."
+          ]
+        },
+        {
+          "sha": "8bc9b1ee03c3e9deb43f4df5fc257e3093e7f484",
+          "date": "2025-11-07T12:01:23-08:00",
+          "subject": "/-/schema and /db/-/schema and /db/table/-/schema pages (plus .json/.md)",
+          "direction": "forward",
+          "files": [
+            "datasette/templates/database.html",
+            "datasette/templates/schema.html"
+          ],
+          "outcome": "tool break",
+          "brokenTools": [
+            "read_database_overview"
+          ],
+          "denials": {
+            "read_database_overview": {
+              "ok": false,
+              "reason": "No visible table overview."
+            }
+          },
+          "error": null,
+          "confirmed": true,
+          "plainCaught": false,
+          "plainFailures": []
+        }
+      ],
+      "plainOnly": [
+        {
+          "sha": "ae11fa5887e03376704c22e5d0969c1e0642d8d8",
+          "subject": "Upgrade to CodeMirror 6, add SQL autocomplete (#1893)",
+          "failures": [
+            "page error: cm is not defined"
+          ]
+        },
+        {
+          "sha": "710be684b8802095474772894a8de0c1a147feb0",
+          "subject": "Upgrade to CodeMirror 6, add SQL autocomplete (#1893)",
+          "failures": [
+            "page error: cm is not defined"
+          ]
+        }
+      ],
+      "baseline": {
+        "releasePassed": 6,
+        "plainPassed": true
+      },
+      "spend": {
+        "beforeUsd": 1.342158,
+        "afterUsd": 1.342158
+      }
+    },
+    {
+      "repo": "Vigneshwaran-NM/retail-checkout-system",
+      "revision": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+      "branch": "main",
+      "branchHead": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+      "mergeBase": "9f3ab91621ec0fa4bd6dfffdd5aa5c5c3718afc2",
+      "paths": [
+        "public/app.js",
+        "public/dashboard.html",
+        "public/index.html",
+        "public/products.html",
+        "public/products.js",
+        "public/style.css"
+      ],
+      "available": {
+        "forward": 0,
+        "reverse": 0,
+        "skippedRootImports": [
+          "464269126fcdda5c6d79b0ecda7a50ae6126308a"
+        ]
+      },
+      "uiCommitsAvailable": 0,
+      "uiCommitsSelected": 0,
+      "commitsReplayed": 0,
+      "forward": 0,
+      "reverse": 0,
+      "applied": 0,
+      "notApplicable": 0,
+      "applyTimeouts": 0,
+      "outcomes": {
+        "clean": 0,
+        "tool break": 0,
+        "unclassified failure": 0,
+        "app did not start": 0,
+        "plain test only": 0,
+        "not applicable": 0
+      },
+      "toolBreaks": 0,
+      "toolBreaksConfirmed": 0,
+      "toolOnlyBreaks": 0,
+      "breaksWithContentLoss": 0,
+      "toolBreaksPer100Replayed": null,
+      "toolOnlyBreaksPer100Replayed": null,
+      "brokenTools": {},
+      "plainTest": {
+        "caughtToolBreaks": 0,
+        "missedToolBreaks": 0,
+        "matrix": {
+          "releaseFailedPlainFailed": 0,
+          "releaseFailedPlainPassed": 0,
+          "releasePassedPlainFailed": 0,
+          "releasePassedPlainPassed": 0
+        }
+      },
+      "failures": [],
+      "plainOnly": [],
+      "control": {
+        "source": "reports/drift-repair.json upstreamDiff",
+        "releaseBrokenTools": [
+          "read_bill_summary"
+        ],
+        "plainCaught": false
+      },
+      "baseline": {
+        "releasePassed": 6,
+        "plainPassed": true
+      },
+      "spend": {
+        "beforeUsd": 1.342158,
+        "afterUsd": 1.342158
+      }
+    }
+  ]
+}

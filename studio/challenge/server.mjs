@@ -1,5 +1,6 @@
 import { protocols } from '../server/protocols.mjs'
 import { charters } from './charters.mjs'
+import { jwks, opened, sha256, signer } from '../server/signing.mjs'
 import {
   origin,
   host,
@@ -26,6 +27,7 @@ if (
 )
   throw Error('Rebuild for these origins')
 initAdmin()
+const hubKey = signer('hub')
 const protocolRequest = protocols(origin)
 const key = process.env.PILOT_AZURE_KEY
 const toolNames = new Set(
@@ -109,6 +111,51 @@ async function body(req) {
   return JSON.parse(Buffer.concat(parts).toString())
 }
 let calls = 0
+// Fallback for browsers without Ed25519 WebCrypto: the same chain rule as
+// verifyReceipts in site/telemetry.js, checked here with signing.mjs.
+async function receiptChain() {
+  const started = performance.now()
+  let previousHash = null,
+    count = 0
+  for (const [network, peerOrigin] of Object.entries(peers)) {
+    const get = async (path) => {
+      const r = await fetch(peerOrigin + path, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!r.ok) throw Error(network + ' answered ' + r.status)
+      return Buffer.from(await r.arrayBuffer())
+    }
+    const [receipt, keys, evidence] = await Promise.all([
+      get(
+        '/evidence-receipt.json' +
+          (previousHash ? '?previousHash=' + previousHash : ''),
+      ).then(JSON.parse),
+      get('/.well-known/oaw-keys.json').then((b) => JSON.parse(b).keys),
+      get('/evidence-digests.json'),
+    ])
+    if (
+      !Array.isArray(keys) ||
+      receipt.type !== 'oaw.peer-receipt/v1' ||
+      receipt.network !== network ||
+      receipt.peerOrigin !== peerOrigin ||
+      receipt.previousHash !== previousHash ||
+      receipt.evidenceSha256 !== sha256(evidence) ||
+      !opened(receipt, keys)
+    )
+      return { verified: false, count, failed: network }
+    previousHash = sha256(
+      JSON.stringify({ network, peerOrigin, previousHash, receipt }),
+    )
+    count++
+  }
+  return {
+    verified: count > 0,
+    count,
+    head: previousHash,
+    ms: +(performance.now() - started).toFixed(1),
+  }
+}
 const server = createServer(async (req, res) => {
   const path = ['/', '/?loading=1'].includes(req.url) ? '/index.html' : req.url
   const end = (code, value = '') => {
@@ -136,6 +183,11 @@ const server = createServer(async (req, res) => {
         200,
         JSON.stringify({ live: getSettings().liveInferenceEnabled }),
       )
+    if (path === '/.well-known/oaw-keys.json' && req.method === 'GET') {
+      res.setHeader('access-control-allow-origin', '*')
+      res.setHeader('content-type', 'application/json')
+      return end(200, JSON.stringify(jwks(hubKey.jwk)))
+    }
     if (published && /^\/(admin|api\/admin)/.test(path)) return end(404)
     if (await protocolRequest(req, res)) return
     if (await handleAdmin(req, res, origin)) return
@@ -145,6 +197,19 @@ const server = createServer(async (req, res) => {
         req.headers['content-type'] !== 'application/json')
     )
       return end(403)
+    if (path === '/api/receipt-chain' && req.method === 'GET') {
+      res.setHeader('content-type', 'application/json')
+      return end(
+        200,
+        JSON.stringify(
+          await receiptChain().catch((e) => ({
+            verified: false,
+            count: 0,
+            failed: e.message,
+          })),
+        ),
+      )
+    }
     if (path === '/api/charters' && ['GET', 'POST'].includes(req.method)) {
       res.setHeader('content-type', 'application/json')
       return end(
